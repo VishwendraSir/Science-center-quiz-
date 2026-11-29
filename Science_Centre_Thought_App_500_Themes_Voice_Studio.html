@@ -1,20 +1,147 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#142b62">
-<title>Thought App — 500 Themes & Voice Studio | Science Centre Learning Hub</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#315ff5">
+<title>Thought App — Restored 50 Thoughts + Voice Studio | Science Centre Learning Hub</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#071c45,#42318e,#087eae);font-family:system-ui,sans-serif;color:#15234b}.card{max-width:620px;width:100%;background:#fff;border-radius:24px;padding:28px;box-shadow:0 20px 70px #0004;text-align:center}.brand{font-size:12px;letter-spacing:1px;font-weight:900;color:#3d4b91}h1{font-size:clamp(25px,5vw,38px);margin:14px 0}.notice{background:#fff5d9;border:1px solid #f2d48a;border-radius:14px;padding:14px;color:#79530b;line-height:1.6}.btn{display:inline-block;margin:8px 5px;padding:12px 18px;border-radius:12px;text-decoration:none;background:#243b83;color:white;font-weight:800}.muted{color:#68728b;font-size:13px}
+:root{--blue:#315ff5;--navy:#14285f;--green:#079b9b;--orange:#ef5b00;--purple:#665cff;--red:#c92743;--ink:#17244a}
+*{box-sizing:border-box}body{margin:0;background:#f7f8ff;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--blue);color:#fff;padding:16px clamp(16px,4vw,34px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:clamp(1.05rem,3.8vw,1.55rem);font-weight:900;line-height:1.15}.brand small{display:block;font-size:.72rem;color:#ffeb80;letter-spacing:.04em}
+.head-pill{border:1px solid #ffffff70;border-radius:999px;padding:8px 13px;font-weight:800}
+main{max-width:980px;margin:auto;padding:18px clamp(12px,3vw,28px) 38px}
+.intro{text-align:center;padding:16px 0 8px}.intro h1{margin:0;color:var(--navy);font-size:clamp(1.5rem,5vw,2.3rem)}.intro p{margin:8px 0;color:#64708d}
+.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.cat{border:0;border-radius:15px;color:white;padding:15px 8px;font-size:clamp(1rem,3.7vw,1.3rem);font-weight:900;cursor:pointer;box-shadow:0 4px 0 #00000012}.cat:nth-child(1){background:#0768c8}.cat:nth-child(2){background:var(--orange)}.cat:nth-child(3){background:var(--green)}.cat:nth-child(4){background:var(--purple)}.cat:nth-child(5){background:var(--red);grid-column:1/-1;max-width:70%;justify-self:center;width:100%}.cat.active{outline:4px solid #ffd64a;outline-offset:2px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 10px;flex-wrap:wrap}.counter{font-weight:900;background:#e9efff;color:#214ca8;padding:8px 13px;border-radius:99px}
+.search{width:100%;border:1px solid #cdd6eb;border-radius:12px;padding:12px;font:inherit;background:#fff;margin:8px 0}
+.flip-area{perspective:1100px;margin:14px 0}.flip-card{position:relative;min-height:365px;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.7,.2,1);cursor:pointer;touch-action:manipulation}.flip-card.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;overflow:hidden;box-shadow:0 12px 30px #1a34701b;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(20px,5vw,38px)}
+.front{background:linear-gradient(145deg,#fff,#eef4ff);border:2px solid #d8e4ff}.back{transform:rotateY(180deg);background:linear-gradient(145deg,#fff8df,#fff);border:2px solid #f4d987}
+.face-label{font-size:.78rem;font-weight:950;letter-spacing:.12em;color:#315fbd}.thought-en{font-size:clamp(1.45rem,5vw,2.2rem);font-weight:950;line-height:1.28;color:#17366c;margin:20px 0 12px}.thought-hi{font-size:clamp(1.15rem,4vw,1.55rem);font-weight:900;color:#07804e;line-height:1.5}.tap-hint{margin-top:22px;font-size:.88rem;color:#66728c;font-weight:750}
+.illustration{width:118px;height:118px;border-radius:32px;background:linear-gradient(135deg,#315ff5,#7d6cff);display:grid;place-items:center;font-size:4.2rem;box-shadow:0 12px 25px #315ff533;margin-bottom:15px}
+.back .face-label{color:#b46a00}.explain-title{font-size:1.1rem;font-weight:950;color:#7b4b00}.explain-text{font-size:clamp(1rem,3.5vw,1.18rem);line-height:1.75;color:#473b24;margin-top:10px}
+.action-row{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:14px 0}.action-row button,.nav-row button{border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:850;cursor:pointer}.primary{background:var(--blue);color:#fff}.soft{background:#e7edff;color:#24499e}.stop{background:#fff0ed;color:#a42b2b}
+.nav-row{display:flex;gap:10px;margin:10px 0 18px}.nav-row button{background:var(--navy);color:#fff;flex:1}.nav-row button:disabled{opacity:.4}
+.number-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}.number-grid button{border:0;border-radius:10px;background:#e8edff;color:#24499e;padding:11px 4px;font-weight:900;font-size:1rem;cursor:pointer}.number-grid button.active{background:#315ff5;color:white;box-shadow:0 0 0 3px #ffdb55}
+.footer{text-align:center;color:#69738d;font-size:.83rem;margin-top:25px}
+@media(max-width:520px){.number-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.flip-card{min-height:390px}.cat{padding:13px 5px}.face{padding:19px}.illustration{width:98px;height:98px;font-size:3.6rem}}
+@media(prefers-reduced-motion:reduce){.flip-card{transition:none}}
+
+.song-panel{margin:22px 0 10px;padding:clamp(16px,4vw,24px);border-radius:22px;background:linear-gradient(135deg,#182f78,#315ff5 60%,#725cff);color:#fff;box-shadow:0 12px 28px #1a34701b}
+.song-panel h2{margin:0 0 6px;font-size:clamp(1.25rem,4vw,1.7rem)}
+.song-panel .song-sub{color:#e1e8ff;margin:0 0 14px;font-size:.92rem}
+.song-lyrics{background:#ffffff18;border:1px solid #ffffff40;border-radius:15px;padding:14px;text-align:center;font-size:clamp(1rem,3.5vw,1.2rem);line-height:1.85;font-weight:800;white-space:pre-line}
+.song-controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:14px}
+.song-controls button{border:0;border-radius:12px;padding:12px 17px;font:inherit;font-weight:900;cursor:pointer}
+.song-play{background:#ffdc55;color:#23346e}.song-stop{background:#fff;color:#263d86}
+.song-status{text-align:center;color:#e4eaff;font-size:.85rem;margin-top:9px;min-height:1.3em}
+
 </style>
+
+<!-- Standalone restored edition: no missing Firebase lock dependencies -->
 </head>
-<body><main class="card">
-<div class="brand">SCIENCE CENTRE LEARNING HUB</div>
-<h1>Thought App — 500 Themes & Voice Studio</h1>
-<div class="notice"><strong>App temporarily unavailable</strong><br>This repository file did not contain the actual application interface. It has been replaced with this clear recovery page so visitors do not see a blank screen.</div>
-<p>Guided by Vishwendra Sir</p>
-<a class="btn" href="https://vishwendrasir.github.io/Home-page/">Open Learning Hub</a>
-<a class="btn" href="https://github.com/VishwendraSir/Science-center-quiz-/">View source repository</a>
-<p class="muted">The original app needs to be restored or redeveloped before its learning features can be used.</p>
-</main></body></html>
+<body>
+<header><div class="brand">🌟 SCIENCE CENTRE LEARNING HUB<small>GUIDED BY VISHWENDRA SIR</small></div><span class="head-pill">50 Restored Thoughts + Voice Studio</span></header>
+<main>
+ <div class="intro"><h1>Thought App — Education & Motivation</h1><p>एक विचार रोज़ · Learn • Listen • Grow</p><p><strong>Restored working edition:</strong> 50 bilingual thought cards with explanations, flip cards, search, sharing and built-in voice playback. Advanced Voice Studio is also available below.</p></div>
+ <div class="category-grid" id="categories">
+  <button class="cat active" data-cat="">All Thoughts</button><button class="cat" data-cat="Education">Education</button><button class="cat" data-cat="Hard Work">Hard Work</button><button class="cat" data-cat="Time & Discipline">Time & Discipline</button><button class="cat" data-cat="Character">Character</button><button class="cat" data-cat="Self Confidence">Self Confidence</button>
+ </div>
+ <input class="search" id="search" type="search" placeholder="Search thought / विचार खोजें">
+ <div class="topline"><strong>🌞 Thought of the Day</strong><span class="counter" id="counter">1 / 50</span></div>
+ <div class="flip-area">
+  <div class="flip-card" id="flipCard" role="button" tabindex="0" aria-label="Tap once to listen. Double tap to flip to explanation.">
+   <section class="face front"><div class="face-label" id="frontCat">THOUGHT 1 · EDUCATION</div><div class="thought-en" id="en"></div><div class="thought-hi" id="hi"></div><div class="tap-hint">🔊 TAP ONCE: HEAR THOUGHT<br>🔄 DOUBLE TAP: FLIP FOR EXPLANATION</div></section>
+   <section class="face back"><div class="illustration" id="illustration" aria-hidden="true">📚</div><div class="face-label">LEARN THE MEANING</div><div class="explain-title">Explanation / व्याख्या</div><div class="explain-text" id="explanation"></div><div class="tap-hint">🔊 DOUBLE TAP TO HEAR · DOUBLE TAP AGAIN TO RETURN</div></section>
+  </div>
+ </div>
+ <div class="action-row"><button class="primary" id="listen">🔊 Listen</button><a class="primary" href="https://vishwendrasir.github.io/Home-page/voice-studio.html" target="_blank" rel="noopener">🎙️ Advanced Voice Studio</a><button class="soft" id="flip">↻ Flip / Explanation</button><button class="stop" id="stop">■ Stop Voice</button><button class="soft" id="share">↗ Share</button></div>
+ <div class="nav-row"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+ <strong>Choose a thought</strong><div class="number-grid" id="numbers"></div>
+ 
+<section class="song-panel" id="motivationalSong">
+ <h2>🎵 Short Motivational Song</h2>
+ <p class="song-sub">Original Science Centre Learning Hub anthem · Hindi lyrics · Musical tune + voice</p>
+ <div class="song-lyrics" id="songLyrics">चलो बढ़ें, हम आगे बढ़ें,
+सपनों को सच करके दिखाएँ।
+मेहनत से हर मंजिल पाएँ,
+ज्ञान की रोशनी फैलाएँ।
+
+रुकना नहीं, झुकना नहीं,
+मुश्किलों से डरना नहीं।
+आज पढ़ेंगे, कल चमकेंगे,
+भारत का नाम करेंगे!</div>
+ <div class="song-controls"><button class="song-play" id="songPlay" type="button">▶ Play Song / गीत सुनें</button><button class="song-stop" id="songStop" type="button">■ Stop</button></div>
+ <div class="song-status" id="songStatus" aria-live="polite">Tap Play Song to listen. / गीत सुनने के लिए Play दबाएँ।</div>
+</section>
+
+ <div class="footer">SCIENCE CENTRE LEARNING HUB · Guided by Vishwendra Sir<br>Voice playback uses your device's built-in speech voices.</div>
+</main>
+<script>
+const thoughts=[{"id": 1, "en": "Education is the key to success.", "hi": "शिक्षा सफलता की कुंजी है।", "ex": "शिक्षा हमें सही और गलत में अंतर करना सिखाती है। यह जीवन में आगे बढ़ने के नए रास्ते खोलती है।", "cat": "Education"}, {"id": 2, "en": "Learning never ends.", "hi": "सीखने की कोई उम्र नहीं होती।", "ex": "मनुष्य जीवनभर कुछ न कुछ सीखता रहता है। हर नया अनुभव हमें बेहतर बनाता है।", "cat": "Education"}, {"id": 3, "en": "Knowledge is power.", "hi": "ज्ञान ही शक्ति है।", "ex": "ज्ञान हमें आत्मविश्वास देता है और कठिन परिस्थितियों में सही निर्णय लेने में मदद करता है।", "cat": "Education"}, {"id": 4, "en": "Books are our best friends.", "hi": "पुस्तकें हमारी सबसे अच्छी मित्र हैं।", "ex": "पुस्तकें हमें ज्ञान, अनुभव और अच्छे संस्कार देती हैं। वे बिना किसी स्वार्थ के हमारा मार्गदर्शन करती हैं।", "cat": "Education"}, {"id": 5, "en": "A good student is always curious.", "hi": "अच्छा विद्यार्थी हमेशा जिज्ञासु होता है।", "ex": "जो विद्यार्थी प्रश्न पूछता है और नई चीजें जानने की कोशिश करता है, वही वास्तव में सीखता है।", "cat": "Education"}, {"id": 6, "en": "Education builds character.", "hi": "शिक्षा चरित्र का निर्माण करती है।", "ex": "सच्ची शिक्षा केवल अच्छे अंक प्राप्त करना नहीं, बल्कि ईमानदार, अनुशासित और जिम्मेदार इंसान बनना भी है।", "cat": "Education"}, {"id": 7, "en": "Read today, lead tomorrow.", "hi": "आज पढ़ो, कल नेतृत्व करो।", "ex": "आज की मेहनत और पढ़ाई भविष्य में हमें जिम्मेदार और सफल व्यक्ति बनाती है।", "cat": "Education"}, {"id": 8, "en": "Every mistake is a lesson.", "hi": "हर गलती एक सीख है।", "ex": "गलती होने पर निराश नहीं होना चाहिए। उससे सीखकर दोबारा प्रयास करना चाहिए।", "cat": "Education"}, {"id": 9, "en": "Ask questions, gain knowledge.", "hi": "प्रश्न पूछो, ज्ञान प्राप्त करो।", "ex": "सवाल पूछने से हमारी समझ बढ़ती है और विषय की गहराई जानने का अवसर मिलता है।", "cat": "Education"}, {"id": 10, "en": "Today’s learning is tomorrow’s achievement.", "hi": "आज की सीख कल की उपलब्धि है।", "ex": "प्रतिदिन सीखी गई छोटी-छोटी बातें भविष्य की बड़ी सफलताओं का आधार बनती हैं।", "cat": "Education"}, {"id": 11, "en": "Hard work beats talent.", "hi": "मेहनत प्रतिभा से भी आगे निकल सकती है।", "ex": "केवल प्रतिभाशाली होना पर्याप्त नहीं है। निरंतर अभ्यास और मेहनत से बड़ी उपलब्धियाँ हासिल की जा सकती हैं।", "cat": "Hard Work"}, {"id": 12, "en": "Success comes to those who work for it.", "hi": "सफलता उन्हीं को मिलती है जो उसके लिए मेहनत करते हैं।", "ex": "केवल सपने देखने से सफलता नहीं मिलती। उन्हें पूरा करने के लिए लगातार प्रयास करना पड़ता है।", "cat": "Hard Work"}, {"id": 13, "en": "Never give up.", "hi": "कभी हार मत मानो।", "ex": "असफलता जीवन का अंत नहीं है। लगातार प्रयास करने वाला व्यक्ति एक दिन अपना लक्ष्य प्राप्त कर सकता है।", "cat": "Hard Work"}, {"id": 14, "en": "Practice makes a person perfect.", "hi": "अभ्यास इंसान को निपुण बनाता है।", "ex": "किसी भी विषय में महारत हासिल करने के लिए नियमित अभ्यास आवश्यक है।", "cat": "Hard Work"}, {"id": 15, "en": "Small steps lead to big success.", "hi": "छोटे कदम बड़ी सफलता की ओर ले जाते हैं।", "ex": "प्रतिदिन थोड़ा-थोड़ा सुधार करने से एक दिन हम अपने बड़े लक्ष्य तक पहुँच सकते हैं।", "cat": "Hard Work"}, {"id": 16, "en": "Dream big, work hard.", "hi": "बड़े सपने देखो और कठिन मेहनत करो।", "ex": "सपने हमें दिशा देते हैं और मेहनत हमें मंजिल तक पहुँचाती है।", "cat": "Hard Work"}, {"id": 17, "en": "Discipline is the bridge between goals and success.", "hi": "अनुशासन लक्ष्य और सफलता के बीच का पुल है।", "ex": "समय पर काम करना, नियमित पढ़ना और नियमों का पालन करना सफलता की आदतें हैं।", "cat": "Hard Work"}, {"id": 18, "en": "Failure is the first step towards success.", "hi": "असफलता सफलता की पहली सीढ़ी हो सकती है।", "ex": "असफलता हमें अपनी कमियों को पहचानने और उन्हें सुधारने का अवसर देती है।", "cat": "Hard Work"}, {"id": 19, "en": "Be better than yesterday.", "hi": "कल से बेहतर बनने का प्रयास करो।", "ex": "दूसरों से तुलना करने के बजाय अपनी प्रगति पर ध्यान देना चाहिए।", "cat": "Hard Work"}, {"id": 20, "en": "Determination makes the impossible possible.", "hi": "दृढ़ निश्चय असंभव को भी संभव बना सकता है।", "ex": "जब हमारा लक्ष्य स्पष्ट होता है और इरादा मजबूत होता है, तो कठिनाइयों का सामना करना आसान हो जाता है।", "cat": "Hard Work"}, {"id": 21, "en": "Time is more valuable than money.", "hi": "समय धन से भी अधिक मूल्यवान है।", "ex": "खोया हुआ धन वापस पाया जा सकता है, लेकिन बीता हुआ समय कभी वापस नहीं आता।", "cat": "Time & Discipline"}, {"id": 22, "en": "Early to bed and early to rise makes a person healthy, wealthy and wise.", "hi": "जल्दी सोना और जल्दी उठना व्यक्ति को स्वस्थ, समृद्ध और बुद्धिमान बनाता है।", "ex": "नियमित दिनचर्या से स्वास्थ्य, पढ़ाई और कार्यक्षमता बेहतर होती है।", "cat": "Time & Discipline"}, {"id": 23, "en": "Don’t waste your time.", "hi": "अपना समय व्यर्थ मत गँवाओ।", "ex": "समय का सदुपयोग करने वाला विद्यार्थी अपने लक्ष्य को बेहतर तरीके से प्राप्त कर सकता है।", "cat": "Time & Discipline"}, {"id": 24, "en": "Punctuality is the soul of discipline.", "hi": "समय की पाबंदी अनुशासन की आत्मा है।", "ex": "समय पर विद्यालय पहुँचना और कार्य पूरा करना जिम्मेदार विद्यार्थी की पहचान है।", "cat": "Time & Discipline"}, {"id": 25, "en": "A planned day is a productive day.", "hi": "योजनाबद्ध दिन अधिक उपयोगी होता है।", "ex": "दिन की योजना बनाने से हम अपने समय और काम को सही ढंग से व्यवस्थित कर सकते हैं।", "cat": "Time & Discipline"}, {"id": 26, "en": "Self-discipline creates self-confidence.", "hi": "आत्म-अनुशासन आत्मविश्वास पैदा करता है।", "ex": "जब हम अपने काम नियमित रूप से करते हैं, तो हमें अपनी क्षमताओं पर भरोसा होने लगता है।", "cat": "Time & Discipline"}, {"id": 27, "en": "Focus on your goal.", "hi": "अपने लक्ष्य पर ध्यान केंद्रित करो।", "ex": "अनावश्यक बातों और गतिविधियों से दूर रहकर लक्ष्य की दिशा में काम करना चाहिए।", "cat": "Time & Discipline"}, {"id": 28, "en": "One hour of study is better than a day of regret.", "hi": "एक घंटे की पढ़ाई, पूरे दिन के पछतावे से बेहतर है।", "ex": "पढ़ाई को टालने के बजाय समय पर शुरू करना चाहिए।", "cat": "Time & Discipline"}, {"id": 29, "en": "Consistency is the secret of achievement.", "hi": "निरंतरता उपलब्धि का रहस्य है।", "ex": "कभी-कभी बहुत अधिक मेहनत करने से बेहतर है कि रोज थोड़ा-थोड़ा नियमित प्रयास किया जाए।", "cat": "Time & Discipline"}, {"id": 30, "en": "Respect time and time will reward you.", "hi": "समय का सम्मान करो, समय तुम्हें सफलता का पुरस्कार देगा।", "ex": "जो व्यक्ति अपने समय का सही उपयोग करता है, वह अपने जीवन में बेहतर परिणाम प्राप्त कर सकता है।", "cat": "Time & Discipline"}, {"id": 31, "en": "Respect everyone.", "hi": "सभी का सम्मान करो।", "ex": "हमें अपने से छोटे, बड़े, शिक्षक, माता-पिता और सभी लोगों के साथ आदरपूर्वक व्यवहार करना चाहिए।", "cat": "Character"}, {"id": 32, "en": "Honesty is the best policy.", "hi": "ईमानदारी सबसे अच्छी नीति है।", "ex": "ईमानदार व्यक्ति पर लोग भरोसा करते हैं। सच्चाई से जीवन में सम्मान मिलता है।", "cat": "Character"}, {"id": 33, "en": "Kindness costs nothing.", "hi": "दयालुता के लिए कोई कीमत नहीं चुकानी पड़ती।", "ex": "दूसरों की सहायता करना, मीठा बोलना और अच्छा व्यवहार करना हमारे चरित्र को सुंदर बनाता है।", "cat": "Character"}, {"id": 34, "en": "Be humble, be great.", "hi": "विनम्र बनो, महान बनो।", "ex": "सच्चा महान व्यक्ति अपनी उपलब्धियों पर घमंड नहीं करता, बल्कि दूसरों का सम्मान करता है।", "cat": "Character"}, {"id": 35, "en": "Your behaviour defines your personality.", "hi": "आपका व्यवहार आपके व्यक्तित्व को दर्शाता है।", "ex": "हमारी पहचान केवल कपड़ों या अंकों से नहीं, बल्कि हमारे व्यवहार और विचारों से होती है।", "cat": "Character"}, {"id": 36, "en": "Unity is strength.", "hi": "एकता में शक्ति है।", "ex": "मिल-जुलकर काम करने से कठिन कार्य भी आसानी से पूरे किए जा सकते हैं।", "cat": "Character"}, {"id": 37, "en": "Help others and grow together.", "hi": "दूसरों की मदद करो और साथ मिलकर आगे बढ़ो।", "ex": "ज्ञान बाँटने से कम नहीं होता, बल्कि हमारी समझ और मजबूत होती है।", "cat": "Character"}, {"id": 38, "en": "A positive attitude changes everything.", "hi": "सकारात्मक सोच सब कुछ बदल सकती है।", "ex": "सकारात्मक दृष्टिकोण हमें समस्याओं में भी समाधान खोजने की प्रेरणा देता है।", "cat": "Character"}, {"id": 39, "en": "Speak less, listen more.", "hi": "कम बोलो, अधिक सुनो।", "ex": "ध्यान से सुनने से हम दूसरों की बातों को बेहतर समझते हैं और नई बातें सीखते हैं।", "cat": "Character"}, {"id": 40, "en": "Good manners make a good person.", "hi": "अच्छे संस्कार व्यक्ति को अच्छा इंसान बनाते हैं।", "ex": "नमस्ते करना, धन्यवाद कहना, क्षमा माँगना और विनम्र रहना अच्छे संस्कारों की पहचान है।", "cat": "Character"}, {"id": 41, "en": "Believe in yourself.", "hi": "स्वयं पर विश्वास रखो।", "ex": "आत्मविश्वास हमें कठिन कार्य करने और चुनौतियों का सामना करने की शक्ति देता है।", "cat": "Self Confidence"}, {"id": 42, "en": "You are stronger than your excuses.", "hi": "आपके बहानों से आपकी क्षमता अधिक मजबूत है।", "ex": "बहाने बनाने के बजाय अपनी क्षमता पर भरोसा करके काम शुरू करना चाहिए।", "cat": "Self Confidence"}, {"id": 43, "en": "Your attitude determines your direction.", "hi": "आपका दृष्टिकोण आपकी दिशा निर्धारित करता है।", "ex": "जीवन के प्रति सकारात्मक सोच हमें सही दिशा में आगे बढ़ने में मदद करती है।", "cat": "Self Confidence"}, {"id": 44, "en": "Every day is a new opportunity.", "hi": "हर दिन एक नया अवसर है।", "ex": "बीती हुई गलतियों को पीछे छोड़कर प्रत्येक दिन कुछ नया सीखने और बेहतर करने का प्रयास करना चाहिए।", "cat": "Self Confidence"}, {"id": 45, "en": "Be the reason someone smiles.", "hi": "किसी की मुस्कान का कारण बनो।", "ex": "दूसरों की मदद और अच्छे व्यवहार से हम उनके जीवन में खुशी ला सकते हैं।", "cat": "Self Confidence"}, {"id": 46, "en": "Challenges make you stronger.", "hi": "चुनौतियाँ आपको मजबूत बनाती हैं।", "ex": "कठिन परिस्थितियों का सामना करने से हमारा अनुभव, साहस और समस्या समाधान की क्षमता बढ़ती है।", "cat": "Self Confidence"}, {"id": 47, "en": "Don’t compare your journey with others.", "hi": "अपनी यात्रा की तुलना दूसरों से मत करो।", "ex": "हर व्यक्ति की परिस्थितियाँ और क्षमताएँ अलग होती हैं। अपनी प्रगति पर ध्यान देना चाहिए।", "cat": "Self Confidence"}, {"id": 48, "en": "Action is the foundation of success.", "hi": "कार्य करना ही सफलता का आधार है।", "ex": "केवल योजना बनाना पर्याप्त नहीं है। सफलता के लिए सही समय पर काम शुरू करना आवश्यक है।", "cat": "Self Confidence"}, {"id": 49, "en": "Make your parents proud.", "hi": "अपने माता-पिता को गर्व महसूस कराओ।", "ex": "अच्छी शिक्षा, अच्छे संस्कार और जिम्मेदार व्यवहार से हम अपने माता-पिता का सम्मान बढ़ा सकते हैं।", "cat": "Self Confidence"}, {"id": 50, "en": "Be a learner today, a leader tomorrow.", "hi": "आज सीखने वाले बनो, कल नेतृत्व करने वाले बनो।", "ex": "जो व्यक्ति आज विनम्रता से सीखता है और अपने ज्ञान को बढ़ाता है, वह भविष्य में दूसरों का मार्गदर्शन करने योग्य बन सकता है।", "cat": "Self Confidence"}];
+const $=id=>document.getElementById(id);
+const icons={"Education":"📚","Hard Work":"🏆","Time & Discipline":"⏰","Character":"🤝","Self Confidence":"🚀"};
+let items=thoughts.slice(),idx=0,pending=null,lastTap=0,flipped=false;
+function clickSound(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.setValueAtTime(880,c.currentTime);o.frequency.exponentialRampToValueAtTime(520,c.currentTime+.055);g.gain.setValueAtTime(.12,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.075);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.08);o.onended=()=>c.close();}catch(e){}}
+function speak(text,lang){if(!("speechSynthesis"in window)){alert("Voice playback is unavailable in this browser.");return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=.9;speechSynthesis.speak(u);}
+function stop(){if("speechSynthesis"in window)speechSynthesis.cancel();}
+function current(){return items[idx]}
+function render(){const t=current();if(!t)return;$("counter").textContent=t.id+" / 50";$("frontCat").textContent="THOUGHT "+t.id+" · "+t.cat.toUpperCase();$("en").textContent=t.en;$("hi").textContent=t.hi;$("explanation").textContent=t.ex;$("illustration").textContent=icons[t.cat]||"💡";$("prev").disabled=idx===0;$("next").disabled=idx===items.length-1;
+$("numbers").innerHTML="";items.forEach((x,i)=>{const b=document.createElement("button");b.textContent=x.id;b.className=i===idx?"active":"";b.addEventListener("click",()=>{clickSound();idx=i;setFlip(false);render();});$("numbers").append(b);});}
+function setFlip(v){flipped=v;$("flipCard").classList.toggle("flipped",v);if(v){const t=current();if(t)speak(t.ex,"hi-IN");}}
+function filter(){const q=$("search").value.trim().toLowerCase(),cat=document.querySelector(".cat.active")?.dataset.cat||"";items=thoughts.filter(t=>(!cat||t.cat===cat)&&(!q||(t.en+" "+t.hi+" "+t.ex+" "+t.cat).toLowerCase().includes(q)));idx=0;setFlip(false);render();}
+function tap(){clickSound();const now=Date.now();if(pending&&now-lastTap<330){clearTimeout(pending);pending=null;lastTap=0;setFlip(!flipped);return;}lastTap=now;if(pending)clearTimeout(pending);pending=setTimeout(()=>{pending=null;const t=current();if(t){if(flipped)speak(t.ex,"hi-IN");else{speak(t.en,"en-IN");setTimeout(()=>{if(!flipped)speak(t.hi,"hi-IN");},2600);}}},330);}
+$("flipCard").addEventListener("click",tap);$("flipCard").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tap();}});
+$("flip").addEventListener("click",()=>{clickSound();setFlip(!flipped);});
+$("listen").addEventListener("click",()=>{clickSound();const t=current();if(!t)return;if(flipped)speak(t.ex,"hi-IN");else{speak(t.en,"en-IN");setTimeout(()=>{if(!flipped)speak(t.hi,"hi-IN");},2600);}});
+$("stop").addEventListener("click",()=>{clickSound();stop();});
+$("prev").addEventListener("click",()=>{if(idx>0){clickSound();idx--;setFlip(false);render();}});
+$("next").addEventListener("click",()=>{if(idx<items.length-1){clickSound();idx++;setFlip(false);render();}});
+$("search").addEventListener("input",filter);
+document.querySelectorAll(".cat").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));b.classList.add("active");filter();}));
+$("share").addEventListener("click",async()=>{clickSound();const t=current();if(!t)return;const text=t.en+"\n"+t.hi+"\n"+t.ex+"\n\nSCIENCE CENTRE LEARNING HUB — Guided by Vishwendra Sir";if(navigator.share){try{await navigator.share({title:"Thought of the Day",text});}catch(e){}}else{try{await navigator.clipboard.writeText(text);alert("Thought copied.");}catch(e){prompt("Copy thought:",text);}}});
+const today=Math.floor(Date.now()/86400000);idx=today%items.length;render();
+
+// Original short motivational song: synthesized backing tune + Hindi spoken-sung lyrics.
+let songTimers=[],songOscillators=[],songAudioContext=null,songPlaying=false;
+function stopSong(){
+ songPlaying=false;songTimers.forEach(clearTimeout);songTimers=[];
+ songOscillators.forEach(o=>{try{o.stop()}catch(e){}});songOscillators=[];
+ if("speechSynthesis"in window)speechSynthesis.cancel();
+ if(songAudioContext){try{songAudioContext.close()}catch(e){}songAudioContext=null;}
+ const status=document.getElementById("songStatus");if(status)status.textContent="Song stopped. / गीत रोक दिया गया।";
+}
+function playSong(){
+ stopSong();const status=document.getElementById("songStatus");songPlaying=true;
+ const lines=["चलो बढ़ें, हम आगे बढ़ें।","सपनों को सच करके दिखाएँ।","मेहनत से हर मंजिल पाएँ।","ज्ञान की रोशनी फैलाएँ।","रुकना नहीं, झुकना नहीं।","मुश्किलों से डरना नहीं।","आज पढ़ेंगे, कल चमकेंगे।","भारत का नाम करेंगे!"];
+ const melody=[523.25,587.33,659.25,783.99,698.46,659.25,587.33,523.25];
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(AC){songAudioContext=new AC();const ctx=songAudioContext;
+   const beat=0.48;
+   melody.forEach((freq,i)=>{const start=ctx.currentTime+i*beat;const osc=ctx.createOscillator(),gain=ctx.createGain();
+    osc.type="triangle";osc.frequency.setValueAtTime(freq,start);
+    gain.gain.setValueAtTime(.0001,start);gain.gain.linearRampToValueAtTime(.075,start+.035);gain.gain.exponentialRampToValueAtTime(.0001,start+.38);
+    osc.connect(gain);gain.connect(ctx.destination);osc.start(start);osc.stop(start+.4);songOscillators.push(osc);
+   });
+  }
+ }catch(e){}
+ if(!("speechSynthesis"in window)){status.textContent="Your browser does not support voice playback. / ब्राउज़र में आवाज़ उपलब्ध नहीं है।";return;}
+ status.textContent="♪ Playing… / गीत चल रहा है…";
+ let i=0;
+ function nextLine(){
+  if(!songPlaying||i>=lines.length){if(songPlaying)status.textContent="🌟 Keep learning, keep shining! / सीखते रहो, चमकते रहो!";songPlaying=false;return;}
+  const u=new SpeechSynthesisUtterance(lines[i]);u.lang="hi-IN";u.rate=.83;u.pitch=1.22;u.volume=1;
+  u.onend=()=>{i++;if(songPlaying){const timer=setTimeout(nextLine,180);songTimers.push(timer);}};
+  u.onerror=()=>{i++;if(songPlaying)nextLine();};
+  speechSynthesis.speak(u);
+ }
+ nextLine();
+}
+document.getElementById("songPlay")?.addEventListener("click",()=>{clickSound();playSong();});
+document.getElementById("songStop")?.addEventListener("click",()=>{clickSound();stopSong();});
+
+</script>
+</body></html>

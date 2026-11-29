@@ -50,6 +50,52 @@ main{max-width:980px;margin:auto;padding:18px clamp(12px,3vw,28px) 38px}
   <button class="cat active" data-cat="">All Thoughts</button><button class="cat" data-cat="Education">Education</button><button class="cat" data-cat="Hard Work">Hard Work</button><button class="cat" data-cat="Time & Discipline">Time & Discipline</button><button class="cat" data-cat="Character">Character</button><button class="cat" data-cat="Self Confidence">Self Confidence</button>
  </div>
  <input class="search" id="search" type="search" placeholder="Search thought / विचार खोजें">
+ 
+<style>
+.feature-hub{margin:18px 0;padding:16px;border-radius:20px;background:#fff;border:1px solid #dce4fb;box-shadow:0 8px 24px #233b7510}
+.feature-hub h2{margin:0 0 5px;color:#17366c}.feature-hub p{color:#66728c;margin:5px 0 12px}
+.feature-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.feature-tabs button,.feature-panel button{border:0;border-radius:11px;padding:11px 8px;background:#e9efff;color:#24499e;font-weight:850;cursor:pointer}
+.feature-tabs button.active{background:#315ff5;color:white}
+.feature-panel{display:none;margin-top:14px;padding:14px;border-radius:15px;background:#f7f9ff;border:1px solid #e1e8fa}
+.feature-panel.active{display:block}.feature-panel h3{margin:0 0 10px;color:#17366c}
+.feature-panel input,.feature-panel textarea,.feature-panel select{width:100%;border:1px solid #cdd6eb;border-radius:10px;padding:11px;font:inherit;margin:5px 0 9px;background:#fff}
+.feature-panel textarea{min-height:90px;resize:vertical}.feature-list{display:grid;gap:8px;margin-top:10px}
+.feature-item{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px;background:white;border:1px solid #e2e8f7;border-radius:12px}
+.feature-item small{display:block;color:#66728c;margin-top:4px}.feature-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.feature-panel button.primary-feature{background:#315ff5;color:#fff}.feature-panel button.danger-feature{background:#fff0ed;color:#a42b2b}
+.feature-note{font-size:.85rem;color:#68748e}.quiz-option{display:block;width:100%;text-align:left;margin:7px 0;background:#fff!important;border:1px solid #dce4f4!important}
+.poster-preview{width:100%;max-width:420px;border-radius:12px;border:1px solid #dce4f4;display:block;margin:10px auto}
+@media(max-width:480px){.feature-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="feature-hub" id="newFeatureHub">
+ <h2>✨ Thought App – Smart Learning Hub</h2>
+ <p>Save thoughts, reflect, practise and create shareable posters. Your saved data stays on this device.</p>
+ <div class="feature-tabs" role="tablist">
+  <button class="active" data-panel="calendarPanel">📅 Daily Calendar</button><button data-panel="favouritePanel">⭐ Favourites</button>
+  <button data-panel="posterPanel">🎨 Poster Maker</button><button data-panel="challengePanel">🧠 Challenge</button>
+  <button data-panel="diaryPanel">📔 Reflection Diary</button><button data-panel="libraryPanel">📚 Thought Library</button>
+ </div>
+ <section class="feature-panel active" id="calendarPanel"><h3>Thought Calendar / विचार कैलेंडर</h3>
+  <label for="calendarDate">Choose date / तारीख चुनें</label><input type="date" id="calendarDate">
+  <div id="calendarThought" class="feature-item"></div><div class="feature-actions"><button class="primary-feature" id="openCalendarThought">Open this thought</button></div>
+ </section>
+ <section class="feature-panel" id="favouritePanel"><h3>My Favourite Thoughts / पसंदीदा विचार</h3><p class="feature-note">Saved only on this device. / इसी डिवाइस पर सुरक्षित।</p><div id="favouriteList" class="feature-list"></div></section>
+ <section class="feature-panel" id="posterPanel"><h3>HD Thought Poster Maker</h3><p class="feature-note">Create a shareable poster from the currently selected thought.</p>
+  <label for="posterTheme">Poster theme</label><select id="posterTheme"><option value="blue">Blue & Purple</option><option value="sunrise">Sunrise</option><option value="green">Fresh Green</option></select>
+  <button class="primary-feature" id="makePoster">Generate Poster</button><canvas id="posterCanvas" width="1080" height="1350" class="poster-preview" hidden></canvas>
+  <div class="feature-actions"><button id="downloadPoster" disabled>⬇ Download PNG</button><button id="sharePoster" disabled>↗ Share Poster</button></div>
+ </section>
+ <section class="feature-panel" id="challengePanel"><h3>Daily Thought Challenge</h3><p class="feature-note">Choose the best meaning of the selected thought.</p><div id="quizQuestion"></div><div id="quizOptions"></div><div id="quizResult" aria-live="polite"></div><div class="feature-actions"><button class="primary-feature" id="newQuiz">New Question</button></div></section>
+ <section class="feature-panel" id="diaryPanel"><h3>My Reflection Diary / मेरी सीख</h3><div id="diaryPrompt" class="feature-item"></div>
+  <label for="diaryText">What did you learn today? / आज आपने क्या सीखा?</label><textarea id="diaryText" placeholder="Write your reflection here..."></textarea>
+  <button class="primary-feature" id="saveDiary">Save Reflection</button><div id="diaryStatus" class="feature-note" aria-live="polite"></div><div id="diaryEntries" class="feature-list"></div>
+ </section>
+ <section class="feature-panel" id="libraryPanel"><h3>Thought Library / विचार संग्रह</h3><p class="feature-note"><span id="libraryCount">50</span> available thoughts. Search by English, Hindi or category. Library structure is ready for future additions up to 500+; only verified, populated entries are counted.</p>
+  <input id="librarySearch" type="search" placeholder="Search all thoughts / सभी विचार खोजें">
+  <div id="libraryResults" class="feature-list"></div>
+ </section>
+</section>
  <div class="topline"><strong>🌞 Thought of the Day</strong><span class="counter" id="counter">1 / 50</span></div>
  <div class="flip-area">
   <div class="flip-card" id="flipCard" role="button" tabindex="0" aria-label="Tap once to listen. Double tap to flip to explanation.">
@@ -142,6 +188,36 @@ function playSong(){
 }
 document.getElementById("songPlay")?.addEventListener("click",()=>{clickSound();playSong();});
 document.getElementById("songStop")?.addEventListener("click",()=>{clickSound();stopSong();});
+
+
+// ===== Same-version Smart Learning Hub features =====
+const safeRead=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key)||"null");return v??fallback}catch(e){return fallback}};
+const safeWrite=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}};
+let favouriteIds=safeRead("sclh_thought_favourites",[]);
+let diaryEntries=safeRead("sclh_thought_diary",[]);
+let quizAnswer=null,posterBlob=null;
+const byId=id=>thoughts.find(t=>t.id===Number(id));
+function showPanel(id){document.querySelectorAll(".feature-panel").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".feature-tabs button").forEach(b=>b.classList.toggle("active",b.dataset.panel===id));if(id==="favouritePanel")renderFavourites();if(id==="diaryPanel")renderDiary();if(id==="libraryPanel")renderLibrary();}
+document.querySelectorAll(".feature-tabs button").forEach(b=>b.addEventListener("click",()=>showPanel(b.dataset.panel)));
+function dailyThought(dateText){const date=dateText?new Date(dateText+"T12:00:00"):new Date();const day=Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000);return thoughts[((day%thoughts.length)+thoughts.length)%thoughts.length];}
+function renderCalendar(){const date=$("calendarDate").value||new Date().toISOString().slice(0,10);const t=dailyThought(date);$("calendarThought").innerHTML="<div><strong>"+t.en+"</strong><small>"+t.hi+" · "+t.cat+"</small></div>";}
+$("calendarDate").value=new Date().toISOString().slice(0,10);$("calendarDate").addEventListener("change",renderCalendar);renderCalendar();
+$("openCalendarThought").addEventListener("click",()=>{const t=dailyThought($("calendarDate").value);items=thoughts.slice();idx=items.findIndex(x=>x.id===t.id);setFlip(false);render();document.querySelector(".topline").scrollIntoView({behavior:"smooth",block:"start"});});
+function renderFavourites(){const box=$("favouriteList");box.innerHTML="";const saved=favouriteIds.map(byId).filter(Boolean);if(!saved.length){box.textContent="No favourites yet. Use the Save Favourite button on a thought.";return;}saved.forEach(t=>{const row=document.createElement("div");row.className="feature-item";const info=document.createElement("div");info.innerHTML="<strong>"+t.en+"</strong><small>"+t.hi+"</small>";const actions=document.createElement("div");const open=document.createElement("button");open.textContent="Open";open.onclick=()=>openThought(t.id);const remove=document.createElement("button");remove.textContent="Remove";remove.className="danger-feature";remove.onclick=()=>{favouriteIds=favouriteIds.filter(id=>id!==t.id);safeWrite("sclh_thought_favourites",favouriteIds);renderFavourites();};actions.append(open,remove);row.append(info,actions);box.append(row);});}
+function openThought(id){items=thoughts.slice();idx=items.findIndex(t=>t.id===id);setFlip(false);render();document.querySelector(".topline").scrollIntoView({behavior:"smooth"});}
+const favBtn=document.createElement("button");favBtn.id="saveFavourite";favBtn.className="soft";favBtn.textContent="☆ Save Favourite";$("share").insertAdjacentElement("afterend",favBtn);
+favBtn.addEventListener("click",()=>{const t=current();if(!t)return;if(favouriteIds.includes(t.id)){favouriteIds=favouriteIds.filter(id=>id!==t.id);favBtn.textContent="☆ Save Favourite";}else{favouriteIds.push(t.id);favBtn.textContent="★ Saved";}safeWrite("sclh_thought_favourites",favouriteIds);});
+function posterDraw(){const t=current();if(!t)return;const c=$("posterCanvas"),ctx=c.getContext("2d"),theme=$("posterTheme").value;const palettes={blue:["#152b70","#665cff","#ffffff"],sunrise:["#7d2c67","#f39b4a","#ffffff"],green:["#075b50","#49a77c","#ffffff"]};const p=palettes[theme];const g=ctx.createLinearGradient(0,0,c.width,c.height);g.addColorStop(0,p[0]);g.addColorStop(1,p[1]);ctx.fillStyle=g;ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle="#ffffff20";ctx.beginPath();ctx.arc(930,180,230,0,Math.PI*2);ctx.fill();ctx.textAlign="center";ctx.fillStyle="#ffdf68";ctx.font="bold 42px Arial";ctx.fillText("THOUGHT OF THE DAY",540,180);ctx.fillStyle=p[2];ctx.font="bold 64px Arial";wrapCanvas(ctx,t.en,540,440,850,82);ctx.fillStyle="#d9ffe9";ctx.font="bold 48px Arial";wrapCanvas(ctx,t.hi,540,760,870,68);ctx.fillStyle="#ffffff";ctx.font="36px Arial";wrapCanvas(ctx,t.ex,540,980,850,52);ctx.fillStyle="#ffdf68";ctx.font="bold 34px Arial";ctx.fillText("SCIENCE CENTRE LEARNING HUB",540,1210);ctx.fillStyle="#ffffff";ctx.font="30px Arial";ctx.fillText("GUIDED BY VISHWENDRA SIR",540,1260);$("posterCanvas").hidden=false;$("downloadPoster").disabled=false;$("sharePoster").disabled=false;c.toBlob(b=>posterBlob=b,"image/png");}
+function wrapCanvas(ctx,text,x,y,maxWidth,lineHeight){const words=text.split(/\s+/);let line="",yy=y;for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>maxWidth&&line){ctx.fillText(line,x,yy);line=word;yy+=lineHeight;}else line=test;}if(line)ctx.fillText(line,x,yy);}
+$("makePoster").addEventListener("click",posterDraw);$("posterTheme").addEventListener("change",()=>{if(!$("posterCanvas").hidden)posterDraw();});
+$("downloadPoster").addEventListener("click",()=>{const a=document.createElement("a");a.download="Thought-of-the-Day.png";a.href=$("posterCanvas").toDataURL("image/png");a.click();});
+$("sharePoster").addEventListener("click",async()=>{if(!posterBlob){$("posterCanvas").toBlob(b=>{posterBlob=b;});}try{const file=new File([posterBlob||await new Promise(r=>$("posterCanvas").toBlob(r))],"thought-poster.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:"Thought of the Day"});else $("downloadPoster").click();}catch(e){$("downloadPoster").click();}});
+function makeQuiz(){const t=current()||thoughts[0];const correct=t.ex;const distractors=thoughts.filter(x=>x.id!==t.id).sort(()=>Math.random()-.5).slice(0,3).map(x=>x.ex);const opts=[correct,...distractors].sort(()=>Math.random()-.5);quizAnswer=correct;$("quizQuestion").innerHTML="<strong>"+t.en+"</strong><p>"+t.hi+"</p>";$("quizOptions").innerHTML="";$("quizResult").textContent="";opts.forEach((opt,i)=>{const b=document.createElement("button");b.className="quiz-option";b.textContent=String.fromCharCode(65+i)+". "+opt;b.onclick=()=>{document.querySelectorAll(".quiz-option").forEach(x=>x.disabled=true);$("quizResult").textContent=opt===quizAnswer?"✅ Correct! Well done. / सही जवाब!":"❌ Not quite. Read the explanation and try a new question. / सही अर्थ फिर से पढ़ें।";$("quizResult").style.color=opt===quizAnswer?"#07804e":"#b13a35";};$("quizOptions").append(b);});}
+$("newQuiz").addEventListener("click",makeQuiz);makeQuiz();
+function renderDiary(){const t=current()||thoughts[0];$("diaryPrompt").innerHTML="<div><strong>"+t.en+"</strong><small>"+t.hi+"</small></div>";$("diaryEntries").innerHTML="";diaryEntries.slice().reverse().forEach(entry=>{const row=document.createElement("div");row.className="feature-item";const d=document.createElement("div");d.innerHTML="<strong>"+entry.date+" · "+entry.thought+"</strong><small>"+entry.note.replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]))+"</small>";const del=document.createElement("button");del.textContent="Delete";del.className="danger-feature";del.onclick=()=>{diaryEntries=diaryEntries.filter(x=>x.id!==entry.id);safeWrite("sclh_thought_diary",diaryEntries);renderDiary();};row.append(d,del);$("diaryEntries").append(row);});}
+$("saveDiary").addEventListener("click",()=>{const note=$("diaryText").value.trim();if(!note){$("diaryStatus").textContent="Please write your reflection first.";return;}const t=current();diaryEntries.push({id:Date.now(),date:new Date().toLocaleDateString(),thought:t.en,note});if(safeWrite("sclh_thought_diary",diaryEntries)){$("diaryText").value="";$("diaryStatus").textContent="Reflection saved on this device.";renderDiary();}else $("diaryStatus").textContent="Storage is full or unavailable. Please copy your reflection.";});
+function renderLibrary(){const q=$("librarySearch").value.trim().toLowerCase();$("libraryCount").textContent=thoughts.length;$("libraryResults").innerHTML="";const found=thoughts.filter(t=>(t.en+" "+t.hi+" "+t.ex+" "+t.cat).toLowerCase().includes(q));found.forEach(t=>{const row=document.createElement("div");row.className="feature-item";const info=document.createElement("div");info.innerHTML="<strong>"+t.id+". "+t.en+"</strong><small>"+t.hi+" · "+t.cat+"</small>";const b=document.createElement("button");b.textContent="Open";b.onclick=()=>openThought(t.id);row.append(info,b);$("libraryResults").append(row);});if(!found.length)$("libraryResults").textContent="No matching thoughts found."; }
+$("librarySearch").addEventListener("input",renderLibrary);renderLibrary();
 
 </script>
 </body></html>

@@ -38,6 +38,42 @@ main{max-width:980px;margin:auto;padding:18px clamp(12px,3vw,28px) 38px}
 .song-play{background:#ffdc55;color:#23346e}.song-stop{background:#fff;color:#263d86}
 .song-status{text-align:center;color:#e4eaff;font-size:.85rem;margin-top:9px;min-height:1.3em}
 
+
+/* Modern editorial home layout + offline vector artwork */
+:root{--blue:#315ff5;--navy:#14285f;--purple:#665cff;--ink:#17244a;--surface:#fff;--muted:#687594}
+body{background:radial-gradient(ellipse at 12% 0%,#e6ecff 0,transparent 38%),linear-gradient(180deg,#f5f7ff,#f8f9ff 48%,#eef2ff);color:var(--ink)}
+header{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#101f55,#315ff5 58%,#765dff);padding:18px clamp(16px,5vw,64px);box-shadow:0 12px 35px #182c6826}
+header:after{content:"";position:absolute;z-index:-1;width:280px;height:280px;border:1px solid #ffffff30;border-radius:50%;right:4%;top:-170px;box-shadow:0 0 0 32px #ffffff0a,0 0 0 68px #ffffff08}
+.brand{letter-spacing:-.025em}.head-pill{background:#ffffff16;backdrop-filter:blur(12px)}
+main{max-width:1160px;padding:clamp(14px,3vw,30px) clamp(12px,3vw,28px) 52px}
+.intro{display:none}
+.home-hero{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:22px;align-items:center;overflow:hidden;margin:10px 0 22px;padding:clamp(22px,4vw,44px);border-radius:30px;background:linear-gradient(125deg,#101f55 0%,#244ac0 52%,#7158f6 100%);color:#fff;box-shadow:0 24px 60px #203d8c30}
+.home-hero:before{content:"";position:absolute;width:390px;height:390px;border:1px solid #ffffff22;border-radius:50%;right:13%;top:-230px;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff06}
+.hero-copy,.hero-art{position:relative;z-index:1}.hero-kicker{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:99px;background:#ffffff18;border:1px solid #ffffff35;font-size:.78rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+.hero-copy h1{font-size:clamp(2rem,5.2vw,3.7rem);line-height:1.05;letter-spacing:-.045em;margin:17px 0 12px;max-width:650px}.hero-copy p{font-size:clamp(1rem,2vw,1.15rem);line-height:1.65;color:#e0e8ff;max-width:560px;margin:0}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.hero-cta a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:13px;padding:13px 17px;font-weight:900}.hero-cta .hero-main{background:#ffdc67;color:#182b65}.hero-cta .hero-alt{background:#ffffff18;border:1px solid #ffffff50;color:#fff}
+.hero-art{width:100%;max-width:470px;justify-self:end;filter:drop-shadow(0 22px 30px #07164450)}
+.home-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 24px}
+.home-stat{padding:14px 16px;border:1px solid #e1e7fa;background:#ffffffc9;border-radius:16px;box-shadow:0 8px 22px #203a7b08}
+.home-stat strong{display:block;color:#2449a6;font-size:1.25rem}.home-stat span{font-size:.82rem;color:#687594}
+.home-section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:26px 2px 12px}.home-section-title h2{margin:0;color:#14285f;font-size:clamp(1.25rem,3vw,1.65rem);letter-spacing:-.02em}.home-section-title p{margin:3px 0 0;color:#71809d;font-size:.9rem}
+.category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 24px}
+.cat{min-height:112px;text-align:left;padding:17px;border-radius:19px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;box-shadow:0 12px 26px #233b7518;transition:transform .2s,box-shadow .2s}
+.cat:hover{transform:translateY(-3px);box-shadow:0 17px 32px #233b7526}
+.cat:before{font-size:1.65rem}.cat:nth-child(1):before{content:"✦"}.cat:nth-child(2):before{content:"🏆"}.cat:nth-child(3):before{content:"⚡"}.cat:nth-child(4):before{content:"⏳"}.cat:nth-child(5):before{content:"🤝"}.cat:nth-child(6):before{content:"🚀"}
+.cat:nth-child(1){background:linear-gradient(135deg,#1266cb,#3797ec)}.cat:nth-child(2){background:linear-gradient(135deg,#d94c20,#f28b40)}.cat:nth-child(3){background:linear-gradient(135deg,#008b83,#20b6a2)}.cat:nth-child(4){background:linear-gradient(135deg,#5144c7,#8873ff)}.cat:nth-child(5){background:linear-gradient(135deg,#bd3158,#ee6683);grid-column:auto;max-width:none}.cat:nth-child(6){background:linear-gradient(135deg,#2449a6,#5287ed)}
+.cat.active{outline:3px solid #ffd85c;outline-offset:2px}
+.search{border-radius:15px;padding:15px 17px;box-shadow:0 8px 22px #233b7508}
+.topline{margin:22px 0 12px}.counter{background:#e5ebff}
+.flip-card{min-height:390px}.face{border-radius:28px}.front{background:linear-gradient(145deg,#fff,#eaf1ff);border:1px solid #d9e3ff}.back{background:linear-gradient(145deg,#fff8df,#fff);border:1px solid #f1d98e}
+.action-row button,.nav-row button,.action-row a{border-radius:14px;box-shadow:0 6px 14px #233b7510}
+.feature-hub{border-radius:24px;padding:clamp(15px,3vw,24px);box-shadow:0 15px 36px #233b7510}
+.feature-tabs button{border-radius:13px}.feature-panel{border-radius:17px}
+.song-panel{border-radius:25px}
+.footer{padding:20px 0}
+@media(max-width:760px){.home-hero{grid-template-columns:1fr;gap:8px}.hero-art{max-width:330px;justify-self:center;margin-top:2px}.hero-copy h1{max-width:100%}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-stats{gap:7px}.home-stat{padding:11px}.home-stat strong{font-size:1.05rem}}
+@media(max-width:440px){.home-hero{padding:22px 18px;border-radius:23px}.hero-art{max-width:270px}.category-grid{gap:9px}.cat{min-height:98px;padding:13px;border-radius:16px}.home-stat span{font-size:.73rem}.home-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 </style>
 
 <!-- Standalone restored edition: no missing Firebase lock dependencies -->
@@ -45,6 +81,27 @@ main{max-width:980px;margin:auto;padding:18px clamp(12px,3vw,28px) 38px}
 <body>
 <header><div class="brand">🌟 SCIENCE CENTRE LEARNING HUB<small>GUIDED BY VISHWENDRA SIR</small></div><span class="head-pill">50 Restored Thoughts + Voice Studio</span></header>
 <main>
+ 
+<section class="home-hero" id="homeTop">
+ <div class="hero-copy">
+  <span class="hero-kicker">🌟 Learn • Listen • Grow</span>
+  <h1>One Thought Can Change Your Day.</h1>
+  <p>हर दिन एक नया विचार, नई प्रेरणा और बेहतर बनने का एक अवसर। Explore bilingual thoughts, listen to explanations and build a positive learning habit.</p>
+  <div class="hero-cta"><a class="hero-main" href="#dailyThoughtStart">Explore Today’s Thought&nbsp; →</a><a class="hero-alt" href="#newFeatureHub">Explore Learning Tools</a></div>
+ </div>
+ <svg class="hero-art" viewBox="0 0 520 390" role="img" aria-label="High definition vector illustration of an open glowing book, rising stars and a lightbulb">
+  <defs><linearGradient id="bookA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff2a6"/><stop offset="1" stop-color="#ffb84d"/></linearGradient><linearGradient id="bookB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c9d9ff"/></linearGradient><radialGradient id="glow"><stop stop-color="#ffe88a" stop-opacity=".8"/><stop offset="1" stop-color="#ffe88a" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="315" cy="160" r="155" fill="url(#glow)"/><circle cx="410" cy="72" r="6" fill="#ffdf72"/><circle cx="100" cy="95" r="5" fill="#fff"/><path d="M100 48v28m-14-14h28M430 150v24m-12-12h24" stroke="#ffdf72" stroke-width="4" stroke-linecap="round"/>
+  <path d="M105 272Q188 220 260 272Q337 220 420 272L420 330Q338 282 260 334Q180 282 105 330Z" fill="#111d52" opacity=".4"/>
+  <path d="M105 245Q185 190 260 248V322Q184 270 105 315Z" fill="url(#bookB)" stroke="#fff" stroke-width="5"/><path d="M260 248Q338 190 420 245V315Q338 270 260 322Z" fill="url(#bookA)" stroke="#fff" stroke-width="5"/><path d="M260 248V322" stroke="#6e76b9" stroke-width="5"/>
+  <path d="M135 260q48-24 95-3M135 278q48-24 95-3M135 296q48-24 95-3M290 257q49-21 98 3M290 277q49-21 98 3M290 297q49-21 98 3" fill="none" stroke="#7889c5" stroke-width="5" stroke-linecap="round"/>
+  <path d="M245 80a58 58 0 1 1 74 55v26h-38v-26a58 58 0 0 1-36-55Z" fill="#ffdf72" stroke="#fff" stroke-width="5"/><path d="M276 162h42m-38 12h34" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M282 95l18 20 25-40" fill="none" stroke="#6c58d8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M182 165l10 18 20 3-15 14 4 20-19-10-18 10 4-20-15-14 20-3Z" fill="#fff" opacity=".95"/><path d="M385 190l8 14 16 2-12 11 3 16-15-8-14 8 3-16-12-11 16-2Z" fill="#ffdf72"/>
+ </svg>
+</section>
+<div class="home-stats"><div class="home-stat"><strong>50+</strong><span>Bilingual Thoughts</span></div><div class="home-stat"><strong>6</strong><span>Smart Learning Tools</span></div><div class="home-stat"><strong>2 Languages</strong><span>Hindi + English</span></div></div>
+<div class="home-section-title"><div><h2>Explore by Category</h2><p>Choose a theme and find your daily inspiration.</p></div></div>
+
  <div class="intro"><h1>Thought App — Education & Motivation</h1><p>एक विचार रोज़ · Learn • Listen • Grow</p><p><strong>Restored working edition:</strong> 50 bilingual thought cards with explanations, flip cards, search, sharing and built-in voice playback. Advanced Voice Studio is also available below.</p></div>
  <div class="category-grid" id="categories">
   <button class="cat active" data-cat="">All Thoughts</button><button class="cat" data-cat="Education">Education</button><button class="cat" data-cat="Hard Work">Hard Work</button><button class="cat" data-cat="Time & Discipline">Time & Discipline</button><button class="cat" data-cat="Character">Character</button><button class="cat" data-cat="Self Confidence">Self Confidence</button>
@@ -96,7 +153,7 @@ main{max-width:980px;margin:auto;padding:18px clamp(12px,3vw,28px) 38px}
   <div id="libraryResults" class="feature-list"></div>
  </section>
 </section>
- <div class="topline"><strong>🌞 Thought of the Day</strong><span class="counter" id="counter">1 / 50</span></div>
+ <div class="topline" id="dailyThoughtStart"><strong>🌞 Thought of the Day</strong><span class="counter" id="counter">1 / 50</span></div>
  <div class="flip-area">
   <div class="flip-card" id="flipCard" role="button" tabindex="0" aria-label="Tap once to listen. Double tap to flip to explanation.">
    <section class="face front"><div class="face-label" id="frontCat">THOUGHT 1 · EDUCATION</div><div class="thought-en" id="en"></div><div class="thought-hi" id="hi"></div><div class="tap-hint">🔊 TAP ONCE: HEAR THOUGHT<br>🔄 DOUBLE TAP: FLIP FOR EXPLANATION</div></section>

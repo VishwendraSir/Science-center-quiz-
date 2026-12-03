@@ -1,0 +1,29 @@
+GEOMETRICAL SHAPES EXPLORER — V2.1 AUDIT REPORT
+Date: 03 December 2026
+
+SOURCE REVIEW
+- HTML, CSS and JavaScript source was reviewed.
+- Learning content includes 8 2D shapes, 5 3D shapes and 10 quiz questions.
+- No external HTTP(S) dependencies were found in the app source.
+
+ISSUES REVIEWED / FIXES
+- Quiz finish and restart flow is included.
+- Language switching preserves the selected question and answered state.
+- Correct and incorrect answer highlighting is restored after a language change.
+- English, Hindi and bilingual interface modes are included.
+
+STATIC VERIFICATION
+- ZIP integrity: PASS in the generated release archive.
+- JavaScript syntax check (Node.js --check): PASS.
+- HTML parser: PASS.
+- Duplicate static IDs: none found.
+- External HTTP(S) references: none found.
+
+RUNTIME TEST LIMITATION
+- Automated headless browser execution was blocked by an environment restriction.
+- Real Android browser taps, visual rendering and scrolling have not been certified.
+- Please test language switching mid-quiz, all 10 answers, Finish, Restart and mobile scrolling on the target device.
+
+PROJECT NOTE
+- V2.1 is a replacement rebuild because the original upload was corrupted.
+- The original corrupted source was not recovered or modified.

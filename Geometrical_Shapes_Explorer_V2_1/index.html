@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <meta name="theme-color" content="#1e2b6b">
-<title>Geometrical Shapes Explorer V4.0 | Science Centre Learning Hub</title>
+<title>Geometrical Shapes Explorer V4.1 HD | Science Centre Learning Hub</title>
 <style>
 :root {
   color-scheme: light;
@@ -1071,6 +1071,22 @@ body.dark .btn.alt { color: #c7d2fe; }
   .card-box { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
   body { background: #fff; color: #000; }
 }
+
+/* V4.1 HD visual poster gallery */
+.hd-gallery { margin: 22px 0 28px; }
+.hd-gallery-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:16px; }
+.hd-gallery-card { background:var(--surface); border:1.5px solid var(--line); border-radius:22px; overflow:hidden; box-shadow:var(--shadow); transition:transform .18s ease,box-shadow .18s ease; }
+.hd-gallery-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-lg); }
+.hd-gallery-art { height:154px; display:grid; place-items:center; overflow:hidden; }
+.hd-gallery-art svg { width:100%; height:100%; }
+.hd-gallery-copy { padding:14px 16px; }
+.hd-gallery-copy h3 { margin:0 0 5px; font-size:16px; }
+.hd-gallery-copy p { margin:0; color:var(--muted); font-size:12.5px; }
+.hd-gallery-tip { margin-top:12px; padding:12px 14px; border-radius:14px; background:var(--soft); color:var(--ink); font-size:12.5px; }
+@media (prefers-reduced-motion: reduce) {
+  .hd-gallery-card, .hd-gallery-card:hover { transition:none; transform:none; }
+}
+
 </style>
 </head>
 <body>
@@ -1081,7 +1097,7 @@ body.dark .btn.alt { color: #c7d2fe; }
       <div class="brand-mark">⌬</div>
       <div>
         <strong>SCIENCE CENTRE</strong>
-        <small>SHAPES EXPLORER V4.0</small>
+        <small>SHAPES EXPLORER V4.1 HD</small>
       </div>
     </div>
     <div>
@@ -1104,7 +1120,7 @@ body.dark .btn.alt { color: #c7d2fe; }
   <!-- Main Workspace -->
   <main class="main">
     <header class="topbar">
-      <div class="mobile-brand"><span>⌬</span> SCIENCE CENTRE V4.0</div>
+      <div class="mobile-brand"><span>⌬</span> SCIENCE CENTRE V4.1 HD</div>
       <div class="crumb">Learning Hub &nbsp;/&nbsp; <b id="crumb">Shape Library</b></div>
       <div class="top-actions">
         <select id="language" class="select" aria-label="Language Mode">
@@ -1139,6 +1155,54 @@ body.dark .btn.alt { color: #c7d2fe; }
           </div>
         </div>
       </div>
+
+
+      <section class="hd-gallery" aria-labelledby="hdGalleryTitle">
+        <div class="section-head">
+          <div>
+            <h2 id="hdGalleryTitle">HD Visual Poster Gallery / चित्र गैलरी</h2>
+            <p>Clear classroom-ready visual guides for 2D shapes, 3D solids and everyday geometry.</p>
+          </div>
+          <span class="pill">V4.1 · HD VISUALS</span>
+        </div>
+        <div class="hd-gallery-grid">
+          <article class="hd-gallery-card">
+            <div class="hd-gallery-art" style="background:linear-gradient(135deg,#eef2ff,#fce7f3);">
+              <svg viewBox="0 0 400 180" role="img" aria-label="Circle, triangle and square">
+                <circle cx="80" cy="95" r="46" fill="#6366f1"/>
+                <polygon points="185,42 232,140 138,140" fill="#ec4899"/>
+                <rect x="255" y="48" width="90" height="90" rx="14" fill="#10b981"/>
+              </svg>
+            </div>
+            <div class="hd-gallery-copy"><h3>Flat 2D Shapes / समतल आकृतियाँ</h3><p>Circle, triangle, square and polygons. पहचानें sides और corners.</p></div>
+          </article>
+          <article class="hd-gallery-card">
+            <div class="hd-gallery-art" style="background:linear-gradient(135deg,#e0f2fe,#ede9fe);">
+              <svg viewBox="0 0 400 180" role="img" aria-label="Cube, sphere and cylinder">
+                <polygon points="100,40 142,62 100,84 58,62" fill="#818cf8"/>
+                <polygon points="58,62 100,84 100,136 58,114" fill="#6366f1"/>
+                <polygon points="142,62 100,84 100,136 142,114" fill="#4338ca"/>
+                <circle cx="215" cy="90" r="44" fill="#f472b6"/>
+                <path d="M290 56 V124 A34 12 0 0 0 358 124 V56 Z" fill="#06b6d4"/>
+                <ellipse cx="324" cy="56" rx="34" ry="12" fill="#67e8f9"/>
+              </svg>
+            </div>
+            <div class="hd-gallery-copy"><h3>Solid 3D Shapes / ठोस आकृतियाँ</h3><p>Cube, cuboid, sphere, cylinder, cone, pyramids and prisms.</p></div>
+          </article>
+          <article class="hd-gallery-card">
+            <div class="hd-gallery-art" style="background:linear-gradient(135deg,#fef3c7,#dcfce7);">
+              <svg viewBox="0 0 400 180" role="img" aria-label="Everyday objects showing geometric shapes">
+                <circle cx="95" cy="90" r="42" fill="#f59e0b"/>
+                <circle cx="95" cy="90" r="28" fill="#fef3c7"/>
+                <polygon points="205,40 250,132 160,132" fill="#f97316"/>
+                <rect x="280" y="45" width="76" height="90" rx="12" fill="#16a34a"/>
+              </svg>
+            </div>
+            <div class="hd-gallery-copy"><h3>Everyday Geometry / दैनिक जीवन</h3><p>Wheels, coins, pizza slices, dice, boxes and cones around us.</p></div>
+          </article>
+        </div>
+        <div class="hd-gallery-tip"><b>Learning tip / सीखने की टिप:</b> Observe the poster, then open the Interactive Shape Library below to explore each shape's properties and real-life examples.</div>
+      </section>
 
       <div class="stats">
         <div class="stat"><div class="stat-icon si-1">▱</div><div><strong>10</strong><small>2D Shapes / समतल</small></div></div>

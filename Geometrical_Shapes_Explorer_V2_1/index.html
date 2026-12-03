@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#243b80">
+<title>Geometrical Shapes Explorer V2.1 | Class 3–4</title>
+<style>
+:root{--navy:#243b80;--blue:#3d6ee8;--sky:#eaf1ff;--ink:#18233b;--muted:#65718a;--green:#13845b;--yellow:#fff2c8;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:#f4f7fc;color:var(--ink)}
+header{background:linear-gradient(120deg,#243b80,#536fe0);color:white;padding:22px 16px 26px;text-align:center}
+header h1{margin:0;font-size:clamp(1.45rem,4vw,2.2rem)}header p{margin:7px 0 0;opacity:.92}
+.wrap{max-width:1100px;margin:auto;padding:16px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:12px 0 18px}
+button,select{font:inherit;border:0;border-radius:12px;padding:11px 15px;cursor:pointer}
+button{background:var(--blue);color:white;font-weight:650}button.secondary{background:#e4eaff;color:#243b80}button:focus-visible,select:focus-visible{outline:3px solid #ffbd45;outline-offset:2px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button[aria-selected=true]{background:#182d6c}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.card{background:white;border:1px solid #e3e9f5;border-radius:18px;padding:15px;box-shadow:0 4px 15px #263b8010}
+.shape-art{height:130px;display:grid;place-items:center;background:linear-gradient(135deg,#f4f7ff,#e8efff);border-radius:13px;margin-bottom:12px}
+.shape-art svg{width:125px;height:112px;overflow:visible}
+.card h3{margin:5px 0;font-size:1.15rem}.card p{margin:5px 0;color:var(--muted);line-height:1.45}
+.tag{display:inline-block;background:#e9f7f1;color:#116747;border-radius:99px;padding:4px 9px;font-size:.78rem;font-weight:700;margin-top:7px}
+.panel{background:white;border:1px solid #e3e9f5;border-radius:18px;padding:18px;margin-top:16px}
+.panel h2{margin:0 0 10px}.question{font-size:1.12rem;font-weight:700;margin:12px 0}
+.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px}.answers button{background:#edf2ff;color:#243b80;text-align:left}.answers button.correct{background:#d9f5e8;color:#116747}.answers button.wrong{background:#ffe1e1;color:#a32626}
+.feedback{min-height:28px;font-weight:700;margin-top:12px}.score{font-weight:800;color:var(--green)}
+.hidden{display:none!important}.small{font-size:.9rem;color:var(--muted)}footer{text-align:center;padding:25px 12px;color:var(--muted);font-size:.85rem}
+@media(max-width:520px){.wrap{padding:11px}.card{padding:12px}.toolbar{align-items:stretch}.tabs{width:100%}.tabs button{flex:1;padding:10px 8px}}
+</style>
+</head>
+<body>
+<header><h1>Geometrical Shapes Explorer</h1><p>Class 3–4 • Learn • Observe • Practise | ज्यामितीय आकृतियाँ</p></header>
+<main class="wrap">
+ <div class="toolbar">
+  <div class="tabs" role="tablist" aria-label="Learning sections">
+   <button class="tab" data-tab="learn" aria-selected="true" data-i18n="tabLearn">Learn आकृतियाँ</button>
+   <button class="tab" data-tab="quiz" aria-selected="false" data-i18n="tabQuiz">Quiz अभ्यास</button>
+   <button class="tab" data-tab="about" aria-selected="false" data-i18n="tabAbout">About जानकारी</button>
+  </div>
+  <label><span class="small">Language / भाषा </span>
+   <select id="language" aria-label="Choose language"><option value="both">Both / दोनों</option><option value="en">English</option><option value="hi">हिन्दी</option></select>
+  </label>
+ </div>
+ <section id="learn">
+  <div class="toolbar"><div><h2 style="margin:0" data-i18n="twoDTitle">2D Shapes / समतल आकृतियाँ</h2><div class="small" data-i18n="twoDDesc">Flat shapes have length and width.</div></div></div>
+  <div id="twoD" class="grid"></div>
+  <div class="toolbar" style="margin-top:24px"><div><h2 style="margin:0" data-i18n="threeDTitle">3D Shapes / ठोस आकृतियाँ</h2><div class="small" data-i18n="threeDDesc">Solid shapes have length, width and height.</div></div></div>
+  <div id="threeD" class="grid"></div>
+ </section>
+ <section id="quiz" class="panel hidden">
+  <h2 data-i18n="quizTitle">Quick Quiz / छोटा अभ्यास</h2>
+  <p class="small" data-i18n="quizDesc">Choose the correct answer. सही उत्तर चुनिए।</p>
+  <div class="toolbar"><span id="progress">Question 1 of 10</span><span class="score" id="score">Score: 0</span></div>
+  <div class="question" id="question"></div><div class="answers" id="answers"></div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <button id="next" class="secondary" disabled>Next / अगला प्रश्न</button>
+ </section>
+ <section id="about" class="panel hidden">
+  <h2 data-i18n="aboutTitle">About this app / ऐप के बारे में</h2>
+  <p>Made for Class 3–4 learners to recognise common 2D and 3D geometrical shapes. This app works offline after download and does not send data anywhere.</p>
+  <p>कक्षा 3–4 के विद्यार्थियों के लिए सामान्य 2D और 3D आकृतियों को पहचानने का अभ्यास। यह ऐप डाउनलोड होने के बाद बिना इंटरनेट के भी चलता है।</p>
+  <p class="small">Science Centre Learning Hub • Guided by Vishwendra Sir</p>
+ </section>
+</main>
+<footer>SCIENCE CENTRE LEARNING HUB — Guided by Vishwendra Sir</footer>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+let language = 'both';
+const uiText = {
+ en:{tabLearn:'Learn Shapes',tabQuiz:'Quiz',tabAbout:'About',twoDTitle:'2D Shapes',twoDDesc:'Flat shapes have length and width.',threeDTitle:'3D Shapes',threeDDesc:'Solid shapes have length, width and height.',quizTitle:'Quick Quiz',quizDesc:'Choose the correct answer.',aboutTitle:'About this app',question:'Question',of:'of',score:'Score',next:'Next',finish:'Finish',restart:'Restart',correct:'Correct! Well done!',wrong:'Not quite. The correct answer is highlighted.',complete:'Quiz complete! Your score is',tryAgain:'Try again to improve your score.',answered:'Answer recorded. Continue to the next question.'},
+ hi:{tabLearn:'आकृतियाँ सीखें',tabQuiz:'अभ्यास',tabAbout:'जानकारी',twoDTitle:'2D समतल आकृतियाँ',twoDDesc:'समतल आकृतियों की लंबाई और चौड़ाई होती है।',threeDTitle:'3D ठोस आकृतियाँ',threeDDesc:'ठोस आकृतियों की लंबाई, चौड़ाई और ऊँचाई होती है।',quizTitle:'छोटा अभ्यास',quizDesc:'सही उत्तर चुनिए।',aboutTitle:'इस ऐप के बारे में',question:'प्रश्न',of:'में से',score:'अंक',next:'अगला',finish:'समाप्त',restart:'दोबारा शुरू करें',correct:'सही! बहुत अच्छा!',wrong:'सही नहीं। सही उत्तर हरे रंग में है।',complete:'अभ्यास पूरा! आपका स्कोर है',tryAgain:'अंक बेहतर करने के लिए फिर अभ्यास करें।',answered:'उत्तर दर्ज हो गया। अगले प्रश्न पर जाएँ।'}
+};
+function t(key){const en=uiText.en[key],hi=uiText.hi[key];return language==='hi'?hi:language==='both'?`${en} / ${hi}`:en}
+function bilingual(en,hi){return language==='en'?en:language==='hi'?hi:`${en} / ${hi}`}
+const shapes2=[
+ {en:'Circle',hi:'वृत्त',desc:'A round shape. It has no sides and no corners.',hdesc:'गोल आकृति। इसकी कोई भुजा और कोना नहीं होता।',svg:'<circle cx="60" cy="55" r="43"/>',fact:'One curved boundary',hfact:'एक वक्र सीमा'},
+ {en:'Triangle',hi:'त्रिभुज',desc:'A shape with 3 straight sides and 3 corners.',hdesc:'3 सीधी भुजाएँ और 3 कोने।',svg:'<polygon points="60,10 108,98 12,98"/>',fact:'3 sides',hfact:'3 भुजाएँ'},
+ {en:'Square',hi:'वर्ग',desc:'4 equal sides and 4 corners.',hdesc:'4 बराबर भुजाएँ और 4 कोने।',svg:'<rect x="19" y="14" width="82" height="82"/>',fact:'All sides equal',hfact:'सभी भुजाएँ बराबर'},
+ {en:'Rectangle',hi:'आयत',desc:'4 sides; opposite sides are equal.',hdesc:'4 भुजाएँ; आमने-सामने की भुजाएँ बराबर।',svg:'<rect x="8" y="28" width="104" height="55"/>',fact:'4 corners',hfact:'4 कोने'},
+ {en:'Oval',hi:'अंडाकार',desc:'A rounded, stretched shape.',hdesc:'लंबी गोलाकार आकृति।',svg:'<ellipse cx="60" cy="55" rx="51" ry="34"/>',fact:'No corners',hfact:'कोई कोना नहीं'},
+ {en:'Pentagon',hi:'पंचभुज',desc:'A polygon with 5 straight sides.',hdesc:'5 सीधी भुजाओं वाला बहुभुज।',svg:'<polygon points="60,8 109,44 90,101 30,101 11,44"/>',fact:'5 sides',hfact:'5 भुजाएँ'},
+ {en:'Hexagon',hi:'षट्भुज',desc:'A polygon with 6 straight sides.',hdesc:'6 सीधी भुजाओं वाला बहुभुज।',svg:'<polygon points="30,15 90,15 112,55 90,95 30,95 8,55"/>',fact:'6 sides',hfact:'6 भुजाएँ'},
+ {en:'Rhombus',hi:'समचतुर्भुज',desc:'A 4-sided shape with all sides equal.',hdesc:'चार बराबर भुजाओं वाली आकृति।',svg:'<polygon points="60,8 108,55 60,102 12,55"/>',fact:'4 equal sides',hfact:'4 बराबर भुजाएँ'}
+];
+const shapes3=[
+ {en:'Cube',hi:'घन',desc:'A solid with 6 equal square faces.',hdesc:'6 बराबर वर्गाकार फलकों वाला ठोस।',svg:'<path d="M20 35 L66 12 L108 34 L62 58 Z M20 35 V85 L62 108 V58 M62 58 L108 34 V83 L62 108"/>',fact:'6 faces, 12 edges',hfact:'6 फलक, 12 किनारे'},
+ {en:'Cuboid',hi:'घनाभ',desc:'A box-shaped solid with 6 rectangular faces.',hdesc:'डिब्बे जैसी आकृति, 6 आयताकार फलक।',svg:'<path d="M12 38 L67 18 L110 35 L55 56 Z M12 38 V83 L55 103 V56 M55 56 L110 35 V80 L55 103"/>',fact:'Like a book',hfact:'किताब जैसा'},
+ {en:'Sphere',hi:'गोला',desc:'A perfectly round solid; no edges or vertices.',hdesc:'पूर्ण गोल ठोस; कोई किनारा या शीर्ष नहीं।',svg:'<circle cx="60" cy="57" r="44"/><ellipse cx="60" cy="57" rx="19" ry="44" fill="none" stroke="#fff" stroke-width="2"/><path d="M17 57 H103" fill="none" stroke="#fff" stroke-width="2"/>',fact:'Like a ball',hfact:'गेंद जैसा'},
+ {en:'Cylinder',hi:'बेलन',desc:'Has 2 circular flat faces and one curved surface.',hdesc:'2 गोल समतल फलक और एक वक्र सतह।',svg:'<path d="M20 28 C20 7 100 7 100 28 V84 C100 105 20 105 20 84 Z M20 28 C20 49 100 49 100 28"/>',fact:'Like a tin can',hfact:'डिब्बे जैसा'},
+ {en:'Cone',hi:'शंकु',desc:'Has one circular base and one pointed vertex.',hdesc:'एक गोल आधार और एक नुकीला शीर्ष।',svg:'<path d="M60 10 L17 91 C17 111 103 111 103 91 Z M17 91 C17 111 103 111 103 91"/>',fact:'Like an ice-cream cone',hfact:'आइसक्रीम कोन जैसा'}
+];
+function shapeCard(s){return `<article class="card"><div class="shape-art"><svg viewBox="0 0 120 120" role="img" aria-label="${s.en} / ${s.hi}"><g fill="#6a8df0" stroke="#294da8" stroke-width="3" stroke-linejoin="round">${s.svg}</g></svg></div><h3>${bilingual(s.en,s.hi)}</h3><p>${bilingual(s.desc,s.hdesc)}</p><span class="tag">${bilingual(s.fact,s.hfact)}</span></article>`}
+function renderShapes(){$('twoD').innerHTML=shapes2.map(shapeCard).join('');$('threeD').innerHTML=shapes3.map(shapeCard).join('')}
+const questions=[
+ {q:'How many sides does a triangle have?',h:'त्रिभुज की कितनी भुजाएँ होती हैं?',a:[['2','2'],['3','3'],['4','4']],c:1},
+ {q:'Which shape has 4 equal sides?',h:'किस आकृति की 4 बराबर भुजाएँ होती हैं?',a:[['Square','वर्ग'],['Rectangle','आयत'],['Oval','अंडाकार']],c:0},
+ {q:'A ball is shaped like a…',h:'गेंद किस जैसी होती है?',a:[['Cube','घन'],['Sphere','गोला'],['Cone','शंकु']],c:1},
+ {q:'How many faces does a cube have?',h:'घन के कितने फलक होते हैं?',a:[['4','4'],['6','6'],['8','8']],c:1},
+ {q:'Which shape has no corners?',h:'किस आकृति के कोने नहीं होते?',a:[['Circle','वृत्त'],['Triangle','त्रिभुज'],['Square','वर्ग']],c:0},
+ {q:'A cylinder has how many circular flat faces?',h:'बेलन के कितने गोल समतल फलक होते हैं?',a:[['1','1'],['2','2'],['3','3']],c:1},
+ {q:'Which is a 3D shape?',h:'कौन-सी 3D आकृति है?',a:[['Rectangle','आयत'],['Pentagon','पंचभुज'],['Cuboid','घनाभ']],c:2},
+ {q:'How many sides does a hexagon have?',h:'षट्भुज की कितनी भुजाएँ होती हैं?',a:[['5','5'],['6','6'],['7','7']],c:1},
+ {q:'Which solid has one pointed vertex and a circular base?',h:'किस ठोस का एक नुकीला शीर्ष और गोल आधार है?',a:[['Cone','शंकु'],['Sphere','गोला'],['Cube','घन']],c:0},
+ {q:'Opposite sides of a rectangle are…',h:'आयत की आमने-सामने की भुजाएँ होती हैं…',a:[['Unequal','असमान'],['Equal','बराबर'],['Curved','वक्र']],c:1}
+];
+let questionIndex=0,points=0,answered=false,finished=false,selectedAnswer=null;
+function applyLanguage(){document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;el.textContent=language==='both'?({tabLearn:'Learn आकृतियाँ',tabQuiz:'Quiz अभ्यास',tabAbout:'About जानकारी',twoDTitle:'2D Shapes / समतल आकृतियाँ',twoDDesc:'Flat shapes have length and width. / समतल आकृतियों की लंबाई और चौड़ाई होती है।',threeDTitle:'3D Shapes / ठोस आकृतियाँ',threeDDesc:'Solid shapes have length, width and height. / ठोस आकृतियों की लंबाई, चौड़ाई और ऊँचाई होती है।',quizTitle:'Quick Quiz / छोटा अभ्यास',quizDesc:'Choose the correct answer. / सही उत्तर चुनिए।',aboutTitle:'About this app / ऐप के बारे में'})[key]:t(key)});renderShapes();renderQuestion()}
+function renderQuestion(){
+ $('score').textContent=`${t('score')}: ${points}`;
+ $('progress').textContent=`${t('question')} ${Math.min(questionIndex+1,questions.length)} ${t('of')} ${questions.length}`;
+ if(finished){$('question').textContent=`${t('complete')} ${points} / ${questions.length}.`;$('answers').innerHTML='';$('feedback').textContent=t('tryAgain');$('next').textContent=t('restart');$('next').disabled=false;return}
+ const q=questions[questionIndex];$('question').textContent=bilingual(q.q,q.h);$('feedback').textContent='';$('next').textContent=questionIndex===questions.length-1?t('finish'):t('next');$('next').disabled=true;
+ $('answers').innerHTML=q.a.map((a,i)=>`<button type="button" data-i="${i}">${bilingual(a[0],a[1])}</button>`).join('');
+ $('answers').querySelectorAll('button').forEach(btn=>{
+   const choice=Number(btn.dataset.i);
+   if(answered){
+     btn.disabled=true;
+     if(choice===q.c)btn.classList.add('correct');
+     else if(choice===selectedAnswer)btn.classList.add('wrong');
+   }
+   btn.addEventListener('click',()=>chooseAnswer(choice));
+ });
+ if(answered){
+   $('feedback').textContent=selectedAnswer===q.c?t('correct'):t('wrong');
+   $('next').disabled=false;
+ }
+}
+function chooseAnswer(choice){if(answered||finished)return;answered=true;selectedAnswer=choice;const correct=choice===questions[questionIndex].c;if(correct)points++;$('answers').querySelectorAll('button').forEach((btn,i)=>{btn.disabled=true;if(i===questions[questionIndex].c)btn.classList.add('correct');else if(i===choice)btn.classList.add('wrong')});$('feedback').textContent=correct?t('correct'):t('wrong');$('score').textContent=`${t('score')}: ${points}`;$('next').disabled=false}
+$('next').addEventListener('click',()=>{if(finished){questionIndex=0;points=0;answered=false;finished=false;selectedAnswer=null;renderQuestion();return}if(!answered)return;if(questionIndex<questions.length-1){questionIndex++;answered=false;selectedAnswer=null;renderQuestion()}else{finished=true;renderQuestion()}});
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b===btn)));['learn','quiz','about'].forEach(id=>$(id).classList.toggle('hidden',id!==btn.dataset.tab))}));
+$('language').addEventListener('change',e=>{language=e.target.value;applyLanguage()});
+renderShapes();renderQuestion();applyLanguage();
+</script>
+</body></html>

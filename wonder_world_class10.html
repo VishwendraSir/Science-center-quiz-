@@ -862,7 +862,18 @@ document.addEventListener("change",e=>{
 });
 
 document.addEventListener("input",e=>{
-  if(e.target.dataset.action==="search"){STATE.search=e.target.value;STATE.page=1;render();}
+  if(e.target.dataset.action==="search"){
+    const input=e.target;
+    const cursor=input.selectionStart;
+    STATE.search=input.value;
+    STATE.page=1;
+    render();
+    const next=document.querySelector('[data-action="search"]');
+    if(next){
+      next.focus();
+      try{next.setSelectionRange(cursor,cursor);}catch(err){}
+    }
+  }
 });
 
 document.addEventListener("keydown",e=>{

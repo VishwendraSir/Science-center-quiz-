@@ -1,0 +1,893 @@
+{
+  "bundle_version": "V14.2-rebuild-batch-06",
+  "chapter_id": 1,
+  "title_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+  "title_en": "Chemical Reactions and Equations",
+  "subject": "Science",
+  "batch": 6,
+  "batch_size": 20,
+  "target_chapter_count": 500,
+  "previous_batch": "chapter_01_batch_05.json",
+  "questions": [
+    {
+      "id": "CH1-REBUILD-MCQ-101",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "फेरस सल्फेट के क्रिस्टलों को गर्म करने पर उनके रंग में प्रारंभिक परिवर्तन क्या होता है?",
+      "answer_hi": "हरे क्रिस्टल पहले जल खोकर हल्के रंग के हो जाते हैं।",
+      "q_en": "What initial change is observed when ferrous sulphate crystals are heated?",
+      "answer_en": "The green crystals first lose water and become paler.",
+      "options_hi": [
+        "हरे से हल्के/सफेद",
+        "नीले से लाल",
+        "काले से पीले",
+        "रंग में कोई परिवर्तन नहीं"
+      ],
+      "options_en": [
+        "Green to pale/white",
+        "Blue to red",
+        "Black to yellow",
+        "No colour change"
+      ],
+      "options": [
+        "A. Green to pale/white",
+        "B. Blue to red",
+        "C. Black to yellow",
+        "D. No colour change"
+      ],
+      "answer_index": 0,
+      "explanation_hi": "क्रिस्टलीय FeSO₄·7H₂O गर्म करने पर जल-अणु खोता है और रंग बदलता है।",
+      "explanation_en": "Crystalline FeSO₄·7H₂O loses water molecules on heating, causing a colour change.",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "locator": "NCERT Class X Science, Ch. 1, §1.2.2; Activity 1.5; pp. 7–8",
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-102",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "फेरस सल्फेट को अधिक गर्म करने पर निकलने वाली गैसों में कौन-सी गैस सल्फर की तीखी गंध से जुड़ी है?",
+      "answer_hi": "सल्फर डाइऑक्साइड",
+      "q_en": "Which gas released on strong heating of ferrous sulphate is associated with a choking sulphur smell?",
+      "answer_en": "Sulphur dioxide",
+      "options_hi": [
+        "ऑक्सीजन",
+        "हाइड्रोजन",
+        "सल्फर डाइऑक्साइड",
+        "नाइट्रोजन"
+      ],
+      "options_en": [
+        "Oxygen",
+        "Hydrogen",
+        "Sulphur dioxide",
+        "Nitrogen"
+      ],
+      "options": [
+        "A. Oxygen",
+        "B. Hydrogen",
+        "C. Sulphur dioxide",
+        "D. Nitrogen"
+      ],
+      "answer_index": 2,
+      "explanation_hi": "अधिक गर्म करने पर फेरिक ऑक्साइड के साथ SO₂ और SO₃ गैसें बनती हैं।",
+      "explanation_en": "On strong heating, ferric oxide forms along with SO₂ and SO₃ gases.",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "locator": "NCERT Class X Science, Ch. 1, §1.2.2; Activity 1.5; p. 8",
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-103",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "लेड नाइट्रेट के तापीय वियोजन में ठोस उत्पाद कौन-सा बनता है?",
+      "answer_hi": "लेड ऑक्साइड",
+      "q_en": "Which solid product forms during thermal decomposition of lead nitrate?",
+      "answer_en": "Lead oxide",
+      "options_hi": [
+        "लेड ऑक्साइड",
+        "लेड क्लोराइड",
+        "लेड सल्फेट",
+        "लेड हाइड्रॉक्साइड"
+      ],
+      "options_en": [
+        "Lead oxide",
+        "Lead chloride",
+        "Lead sulphate",
+        "Lead hydroxide"
+      ],
+      "options": [
+        "A. Lead oxide",
+        "B. Lead chloride",
+        "C. Lead sulphate",
+        "D. Lead hydroxide"
+      ],
+      "answer_index": 0,
+      "explanation_hi": "संतुलित अभिक्रिया में PbO ठोस उत्पाद के रूप में बनता है।",
+      "explanation_en": "In the balanced reaction, PbO is formed as a solid product.",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "locator": "NCERT Class X Science, Ch. 1, §1.2.2; equation 1.17; p. 8",
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-104",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "सिल्वर क्लोराइड का प्रकाश में अपघटन किस प्रकार की अभिक्रिया है?",
+      "answer_hi": "प्रकाशीय वियोजन",
+      "q_en": "What type of reaction is the decomposition of silver chloride in light?",
+      "answer_en": "Photolytic decomposition",
+      "options_hi": [
+        "ऊष्मीय वियोजन",
+        "प्रकाशीय वियोजन",
+        "विद्युत वियोजन",
+        "संयोजन"
+      ],
+      "options_en": [
+        "Thermal decomposition",
+        "Photolytic decomposition",
+        "Electrolytic decomposition",
+        "Combination"
+      ],
+      "options": [
+        "A. Thermal decomposition",
+        "B. Photolytic decomposition",
+        "C. Electrolytic decomposition",
+        "D. Combination"
+      ],
+      "answer_index": 1,
+      "explanation_hi": "प्रकाश ऊर्जा के कारण AgCl टूटता है, इसलिए यह प्रकाशीय वियोजन है।",
+      "explanation_en": "AgCl decomposes due to light energy, so it is photolytic decomposition.",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "locator": "NCERT Class X Science, Ch. 1, §1.2.2; Activity 1.7; p. 9",
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-105",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "सिल्वर ब्रोमाइड के प्रकाशीय वियोजन में धातु के रूप में कौन-सा पदार्थ बनता है?",
+      "answer_hi": "चाँदी",
+      "q_en": "Which metal is formed during photolytic decomposition of silver bromide?",
+      "answer_en": "Silver",
+      "options_hi": [
+        "ब्रोमीन",
+        "चाँदी",
+        "ताँबा",
+        "लोहा"
+      ],
+      "options_en": [
+        "Bromine",
+        "Silver",
+        "Copper",
+        "Iron"
+      ],
+      "options": [
+        "A. Bromine",
+        "B. Silver",
+        "C. Copper",
+        "D. Iron"
+      ],
+      "answer_index": 1,
+      "explanation_hi": "2AgBr प्रकाश में टूटकर 2Ag और Br₂ बनाता है।",
+      "explanation_en": "2AgBr decomposes in light to form 2Ag and Br₂.",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "locator": "NCERT Class X Science, Ch. 1, §1.2.2; p. 9",
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-106",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "जिंक को कॉपर सल्फेट विलयन में डालने पर कौन-सी धातु विस्थापित होती है?",
+      "answer_hi": "ताँबा",
+      "q_en": "Which metal is displaced when zinc is placed in copper sulphate solution?",
+      "answer_en": "Copper",
+      "options_hi": [
+        "लोहा",
+        "ताँबा",
+        "चाँदी",
+        "मैग्नीशियम"
+      ],
+      "options_en": [
+        "Iron",
+        "Copper",
+        "Silver",
+        "Magnesium"
+      ],
+      "options": [
+        "A. Iron",
+        "B. Copper",
+        "C. Silver",
+        "D. Magnesium"
+      ],
+      "answer_index": 1,
+      "explanation_hi": "जिंक, ताँबे से अधिक अभिक्रियाशील होने के कारण उसे उसके लवण से विस्थापित करता है।",
+      "explanation_en": "Zinc displaces copper from its salt because zinc is more reactive.",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "locator": "NCERT Class X Science, Ch. 1, §1.2.3; Activity 1.9; p. 10",
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-107",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "कॉपर सल्फेट के नीले विलयन में जिंक डालने पर विलयन का रंग क्यों बदलता है?",
+      "answer_hi": "कॉपर सल्फेट घटता है और रंगहीन जिंक सल्फेट बनता है।",
+      "q_en": "Why does the colour of blue copper sulphate solution change when zinc is added?",
+      "answer_en": "Copper sulphate is consumed and colourless zinc sulphate forms.",
+      "options_hi": [
+        "नीला जिंक बनता है",
+        "कॉपर सल्फेट घटता है और रंगहीन जिंक सल्फेट बनता है",
+        "ऑक्सीजन गैस घुलती है",
+        "सोडियम बनता है"
+      ],
+      "options_en": [
+        "Blue zinc forms",
+        "Copper sulphate is consumed and colourless zinc sulphate forms",
+        "Oxygen gas dissolves",
+        "Sodium forms"
+      ],
+      "options": [
+        "A. Blue zinc forms",
+        "B. Copper sulphate is consumed and colourless zinc sulphate forms",
+        "C. Oxygen gas dissolves",
+        "D. Sodium forms"
+      ],
+      "answer_index": 1,
+      "explanation_hi": "Zn + CuSO₄ → ZnSO₄ + Cu; ZnSO₄ का विलयन रंगहीन होता है।",
+      "explanation_en": "Zn + CuSO₄ → ZnSO₄ + Cu; zinc sulphate solution is colourless.",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "locator": "NCERT Class X Science, Ch. 1, §1.2.3; p. 10",
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-108",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "विस्थापन अभिक्रिया में अधिक अभिक्रियाशील धातु क्या करती है?",
+      "answer_hi": "कम अभिक्रियाशील धातु को उसके यौगिक से हटाती है।",
+      "q_en": "What does a more reactive metal do in a displacement reaction?",
+      "answer_en": "It removes a less reactive metal from its compound.",
+      "options_hi": [
+        "कम अभिक्रियाशील धातु को उसके यौगिक से हटाती है",
+        "अपने ही परमाणुओं को नष्ट करती है",
+        "केवल पानी बनाती है",
+        "किसी गैस को अवशोषित करती है"
+      ],
+      "options_en": [
+        "Removes a less reactive metal from its compound",
+        "Destroys its own atoms",
+        "Forms only water",
+        "Absorbs a gas"
+      ],
+      "options": [
+        "A. Removes a less reactive metal from its compound",
+        "B. Destroys its own atoms",
+        "C. Forms only water",
+        "D. Absorbs a gas"
+      ],
+      "answer_index": 0,
+      "explanation_hi": "अधिक अभिक्रियाशील तत्व कम अभिक्रियाशील तत्व को उसके यौगिक से विस्थापित करता है।",
+      "explanation_en": "A more reactive element displaces a less reactive element from its compound.",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "locator": "NCERT Class X Science, Ch. 1, §1.2.3; p. 10",
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-109",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "सोडियम सल्फेट और बेरियम क्लोराइड के विलयनों को मिलाने पर कौन-सा अघुलनशील पदार्थ बनता है?",
+      "answer_hi": "बेरियम सल्फेट",
+      "q_en": "Which insoluble substance forms when sodium sulphate and barium chloride solutions are mixed?",
+      "answer_en": "Barium sulphate",
+      "options_hi": [
+        "सोडियम क्लोराइड",
+        "बेरियम सल्फेट",
+        "बेरियम धातु",
+        "सोडियम धातु"
+      ],
+      "options_en": [
+        "Sodium chloride",
+        "Barium sulphate",
+        "Barium metal",
+        "Sodium metal"
+      ],
+      "options": [
+        "A. Sodium chloride",
+        "B. Barium sulphate",
+        "C. Barium metal",
+        "D. Sodium metal"
+      ],
+      "answer_index": 1,
+      "explanation_hi": "BaSO₄ अघुलनशील सफेद अवक्षेप के रूप में बनता है।",
+      "explanation_en": "BaSO₄ forms as an insoluble white precipitate.",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "locator": "NCERT Class X Science, Ch. 1, §1.2.4; Activity 1.10; p. 11",
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-110",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "जिस अभिक्रिया में अघुलनशील ठोस बनता है, उसे क्या कहते हैं?",
+      "answer_hi": "अवक्षेपण अभिक्रिया",
+      "q_en": "What is a reaction called in which an insoluble solid forms?",
+      "answer_en": "Precipitation reaction",
+      "options_hi": [
+        "संयोजन",
+        "अवक्षेपण",
+        "ऊष्मीय वियोजन",
+        "दहन"
+      ],
+      "options_en": [
+        "Combination",
+        "Precipitation",
+        "Thermal decomposition",
+        "Combustion"
+      ],
+      "options": [
+        "A. Combination",
+        "B. Precipitation",
+        "C. Thermal decomposition",
+        "D. Combustion"
+      ],
+      "answer_index": 1,
+      "explanation_hi": "अघुलनशील ठोस उत्पाद को अवक्षेप कहते हैं और ऐसी अभिक्रिया अवक्षेपण कहलाती है।",
+      "explanation_en": "The insoluble solid product is a precipitate; such a reaction is a precipitation reaction.",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "locator": "NCERT Class X Science, Ch. 1, §1.2.4; p. 11",
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-111",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "द्विविस्थापन अभिक्रिया में सामान्यतः क्या होता है?",
+      "answer_hi": "दो यौगिकों के आयनों का आदान-प्रदान।",
+      "q_en": "What generally happens in a double displacement reaction?",
+      "answer_en": "Ions of two compounds are exchanged.",
+      "options_hi": [
+        "एक पदार्थ का जलना",
+        "दो यौगिकों के आयनों का आदान-प्रदान",
+        "केवल गैस का बनना",
+        "एक तत्व का परमाणु टूटना"
+      ],
+      "options_en": [
+        "A substance burns",
+        "Ions of two compounds are exchanged",
+        "Only a gas forms",
+        "An atom of an element splits"
+      ],
+      "options": [
+        "A. A substance burns",
+        "B. Ions of two compounds are exchanged",
+        "C. Only a gas forms",
+        "D. An atom of an element splits"
+      ],
+      "answer_index": 1,
+      "explanation_hi": "द्विविस्थापन में अभिकारक यौगिक अपने आयन/समूहों का आदान-प्रदान करते हैं।",
+      "explanation_en": "In double displacement, reactant compounds exchange ions or groups.",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "locator": "NCERT Class X Science, Ch. 1, §1.2.4; p. 11",
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-112",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "ऑक्सीकरण की आधुनिक इलेक्ट्रॉनिक परिभाषा क्या है?",
+      "answer_hi": "इलेक्ट्रॉनों का त्याग",
+      "q_en": "What is the modern electronic definition of oxidation?",
+      "answer_en": "Loss of electrons",
+      "options_hi": [
+        "इलेक्ट्रॉनों का ग्रहण",
+        "इलेक्ट्रॉनों का त्याग",
+        "प्रोटॉन का त्याग",
+        "न्यूट्रॉन का ग्रहण"
+      ],
+      "options_en": [
+        "Gain of electrons",
+        "Loss of electrons",
+        "Loss of protons",
+        "Gain of neutrons"
+      ],
+      "options": [
+        "A. Gain of electrons",
+        "B. Loss of electrons",
+        "C. Loss of protons",
+        "D. Gain of neutrons"
+      ],
+      "answer_index": 1,
+      "explanation_hi": "इलेक्ट्रॉन खोने की प्रक्रिया ऑक्सीकरण कहलाती है।",
+      "explanation_en": "The loss of electrons is called oxidation.",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "locator": "NCERT Class X Science, Ch. 1, §1.2.5; p. 12",
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-113",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "अपचयन की आधुनिक इलेक्ट्रॉनिक परिभाषा क्या है?",
+      "answer_hi": "इलेक्ट्रॉनों का ग्रहण",
+      "q_en": "What is the modern electronic definition of reduction?",
+      "answer_en": "Gain of electrons",
+      "options_hi": [
+        "इलेक्ट्रॉनों का ग्रहण",
+        "इलेक्ट्रॉनों का त्याग",
+        "ऑक्सीजन का जुड़ना",
+        "हाइड्रोजन का हटना"
+      ],
+      "options_en": [
+        "Gain of electrons",
+        "Loss of electrons",
+        "Addition of oxygen",
+        "Removal of hydrogen"
+      ],
+      "options": [
+        "A. Gain of electrons",
+        "B. Loss of electrons",
+        "C. Addition of oxygen",
+        "D. Removal of hydrogen"
+      ],
+      "answer_index": 0,
+      "explanation_hi": "इलेक्ट्रॉन ग्रहण करने की प्रक्रिया अपचयन कहलाती है।",
+      "explanation_en": "The gain of electrons is called reduction.",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "locator": "NCERT Class X Science, Ch. 1, §1.2.5; p. 12",
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-114",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "CuO + H₂ → Cu + H₂O में हाइड्रोजन के साथ कौन-सी प्रक्रिया होती है?",
+      "answer_hi": "ऑक्सीकरण",
+      "q_en": "What happens to hydrogen in CuO + H₂ → Cu + H₂O?",
+      "answer_en": "Oxidation",
+      "options_hi": [
+        "अपचयन",
+        "ऑक्सीकरण",
+        "अवक्षेपण",
+        "वियोजन"
+      ],
+      "options_en": [
+        "Reduction",
+        "Oxidation",
+        "Precipitation",
+        "Decomposition"
+      ],
+      "options": [
+        "A. Reduction",
+        "B. Oxidation",
+        "C. Precipitation",
+        "D. Decomposition"
+      ],
+      "answer_index": 1,
+      "explanation_hi": "हाइड्रोजन ऑक्सीजन ग्रहण करके पानी बनाता है, इसलिए उसका ऑक्सीकरण होता है।",
+      "explanation_en": "Hydrogen gains oxygen to form water, so it is oxidised.",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "locator": "NCERT Class X Science, Ch. 1, §1.2.5; p. 12",
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-115",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "CuO + H₂ → Cu + H₂O में कॉपर ऑक्साइड के साथ क्या होता है?",
+      "answer_hi": "अपचयन",
+      "q_en": "What happens to copper oxide in CuO + H₂ → Cu + H₂O?",
+      "answer_en": "Reduction",
+      "options_hi": [
+        "ऑक्सीकरण",
+        "अपचयन",
+        "संयोजन",
+        "दहन"
+      ],
+      "options_en": [
+        "Oxidation",
+        "Reduction",
+        "Combination",
+        "Combustion"
+      ],
+      "options": [
+        "A. Oxidation",
+        "B. Reduction",
+        "C. Combination",
+        "D. Combustion"
+      ],
+      "answer_index": 1,
+      "explanation_hi": "CuO ऑक्सीजन खोकर Cu बनाता है; यह अपचयन है।",
+      "explanation_en": "CuO loses oxygen to form Cu; this is reduction.",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "locator": "NCERT Class X Science, Ch. 1, §1.2.5; p. 12",
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-116",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "जिस अभिक्रिया में ऑक्सीकरण और अपचयन साथ-साथ हों, वह क्या कहलाती है?",
+      "answer_hi": "रेडॉक्स अभिक्रिया",
+      "q_en": "What is a reaction called when oxidation and reduction occur simultaneously?",
+      "answer_en": "Redox reaction",
+      "options_hi": [
+        "अवक्षेपण अभिक्रिया",
+        "रेडॉक्स अभिक्रिया",
+        "केवल संयोजन",
+        "उदासीनीकरण"
+      ],
+      "options_en": [
+        "Precipitation reaction",
+        "Redox reaction",
+        "Combination only",
+        "Neutralisation"
+      ],
+      "options": [
+        "A. Precipitation reaction",
+        "B. Redox reaction",
+        "C. Combination only",
+        "D. Neutralisation"
+      ],
+      "answer_index": 1,
+      "explanation_hi": "ऑक्सीकरण और अपचयन एक साथ होने पर अभिक्रिया रेडॉक्स कहलाती है।",
+      "explanation_en": "A reaction involving oxidation and reduction together is a redox reaction.",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "locator": "NCERT Class X Science, Ch. 1, §1.2.5; p. 12",
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-117",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "तेल और वसा युक्त खाद्य पदार्थों में दुर्गंध तथा स्वाद बिगड़ने की प्रक्रिया क्या कहलाती है?",
+      "answer_hi": "विकृतगंधिता",
+      "q_en": "What is the process called when oils and fats in food develop an unpleasant smell and taste?",
+      "answer_en": "Rancidity",
+      "options_hi": [
+        "संक्षारण",
+        "विकृतगंधिता",
+        "अवक्षेपण",
+        "उदासीनीकरण"
+      ],
+      "options_en": [
+        "Corrosion",
+        "Rancidity",
+        "Precipitation",
+        "Neutralisation"
+      ],
+      "options": [
+        "A. Corrosion",
+        "B. Rancidity",
+        "C. Precipitation",
+        "D. Neutralisation"
+      ],
+      "answer_index": 1,
+      "explanation_hi": "तेल और वसा के ऑक्सीकरण से दुर्गंध और स्वाद में बदलाव आता है।",
+      "explanation_en": "Oxidation of oils and fats causes unpleasant smell and taste changes.",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "locator": "NCERT Class X Science, Ch. 1, §1.3; p. 13",
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-118",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "खाद्य पदार्थों को वायुरुद्ध पैकेट में रखने से विकृतगंधिता कैसे धीमी होती है?",
+      "answer_hi": "ऑक्सीजन का संपर्क घटता है।",
+      "q_en": "How does airtight packaging slow rancidity in food?",
+      "answer_en": "It reduces contact with oxygen.",
+      "options_hi": [
+        "ऑक्सीजन का संपर्क घटता है",
+        "भोजन में अधिक पानी बनता है",
+        "वसा समाप्त हो जाती है",
+        "तापमान हमेशा बढ़ता है"
+      ],
+      "options_en": [
+        "Contact with oxygen is reduced",
+        "More water forms in the food",
+        "Fats disappear",
+        "Temperature always increases"
+      ],
+      "options": [
+        "A. Contact with oxygen is reduced",
+        "B. More water forms in the food",
+        "C. Fats disappear",
+        "D. Temperature always increases"
+      ],
+      "answer_index": 0,
+      "explanation_hi": "ऑक्सीजन का संपर्क कम होने से वसा का ऑक्सीकरण धीमा होता है।",
+      "explanation_en": "Reducing oxygen exposure slows oxidation of fats.",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "locator": "NCERT Class X Science, Ch. 1, §1.3; p. 13",
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-119",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "लोहे पर जंग लगने के लिए मुख्यतः किन दो चीजों की उपस्थिति आवश्यक है?",
+      "answer_hi": "ऑक्सीजन और नमी",
+      "q_en": "Which two things are mainly necessary for rusting of iron?",
+      "answer_en": "Oxygen and moisture",
+      "options_hi": [
+        "केवल सूर्य का प्रकाश",
+        "ऑक्सीजन और नमी",
+        "नाइट्रोजन और तेल",
+        "केवल शुद्ध ऑक्सीजन, नमी नहीं"
+      ],
+      "options_en": [
+        "Only sunlight",
+        "Oxygen and moisture",
+        "Nitrogen and oil",
+        "Only pure oxygen, no moisture"
+      ],
+      "options": [
+        "A. Only sunlight",
+        "B. Oxygen and moisture",
+        "C. Nitrogen and oil",
+        "D. Only pure oxygen, no moisture"
+      ],
+      "answer_index": 1,
+      "explanation_hi": "लोहे का संक्षारण नम वायु में ऑक्सीजन और पानी की उपस्थिति में होता है।",
+      "explanation_en": "Iron corrodes in moist air in the presence of oxygen and water.",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "locator": "NCERT Class X Science, Ch. 1, §1.3; p. 13",
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-120",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "धातु की सतह पर पेंट लगाने से संक्षारण क्यों कम होता है?",
+      "answer_hi": "धातु का वायु और नमी से संपर्क रुकता है।",
+      "q_en": "Why does painting a metal surface reduce corrosion?",
+      "answer_en": "It prevents the metal from contacting air and moisture.",
+      "options_hi": [
+        "धातु का वायु और नमी से संपर्क रुकता है",
+        "धातु का द्रव्यमान शून्य हो जाता है",
+        "धातु अधिक अभिक्रियाशील हो जाती है",
+        "ऑक्सीजन बनना बंद हो जाता है"
+      ],
+      "options_en": [
+        "It prevents the metal from contacting air and moisture",
+        "The metal's mass becomes zero",
+        "The metal becomes more reactive",
+        "Oxygen production stops"
+      ],
+      "options": [
+        "A. It prevents the metal from contacting air and moisture",
+        "B. The metal's mass becomes zero",
+        "C. The metal becomes more reactive",
+        "D. Oxygen production stops"
+      ],
+      "answer_index": 0,
+      "explanation_hi": "पेंट एक सुरक्षात्मक परत बनाता है जो हवा और पानी को धातु तक पहुँचने से रोकती है।",
+      "explanation_en": "Paint forms a protective layer that prevents air and water from reaching the metal.",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "locator": "NCERT Class X Science, Ch. 1, §1.3; p. 13",
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    }
+  ]
+}

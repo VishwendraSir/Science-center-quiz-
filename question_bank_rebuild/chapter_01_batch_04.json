@@ -329,28 +329,34 @@
       "source": "NCERT Class X Science, Reprint 2026–27",
       "q_hi": "सफेदी के लिए दीवारों पर लगाया गया पदार्थ कुछ समय बाद कठोर क्यों हो जाता है?",
       "q_en": "Why does the material applied to walls for whitewashing become hard after some time?",
-      "answer_hi": "कैल्शियम हाइड्रॉक्साइड की CO₂ से अभिक्रिया के कारण",
-      "answer_en": "Because calcium hydroxide reacts with CO₂",
+      "answer_hi": "कैल्शियम हाइड्रॉक्साइड",
+      "answer_en": "Calcium hydroxide",
       "options_hi": [
         "जल के जमने से",
         "कैल्शियम हाइड्रॉक्साइड की CO₂ से अभिक्रिया के कारण",
         "ऑक्सीजन के हटने से",
         "नाइट्रोजन बनने से"
       ],
-      "options_en": 1,
+      "options_en": [
+        "Freezing of water",
+        "Reaction of calcium hydroxide with CO₂",
+        "Removal of oxygen",
+        "Formation of nitrogen"
+      ],
       "options": [
         "A. जल के जमने से",
         "B. कैल्शियम हाइड्रॉक्साइड की CO₂ से अभिक्रिया के कारण",
         "C. ऑक्सीजन के हटने से",
         "D. नाइट्रोजन बनने से"
       ],
-      "answer_index": "Ca(OH)₂ वायु की CO₂ से अभिक्रिया करके कठोर CaCO₃ बनाता है।",
-      "explanation_hi": "Ca(OH)₂ reacts with CO₂ in air to form hard CaCO₃.",
-      "explanation_en": "NCERT Class X Science, Ch. 1, section 1.2.1",
+      "answer_index": 1,
+      "explanation_hi": "Ca(OH)₂ वायु की CO₂ से अभिक्रिया करके कठोर CaCO₃ बनाता है।",
+      "explanation_en": "Ca(OH)₂ reacts with CO₂ in air to form hard CaCO₃.",
       "provenance": {
         "kind": "original_question_based_on_official_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
-        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
+        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10",
+        "locator": "NCERT Class X Science, Ch. 1, section 1.2.1"
       },
       "source_status": "official-source-mapped; original wording; teacher review pending",
       "review_status": "automated-structure-pass; teacher-review-required"
@@ -419,20 +425,26 @@
         "विद्युत अपघटन",
         "संक्षारण"
       ],
-      "options_en": 2,
+      "options_en": [
+        "Thermal decomposition",
+        "Photochemical decomposition",
+        "Electrolysis",
+        "Corrosion"
+      ],
       "options": [
         "A. ऊष्मीय वियोजन",
         "B. प्रकाशीय वियोजन",
         "C. विद्युत अपघटन",
         "D. संक्षारण"
       ],
-      "answer_index": "विद्युत धारा द्वारा होने वाला वियोजन विद्युत अपघटन कहलाता है।",
-      "explanation_hi": "Decomposition caused by electric current is called electrolysis.",
-      "explanation_en": "NCERT Class X Science, Ch. 1, section 1.2.2",
+      "answer_index": 2,
+      "explanation_hi": "विद्युत धारा द्वारा होने वाला वियोजन विद्युत अपघटन कहलाता है।",
+      "explanation_en": "Decomposition caused by electric current is called electrolysis.",
       "provenance": {
         "kind": "original_question_based_on_official_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
-        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
+        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10",
+        "locator": "NCERT Class X Science, Ch. 1, section 1.2.2"
       },
       "source_status": "official-source-mapped; original wording; teacher review pending",
       "review_status": "automated-structure-pass; teacher-review-required"
@@ -457,20 +469,26 @@
         "केवल वाष्पीकरण",
         "केवल संघनन"
       ],
-      "options_en": 1,
+      "options_en": [
+        "No atoms remain",
+        "Displacement reaction",
+        "Only evaporation",
+        "Only condensation"
+      ],
       "options": [
         "A. कोई परमाणु नहीं रहेगा",
         "B. विस्थापन अभिक्रिया",
         "C. केवल वाष्पीकरण",
         "D. केवल संघनन"
       ],
-      "answer_index": "अधिक क्रियाशील धातु कम क्रियाशील धातु को उसके लवण से विस्थापित कर सकती है।",
-      "explanation_hi": "A more reactive metal can displace a less reactive metal from its salt.",
-      "explanation_en": "NCERT Class X Science, Ch. 1, section 1.2.3",
+      "answer_index": 1,
+      "explanation_hi": "अधिक क्रियाशील धातु कम क्रियाशील धातु को उसके लवण से विस्थापित कर सकती है।",
+      "explanation_en": "A more reactive metal can displace a less reactive metal from its salt.",
       "provenance": {
         "kind": "original_question_based_on_official_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
-        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
+        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10",
+        "locator": "NCERT Class X Science, Ch. 1, section 1.2.3"
       },
       "source_status": "official-source-mapped; original wording; teacher review pending",
       "review_status": "automated-structure-pass; teacher-review-required"
@@ -495,20 +513,26 @@
         "सोडियम बनने से",
         "कॉपर ऑक्साइड बनने से"
       ],
-      "options_en": 1,
+      "options_en": [
+        "Formation of hydrogen",
+        "Formation of iron sulphate",
+        "Formation of sodium",
+        "Formation of copper oxide"
+      ],
       "options": [
         "A. हाइड्रोजन बनने से",
         "B. आयरन सल्फेट बनने से",
         "C. सोडियम बनने से",
         "D. कॉपर ऑक्साइड बनने से"
       ],
-      "answer_index": "विस्थापन से FeSO₄ बनता है, जिसका विलयन हल्का हरा होता है।",
-      "explanation_hi": "Displacement forms FeSO₄, whose solution is pale green.",
-      "explanation_en": "NCERT Class X Science, Ch. 1, section 1.2.3",
+      "answer_index": 1,
+      "explanation_hi": "विस्थापन से FeSO₄ बनता है, जिसका विलयन हल्का हरा होता है।",
+      "explanation_en": "Displacement forms FeSO₄, whose solution is pale green.",
       "provenance": {
         "kind": "original_question_based_on_official_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
-        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
+        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10",
+        "locator": "NCERT Class X Science, Ch. 1, section 1.2.3"
       },
       "source_status": "official-source-mapped; original wording; teacher review pending",
       "review_status": "automated-structure-pass; teacher-review-required"
@@ -533,20 +557,26 @@
         "वाष्पीकरण",
         "उर्ध्वपातन"
       ],
-      "options_en": 1,
+      "options_en": [
+        "Combination only",
+        "Precipitation reaction",
+        "Evaporation",
+        "Sublimation"
+      ],
       "options": [
         "A. संयोजन मात्र",
         "B. अवक्षेपण अभिक्रिया",
         "C. वाष्पीकरण",
         "D. उर्ध्वपातन"
       ],
-      "answer_index": "अघुलनशील ठोस अवक्षेप कहलाता है और उसका बनना अवक्षेपण अभिक्रिया का संकेत है।",
-      "explanation_hi": "The insoluble solid is a precipitate; its formation indicates a precipitation reaction.",
-      "explanation_en": "NCERT Class X Science, Ch. 1, section 1.2.4",
+      "answer_index": 1,
+      "explanation_hi": "अघुलनशील ठोस अवक्षेप कहलाता है और उसका बनना अवक्षेपण अभिक्रिया का संकेत है।",
+      "explanation_en": "The insoluble solid is a precipitate; its formation indicates a precipitation reaction.",
       "provenance": {
         "kind": "original_question_based_on_official_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
-        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
+        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10",
+        "locator": "NCERT Class X Science, Ch. 1, section 1.2.4"
       },
       "source_status": "official-source-mapped; original wording; teacher review pending",
       "review_status": "automated-structure-pass; teacher-review-required"
@@ -571,20 +601,26 @@
         "वियोजन अभिक्रिया",
         "उदासीनीकरण"
       ],
-      "options_en": 1,
+      "options_en": [
+        "Combination reaction",
+        "Redox reaction",
+        "Decomposition reaction",
+        "Neutralisation"
+      ],
       "options": [
         "A. संयोजन अभिक्रिया",
         "B. रेडॉक्स अभिक्रिया",
         "C. वियोजन अभिक्रिया",
         "D. उदासीनीकरण"
       ],
-      "answer_index": "ऑक्सीकरण और अपचयन साथ होने वाली अभिक्रिया रेडॉक्स अभिक्रिया कहलाती है।",
-      "explanation_hi": "A reaction in which oxidation and reduction occur together is called a redox reaction.",
-      "explanation_en": "NCERT Class X Science, Ch. 1, section 1.2.5",
+      "answer_index": 1,
+      "explanation_hi": "ऑक्सीकरण और अपचयन साथ होने वाली अभिक्रिया रेडॉक्स अभिक्रिया कहलाती है।",
+      "explanation_en": "A reaction in which oxidation and reduction occur together is called a redox reaction.",
       "provenance": {
         "kind": "original_question_based_on_official_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
-        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
+        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10",
+        "locator": "NCERT Class X Science, Ch. 1, section 1.2.5"
       },
       "source_status": "official-source-mapped; original wording; teacher review pending",
       "review_status": "automated-structure-pass; teacher-review-required"
@@ -609,20 +645,26 @@
         "वसा धातु बन जाती है",
         "पानी ऑक्सीजन बन जाता है"
       ],
-      "options_en": 1,
+      "options_en": [
+        "Oxygen is completely destroyed",
+        "Oxidation rate can decrease at lower temperature",
+        "Fat becomes metal",
+        "Water becomes oxygen"
+      ],
       "options": [
         "A. ऑक्सीजन पूरी तरह नष्ट हो जाती है",
         "B. कम तापमान पर ऑक्सीकरण की दर घट सकती है",
         "C. वसा धातु बन जाती है",
         "D. पानी ऑक्सीजन बन जाता है"
       ],
-      "answer_index": "कम तापमान कई रासायनिक अभिक्रियाओं की दर घटाता है, जिससे वसा का ऑक्सीकरण धीमा हो सकता है।",
-      "explanation_hi": "Lower temperature slows many reaction rates and can reduce the rate of fat oxidation.",
-      "explanation_en": "NCERT Class X Science, Ch. 1, section 1.3.2",
+      "answer_index": 1,
+      "explanation_hi": "कम तापमान कई रासायनिक अभिक्रियाओं की दर घटाता है, जिससे वसा का ऑक्सीकरण धीमा हो सकता है।",
+      "explanation_en": "Lower temperature slows many reaction rates and can reduce the rate of fat oxidation.",
       "provenance": {
         "kind": "original_question_based_on_official_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
-        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
+        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10",
+        "locator": "NCERT Class X Science, Ch. 1, section 1.3.2"
       },
       "source_status": "official-source-mapped; original wording; teacher review pending",
       "review_status": "automated-structure-pass; teacher-review-required"
@@ -647,20 +689,26 @@
         "सिल्वर ऑक्साइड का नीला होना",
         "शुद्ध चाँदी का पिघलना"
       ],
-      "options_en": 1,
+      "options_en": [
+        "Formation of silver chloride",
+        "Formation of silver sulphide",
+        "Silver oxide turns blue",
+        "Pure silver melts"
+      ],
       "options": [
         "A. सिल्वर क्लोराइड का बनना",
         "B. सिल्वर सल्फाइड का बनना",
         "C. सिल्वर ऑक्साइड का नीला होना",
         "D. शुद्ध चाँदी का पिघलना"
       ],
-      "answer_index": "चाँदी वायु में सल्फर यौगिकों से अभिक्रिया करके काला सिल्वर सल्फाइड बना सकती है।",
-      "explanation_hi": "Silver can react with sulphur compounds in air to form black silver sulphide.",
-      "explanation_en": "NCERT Class X Science, Ch. 1, section 1.3.1",
+      "answer_index": 1,
+      "explanation_hi": "चाँदी वायु में सल्फर यौगिकों से अभिक्रिया करके काला सिल्वर सल्फाइड बना सकती है।",
+      "explanation_en": "Silver can react with sulphur compounds in air to form black silver sulphide.",
       "provenance": {
         "kind": "original_question_based_on_official_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
-        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
+        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10",
+        "locator": "NCERT Class X Science, Ch. 1, section 1.3.1"
       },
       "source_status": "official-source-mapped; original wording; teacher review pending",
       "review_status": "automated-structure-pass; teacher-review-required"
@@ -685,20 +733,26 @@
         "विद्युत अपघटन मात्र",
         "उर्ध्वपातन"
       ],
-      "options_en": 1,
+      "options_en": [
+        "Distillation",
+        "Galvanisation",
+        "Electrolysis only",
+        "Sublimation"
+      ],
       "options": [
         "A. आसवन",
         "B. गैल्वनीकरण",
         "C. विद्युत अपघटन मात्र",
         "D. उर्ध्वपातन"
       ],
-      "answer_index": "जिंक की सुरक्षात्मक परत चढ़ाने की प्रक्रिया गैल्वनीकरण कहलाती है।",
-      "explanation_hi": "The process of applying a protective zinc coating is called galvanisation.",
-      "explanation_en": "NCERT Class X Science, Ch. 1, section 1.3.1",
+      "answer_index": 1,
+      "explanation_hi": "जिंक की सुरक्षात्मक परत चढ़ाने की प्रक्रिया गैल्वनीकरण कहलाती है।",
+      "explanation_en": "The process of applying a protective zinc coating is called galvanisation.",
       "provenance": {
         "kind": "original_question_based_on_official_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
-        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
+        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10",
+        "locator": "NCERT Class X Science, Ch. 1, section 1.3.1"
       },
       "source_status": "official-source-mapped; original wording; teacher review pending",
       "review_status": "automated-structure-pass; teacher-review-required"
@@ -723,20 +777,26 @@
         "द्रव्यमान शून्य होने का",
         "तापमान हमेशा घटने का"
       ],
-      "options_en": 1,
+      "options_en": [
+        "Only a change in shape",
+        "Formation of new substances",
+        "Mass becoming zero",
+        "Temperature always decreasing"
+      ],
       "options": [
         "A. केवल आकार बदलने का",
         "B. नए पदार्थ बनने का",
         "C. द्रव्यमान शून्य होने का",
         "D. तापमान हमेशा घटने का"
       ],
-      "answer_index": "रंग परिवर्तन रासायनिक परिवर्तन का एक संभावित संकेत है, पर इसे अन्य अवलोकनों के साथ समझना चाहिए।",
-      "explanation_hi": "A colour change can indicate chemical change, but should be interpreted along with other observations.",
-      "explanation_en": "NCERT Class X Science, Ch. 1, section 1.1",
+      "answer_index": 1,
+      "explanation_hi": "रंग परिवर्तन रासायनिक परिवर्तन का एक संभावित संकेत है, पर इसे अन्य अवलोकनों के साथ समझना चाहिए।",
+      "explanation_en": "A colour change can indicate chemical change, but should be interpreted along with other observations.",
       "provenance": {
         "kind": "original_question_based_on_official_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
-        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
+        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10",
+        "locator": "NCERT Class X Science, Ch. 1, section 1.1"
       },
       "source_status": "official-source-mapped; original wording; teacher review pending",
       "review_status": "automated-structure-pass; teacher-review-required"
@@ -761,20 +821,26 @@
         "धातु का चुंबक बनना",
         "केवल रंग का बदलना"
       ],
-      "options_en": 1,
+      "options_en": [
+        "Solidification",
+        "Evolution of a gas",
+        "Metal becoming magnetic",
+        "Only a colour change"
+      ],
       "options": [
         "A. ठोस का जमना",
         "B. गैस का निर्माण",
         "C. धातु का चुंबक बनना",
         "D. केवल रंग का बदलना"
       ],
-      "answer_index": "बुलबुले गैसीय उत्पाद के निकलने का संकेत दे सकते हैं।",
-      "explanation_hi": "Bubbles can indicate the release of a gaseous product.",
-      "explanation_en": "NCERT Class X Science, Ch. 1, section 1.1",
+      "answer_index": 1,
+      "explanation_hi": "बुलबुले गैसीय उत्पाद के निकलने का संकेत दे सकते हैं।",
+      "explanation_en": "Bubbles can indicate the release of a gaseous product.",
       "provenance": {
         "kind": "original_question_based_on_official_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
-        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
+        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10",
+        "locator": "NCERT Class X Science, Ch. 1, section 1.1"
       },
       "source_status": "official-source-mapped; original wording; teacher review pending",
       "review_status": "automated-structure-pass; teacher-review-required"
@@ -799,20 +865,26 @@
         "केवल वियोजन",
         "केवल अवक्षेपण"
       ],
-      "options_en": 1,
+      "options_en": [
+        "Endothermic reaction",
+        "Exothermic reaction",
+        "Decomposition only",
+        "Precipitation only"
+      ],
       "options": [
         "A. ऊष्माशोषी अभिक्रिया",
         "B. ऊष्माक्षेपी अभिक्रिया",
         "C. केवल वियोजन",
         "D. केवल अवक्षेपण"
       ],
-      "answer_index": "यदि अभिक्रिया में ऊष्मा निकलती है तो मिश्रण का तापमान बढ़ सकता है।",
-      "explanation_hi": "If a reaction releases heat, the temperature of the mixture may rise.",
-      "explanation_en": "NCERT Class X Science, Ch. 1, section 1.2.1",
+      "answer_index": 1,
+      "explanation_hi": "यदि अभिक्रिया में ऊष्मा निकलती है तो मिश्रण का तापमान बढ़ सकता है।",
+      "explanation_en": "If a reaction releases heat, the temperature of the mixture may rise.",
       "provenance": {
         "kind": "original_question_based_on_official_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
-        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
+        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10",
+        "locator": "NCERT Class X Science, Ch. 1, section 1.2.1"
       },
       "source_status": "official-source-mapped; original wording; teacher review pending",
       "review_status": "automated-structure-pass; teacher-review-required"

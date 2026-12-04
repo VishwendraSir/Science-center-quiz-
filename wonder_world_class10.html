@@ -76,9 +76,12 @@ input,select{padding:8px 10px;border-radius:9px;border:1px solid var(--border);b
 .search-box{width:100%;max-width:340px;}
 details summary{cursor:pointer;color:var(--primary);font-weight:700;padding:4px 0;}
 @media(max-width:640px){.brand{font-size:.95rem;}.btn{padding:7px 9px;font-size:.78rem;}}
+
+#authGate{position:fixed;inset:0;z-index:20000;display:flex;align-items:center;justify-content:center;padding:18px;background:linear-gradient(135deg,#0b1b45,#312e81 55%,#6d28d9);overflow:auto}#authGate[hidden]{display:none!important}#authCard{width:min(100%,430px);background:#fff;color:#172554;border-radius:22px;padding:24px;box-shadow:0 24px 70px #0006}#authCard h1{margin:0 0 5px;font-size:1.55rem}#authCard p{color:#475569;margin:4px 0 16px}#authCard input{width:100%;padding:13px;margin:7px 0;border:1px solid #cbd5e1;border-radius:10px;font-size:1rem}#authCard button{width:100%;padding:12px;margin-top:9px;border:0;border-radius:10px;background:#1d4ed8;color:#fff;font-weight:800;font-size:1rem;cursor:pointer}#authCard button.alt{background:#eef2ff;color:#1e40af;border:1px solid #c7d2fe}#authMsg{min-height:22px;color:#b91c1c;font-size:.9rem;margin-top:10px}#authUserBar{font-size:.75rem;color:#fff;opacity:.95}
 </style>
 </head>
 <body>
+<div id="authGate"><div id="authCard"><div style="font-size:2rem">🔬</div><h1>WONDER WORLD</h1><p>Class 10 Science • Secure Student Login</p><input id="authName" type="text" autocomplete="name" placeholder="Student name (new registration only)" style="display:none"><input id="authEmail" type="email" autocomplete="username" placeholder="Email address" required><input id="authPassword" type="password" autocomplete="current-password" placeholder="Password (minimum 6 characters)" required><button id="authLoginBtn" type="button">Login</button><button id="authRegisterBtn" class="alt" type="button">Create Student Account</button><button id="authGoogleBtn" class="alt" type="button">Continue with Google</button><button id="authResetBtn" class="alt" type="button">Forgot Password?</button><div id="authMsg" role="status" aria-live="polite"></div><p style="font-size:.78rem;margin:12px 0 0">Admin permissions are assigned separately by the project owner.</p></div></div>
 <canvas id="confettiCanvas"></canvas>
 
 <header class="topbar">
@@ -88,7 +91,7 @@ details summary{cursor:pointer;color:var(--primary);font-weight:700;padding:4px 
       <span class="brand-sub">BHARAT LEARNING NETWORK • 6,500 Verified Bilingual Q&As (2026–27)</span>
     </div>
   </div>
-  <div class="nav">
+  <div class="nav"><span id="authUserBar"></span><button class="btn" id="authLogoutBtn" type="button" style="display:none">Logout</button>
     <button class="btn active" data-action="view" data-val="chapters">📚 Chapters (13)</button>
     <button class="btn" data-action="openQuiz" data-mode="chapter">🎯 Quiz Studio</button>
     <button class="btn" data-action="view" data-val="paper">🏛️ 70M OMR Paper</button>
@@ -136,6 +139,9 @@ details summary{cursor:pointer;color:var(--primary);font-weight:700;padding:4px 
   </div>
 </section>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 /* Safe Dual Storage (localStorage + In-Memory Fallback) */
 const MEM={};
@@ -1021,6 +1027,24 @@ document.addEventListener("keydown",e=>{
 });
 
 render();
+
+(function(){
+const cfg={apiKey:"AIzaSyAq5A15ImZOjmU9LwDkOaR5HgeNNGKbfJ8",authDomain:"wonder-world-learning-network.firebaseapp.com",projectId:"wonder-world-learning-network",storageBucket:"wonder-world-learning-network.firebasestorage.app",messagingSenderId:"497566959603",appId:"1:497566959603:web:23f93937ad8ce8830d7486",measurementId:"G-BZYY6M45CH"};
+const el=id=>document.getElementById(id),gate=el('authGate'),msg=el('authMsg'),email=el('authEmail'),pass=el('authPassword'),name=el('authName');
+function say(t,ok){msg.textContent=t;msg.style.color=ok?'#047857':'#b91c1c'}
+function err(e){const m={'auth/invalid-credential':'Email या Password गलत है।','auth/email-already-in-use':'इस Email से अकाउंट पहले से है।','auth/weak-password':'Password कम से कम 6 अक्षर का रखें।','auth/invalid-email':'Email सही नहीं है।','auth/network-request-failed':'Internet connection जाँचें।','permission-denied':'Firestore Rules ने profile write रोक दिया।'};return m[e.code]||e.message||'अभी काम पूरा नहीं हुआ।'}
+try{if(!firebase.apps.length)firebase.initializeApp(cfg)}catch(e){say(err(e));return}
+const a=firebase.auth(),db=firebase.firestore();a.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
+async function ensureProfile(u,n){const ref=db.collection('users').doc(u.uid),snap=await ref.get();if(!snap.exists)await ref.set({uid:u.uid,email:u.email||'',displayName:n||u.displayName||'Student',role:'student',createdAt:firebase.firestore.FieldValue.serverTimestamp()})}
+el('authLoginBtn').onclick=async()=>{say('Logging in…');try{await a.signInWithEmailAndPassword(email.value.trim(),pass.value);say('Login successful',true)}catch(e){say(err(e))}};
+el('authRegisterBtn').onclick=async()=>{if(!name.value.trim()){name.style.display='block';name.focus();say('Student name भरें।');return}say('Creating account…');try{const c=await a.createUserWithEmailAndPassword(email.value.trim(),pass.value);await c.user.updateProfile({displayName:name.value.trim()});await ensureProfile(c.user,name.value.trim());say('Account created',true)}catch(e){say(err(e))}};
+el('authGoogleBtn').onclick=()=>a.signInWithRedirect(new firebase.auth.GoogleAuthProvider()).catch(e=>say(err(e)));
+a.getRedirectResult().catch(e=>say(err(e)));
+el('authResetBtn').onclick=async()=>{if(!email.value.trim())return say('पहले Email भरें।');try{await a.sendPasswordResetEmail(email.value.trim());say('Password reset email भेजा गया।',true)}catch(e){say(err(e))}};
+el('authLogoutBtn').onclick=()=>a.signOut();
+a.onAuthStateChanged(async u=>{if(!u){gate.hidden=false;el('authLogoutBtn').style.display='none';el('authUserBar').textContent='';return}try{await ensureProfile(u);gate.hidden=true;el('authLogoutBtn').style.display='inline-flex';el('authUserBar').textContent='👤 '+(u.displayName||u.email||'Student')}catch(e){gate.hidden=false;say('Profile setup failed: '+err(e))}});
+})();
+
 </script>
 </body>
 </html>

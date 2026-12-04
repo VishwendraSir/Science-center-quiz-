@@ -59,11 +59,11 @@
 
 - Chapter 1 batch 01: 20 original bilingual MCQs in `question_bank_rebuild/chapter_01_batch_01.json`.
 - Chapter 1 batch 02: 20 original bilingual MCQs in `question_bank_rebuild/chapter_01_batch_02.json`.
-- Combined automated structural check: 40/40 unique IDs; 40/40 unique normalized English stems; all entries have four Hindi and four English options, valid answer indices, bilingual explanations, and source locators.
-- Batch 02 covers magnesium combustion, physical-state notation, endothermic/thermal and photochemical decomposition, displacement, precipitation, oxidation, corrosion and rancidity.
-- CIET Grade 10 practical-activity index was used as an additional official cross-reference for magnesium burning and iron nail/CuSO4 activities.
+- Chapter 1 batch 03: 20 original bilingual MCQs in `question_bank_rebuild/chapter_01_batch_03.json`.
+- Combined automated structural check across all three batches: 60/60 unique IDs; 60/60 unique normalized English stems; all entries have four Hindi and four English options, valid answer indices, bilingual explanations, and source locators.
+- Batch 03 covers equation balancing, state symbols, combination and exothermic reactions, decomposition, electrolysis, displacement, double displacement, redox and corrosion prevention.
 - These are newly authored, source-mapped candidates, not verbatim NCERT exercises or actual UP Board past-paper questions. Teacher answer-key review is still required.
-- Current authored candidate count: 40 / 6,500 (0.62%). Remaining: 6,460.
+- Current authored candidate count: 60 / 6,500 (0.92%). Remaining: 6,440.
 - No production chapter file has been replaced.
 
 ## Official references

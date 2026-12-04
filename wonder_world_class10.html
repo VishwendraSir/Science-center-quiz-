@@ -751,10 +751,10 @@ function scienceTermSpeech(term){
   else if(coefficient>1)spoken=name+" की "+scienceCount(coefficient)+" इकाइयाँ";
   if(marker==="↓")spoken+=" का अवक्षेप";
   else if(marker==="↑")spoken+=" से गैस निकलती है";
-  if(state==="s")spoken+=" ठोस अवस्था में";
-  else if(state==="l")spoken+=" द्रव अवस्था में";
-  else if(state==="g")spoken+=" गैस";
-  else if(state==="aq")spoken+=" का जलीय विलयन";
+  if(state==="s")spoken="ठोस "+spoken;
+  else if(state==="l")spoken="द्रव "+spoken;
+  else if(state==="g")spoken="गैसीय "+spoken;
+  else if(state==="aq")spoken="जलीय विलयन में उपस्थित "+spoken;
   return spoken;
 }
 const SCIENCE_EQUATION_RX=/((?:\d+\s*)?[A-Za-z][A-Za-z0-9]*(?:\s*\((?:s|l|g|aq)\))?[↓↑]?(?:\s*\+\s*(?:\d+\s*)?[A-Za-z][A-Za-z0-9]*(?:\s*\((?:s|l|g|aq)\))?[↓↑]?)*)\s*(?:→|⟶|➜|=)\s*((?:\d+\s*)?[A-Za-z][A-Za-z0-9]*(?:\s*\((?:s|l|g|aq)\))?[↓↑]?(?:\s*\+\s*(?:\d+\s*)?[A-Za-z][A-Za-z0-9]*(?:\s*\((?:s|l|g|aq)\))?[↓↑]?)*)/;

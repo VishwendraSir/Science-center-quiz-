@@ -723,19 +723,36 @@ const PRAISE_LINES=[
   "उत्तम! आपने सही पहचाना। लगातार अभ्यास करते रहिए, सफलता आपकी होगी!"
 ];
 function speakCorrectPraise(){
-  const line=PRAISE_LINES[Math.floor(Math.random()*PRAISE_LINES.length)];
+  const line=window.WW_PRAISE_LINE||PRAISE_LINES[Math.floor(Math.random()*PRAISE_LINES.length)];
+  window.WW_PRAISE_LINE=line;
   const box=document.getElementById("qPraise");
-  if(box){box.textContent="🌟 "+line;box.style.display="block";}
+  if(box){box.style.display="block";box.innerHTML='<div>🌟 '+line+'</div><button type="button" class="btn btn-solid" data-action="speakPraise" style="margin-top:9px;">🔊 तारीफ सुनें / Play Praise</button>';}
   try{
-    if("speechSynthesis" in window){
-      window.speechSynthesis.cancel();
-      const utterance=new SpeechSynthesisUtterance(line);
-      utterance.lang="hi-IN";
-      utterance.rate=0.92;
-      utterance.pitch=1.08;
-      window.speechSynthesis.speak(utterance);
+    if(!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance==="undefined"){
+      if(box) box.insertAdjacentHTML("beforeend",'<div style="font-size:.82rem;margin-top:6px;">इस ब्राउज़र में आवाज़ उपलब्ध नहीं है।</div>');
+      return;
     }
-  }catch(err){console.warn("Praise voice unavailable",err);}
+    const synth=window.speechSynthesis;
+    if(synth.speaking || synth.pending) synth.cancel();
+    const utterance=new SpeechSynthesisUtterance(line);
+    utterance.lang="hi-IN";
+    utterance.rate=0.88;
+    utterance.pitch=1.12;
+    const voices=synth.getVoices();
+    const hindiVoice=voices.find(v=>/^hi(-|_)?in$/i.test(v.lang))||voices.find(v=>/^hi/i.test(v.lang));
+    if(hindiVoice) utterance.voice=hindiVoice;
+    utterance.onstart=()=>{if(box)box.dataset.voiceStatus="playing";};
+    utterance.onend=()=>{if(box)box.dataset.voiceStatus="done";};
+    utterance.onerror=(event)=>{
+      if(box){box.dataset.voiceStatus="error";box.insertAdjacentHTML("beforeend",'<div style="font-size:.82rem;margin-top:6px;">आवाज़ नहीं चल पाई। 🔊 बटन दोबारा दबाएँ और फोन का Media Volume जाँचें।</div>');}
+      console.warn("Hindi praise speech error:",event.error);
+    };
+    synth.resume();
+    synth.speak(utterance);
+  }catch(err){
+    console.warn("Praise voice unavailable",err);
+    if(box)box.insertAdjacentHTML("beforeend",'<div style="font-size:.82rem;margin-top:6px;">आवाज़ उपलब्ध नहीं है। कृपया 🔊 बटन दबाएँ।</div>');
+  }
 }
 
 function renderQuiz(){
@@ -809,6 +826,21 @@ document.addEventListener("click",e=>{
     else STATE.bookmarks.push(q.id);
     store.set("ww13_bm",STATE.bookmarks);
     renderQuiz();
+  }
+  else if(act==="speakPraise"){
+    const line=window.WW_PRAISE_LINE||PRAISE_LINES[0];
+    try{
+      if(!("speechSynthesis" in window)) throw new Error("Speech synthesis unsupported");
+      const synth=window.speechSynthesis;
+      synth.cancel();
+      const utterance=new SpeechSynthesisUtterance(line);
+      utterance.lang="hi-IN";utterance.rate=0.88;utterance.pitch=1.12;
+      const voices=synth.getVoices();
+      const hindiVoice=voices.find(v=>/^hi(-|_)?in$/i.test(v.lang))||voices.find(v=>/^hi/i.test(v.lang));
+      if(hindiVoice)utterance.voice=hindiVoice;
+      utterance.onerror=ev=>console.warn("Praise replay error",ev.error);
+      synth.resume();synth.speak(utterance);
+    }catch(err){alert("इस ब्राउज़र में हिंदी आवाज़ उपलब्ध नहीं है।");}
   }
   else if(act==="speakQ"){
     try{

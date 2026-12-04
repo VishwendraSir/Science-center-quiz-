@@ -1,0 +1,61 @@
+name: Wonder World Question Bank Validation
+
+on:
+  pull_request:
+    paths:
+      - "chapter_*.json"
+      - "wonder_world_class10.html"
+      - ".github/workflows/validate-wonder-world.yml"
+  push:
+    branches: ["main"]
+    paths:
+      - "chapter_*.json"
+      - "wonder_world_class10.html"
+
+jobs:
+  validate-bank:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Validate all chapter banks
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const ids = new Set();
+          let total = 0, mcq = 0, repeatFlags = 0, pendingSource = 0;
+          for (let chapter = 1; chapter <= 13; chapter++) {
+            const path = `chapter_${String(chapter).padStart(2, '0')}.json`;
+            const data = JSON.parse(fs.readFileSync(path, 'utf8'));
+            if (data.chapter_id !== chapter || !Array.isArray(data.questions) || data.questions.length !== 500) {
+              throw new Error(`${path}: expected chapter_id ${chapter} and exactly 500 questions`);
+            }
+            for (const q of data.questions) {
+              total++;
+              if (!q.id || ids.has(q.id)) throw new Error(`Missing or duplicate ID: ${q.id}`);
+              ids.add(q.id);
+              if (!q.q_hi || !q.q_en) throw new Error(`${q.id}: missing bilingual question stem`);
+              if (q.category === 'MCQ') {
+                mcq++;
+                if (!Array.isArray(q.options) || q.options.length !== 4 || q.options.some(x => typeof x !== 'string' || !x.trim())) {
+                  throw new Error(`${q.id}: MCQ must have four non-empty options`);
+                }
+                if (!Number.isInteger(q.answer_index) || q.answer_index < 0 || q.answer_index > 3) {
+                  throw new Error(`${q.id}: invalid answer_index`);
+                }
+              }
+              if (q.duplicate_of) {
+                repeatFlags++;
+                if (q.review_status !== 'repeat-stem-review') throw new Error(`${q.id}: duplicate marker missing review status`);
+              }
+              if (q.category === 'NCERT' && !String(q.source_status || '').includes('not verified verbatim')) {
+                throw new Error(`${q.id}: NCERT practice provenance must be explicit`);
+              }
+              if (!q.review_status) throw new Error(`${q.id}: missing review_status`);
+            }
+          }
+          if (total !== 6500 || mcq !== 3250) throw new Error(`Unexpected bank totals: total=${total}, mcq=${mcq}`);
+          console.log(JSON.stringify({ total, uniqueIds: ids.size, mcq, repeatFlags }, null, 2));
+          NODE

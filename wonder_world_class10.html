@@ -496,17 +496,8 @@ function getOMRQuestions(){
 
 // Build consistent bilingual Class Teacher Notes from the answer fields supplied by each question.
 function renderTeacherNotes(item){
-  const clean = value => String(value || "")
-    .replace(/\\s*।।/g,"।")
-    .replace(/\\.{2,}/g,".")
-    .replace(/\\s+/g," ")
-    .trim();
-  const section = (label, hi, en="") => `
-    <section class="teacher-note-section">
-      <div class="teacher-note-label">${label}</div>
-      <div class="teacher-note-body hi-text">${clean(hi)}</div>
-      ${en ? `<div class="teacher-note-body en-text" style="color:var(--muted)">${clean(en)}</div>` : ""}
-    </section>`;
+  const clean = value => String(value || "").replace(/\s*।।/g,"।").replace(/\.{2,}/g,".").replace(/\s+/g," ").trim();
+  const section = (label, hi, en="") => '<section class="teacher-note-section"><div class="teacher-note-label">'+label+'</div><div class="teacher-note-body hi-text">'+clean(hi)+'</div>'+(en?'<div class="teacher-note-body en-text" style="color:var(--muted)">'+clean(en)+'</div>':'')+'</section>';
   let html = "";
   if(item.options){
     const correct = item.options[item.answer_index] || "उत्तर उपलब्ध नहीं";
@@ -515,11 +506,10 @@ function renderTeacherNotes(item){
   } else {
     let hi = clean(item.a_hi || item.answer_hi || "");
     let en = clean(item.a_en || item.answer_en || "");
-    // Remove generic instructions that were appended to unrelated questions.
-    hi = hi.replace(/परीक्षा में स्वच्छ नामांकित चित्र\\/संतुलित समीकरण एवं SI मात्रक अवश्य लिखें।?/g,"").trim();
-    en = en.replace(/Always include neat labelled diagram \\/ balanced equation & SI units\\.?/gi,"").trim();
-    const hiMatch = hi.match(/मुख्य निष्कर्ष\\s*[—:-]\\s*(.*?)\\.?\\s*चरणबद्ध स्पष्टीकरण\\s*[:：]\\s*(.*)$/);
-    const enMatch = en.match(/Key Result\\s*[—:-]\\s*(.*?)\\.?\\s*Step-by-step explanation\\s*[:：]\\s*(.*)$/i);
+    hi = hi.replace(/परीक्षा में स्वच्छ नामांकित चित्र\/संतुलित समीकरण एवं SI मात्रक अवश्य लिखें।?/g,"").trim();
+    en = en.replace(/Always include neat labelled diagram \/ balanced equation & SI units\.?/gi,"").trim();
+    const hiMatch = hi.match(/मुख्य निष्कर्ष\s*[—:-]\s*(.*?)\.?\s*चरणबद्ध स्पष्टीकरण\s*[:：]\s*(.*)$/);
+    const enMatch = en.match(/Key Result\s*[—:-]\s*(.*?)\.?\s*Step-by-step explanation\s*[:：]\s*(.*)$/i);
     if(hiMatch){
       html += section("1. मुख्य उत्तर / Key Answer", hiMatch[1], enMatch ? enMatch[1] : "");
       html += section("2. चरणबद्ध व्याख्या / Step-by-step Explanation", hiMatch[2], enMatch ? enMatch[2] : "");
@@ -527,10 +517,10 @@ function renderTeacherNotes(item){
       html += section("1. आदर्श उत्तर / Model Answer", hi, en);
     }
     if(item.marks || item.type){
-      html += `<div class="teacher-note-tip">परीक्षा अभ्यास / Exam practice: ${clean(item.marks || item.type)} • उत्तर को साफ़, क्रमबद्ध और प्रश्न के अंकों के अनुसार लिखें।</div>`;
+      html += '<div class="teacher-note-tip">परीक्षा अभ्यास / Exam practice: '+clean(item.marks || item.type)+' • उत्तर को साफ़, क्रमबद्ध और प्रश्न के अंकों के अनुसार लिखें।</div>';
     }
   }
-  return `<details class="teacher-notes"><summary>📘 Class Teacher Notes — उत्तर एवं व्याख्या देखें / View Answer</summary><div class="teacher-notes-head">${item.chapter_hi || "अध्याय नोट्स"} / ${item.chapter_en || "Chapter Notes"}</div>${html}</details>`;
+  return '<details class="teacher-notes"><summary>📘 Class Teacher Notes — उत्तर एवं व्याख्या देखें / View Answer</summary><div class="teacher-notes-head">'+(item.chapter_hi || "अध्याय नोट्स")+' / '+(item.chapter_en || "Chapter Notes")+'</div>'+html+'</details>';
 }
 
 function render(){

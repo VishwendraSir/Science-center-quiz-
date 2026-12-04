@@ -5,7 +5,7 @@
   "title_en": "Chemical Reactions and Equations",
   "subject": "Science",
   "batch": 3,
-  "batch_size": 19,
+  "batch_size": 20,
   "target_chapter_count": 500,
   "previous_batch": "chapter_01_batch_02.json",
   "questions": [
@@ -840,6 +840,50 @@
         "kind": "original_question_based_on_official_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
         "locator": "NCERT Class X Science, Ch. 1, section 1.3.2, pp. 13–14",
+        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-060",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application and reasoning",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "किस उपाय से लोहे की सतह को वायु और नमी के संपर्क से बचाकर जंग लगने की गति कम की जा सकती है?",
+      "q_en": "Which measure can slow rusting by protecting an iron surface from contact with air and moisture?",
+      "answer_hi": "पेंट की परत चढ़ाना",
+      "answer_en": "Applying a coat of paint",
+      "options_hi": [
+        "पेंट की परत चढ़ाना",
+        "सतह पर नमक छिड़कना",
+        "लोहे को नम कपड़े में लपेटना",
+        "उसे खुले पानी में रखना"
+      ],
+      "options_en": [
+        "Applying a coat of paint",
+        "Sprinkling salt on the surface",
+        "Wrapping the iron in a wet cloth",
+        "Keeping it in open water"
+      ],
+      "options": [
+        "A. पेंट की परत चढ़ाना",
+        "B. सतह पर नमक छिड़कना",
+        "C. लोहे को नम कपड़े में लपेटना",
+        "D. उसे खुले पानी में रखना"
+      ],
+      "answer_index": 0,
+      "explanation_hi": "पेंट की परत लोहे और उसके आसपास की हवा तथा नमी के बीच अवरोध बनाती है, जिससे जंग लगने की संभावना कम होती है।",
+      "explanation_en": "A paint coating forms a barrier between iron and the surrounding air and moisture, reducing the chance of rusting.",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "locator": "NCERT Class X Science, Ch. 1, section 1.3.1, pp. 13–14",
         "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
       },
       "source_status": "official-source-mapped; original wording; teacher review pending",

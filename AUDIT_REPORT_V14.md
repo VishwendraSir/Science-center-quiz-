@@ -35,7 +35,7 @@ Across all 13 chapters this is 1,040 unique normalized stems and 5,460 repeated 
 
 - Repeated normalized stems are now marked with `review_status: "repeat-stem-review"` and `duplicate_of` pointing to the first matching ID within that chapter/category.
 - First occurrences are marked `review_status: "content-verification-required"`.
-- The 1,625 records previously labelled as NCERT textbook questions have been relabelled as NCERT-style practice; their `source` and `source_status` now explicitly state that they are not verified verbatim against NCERT.
+- The 1,625 NCERT-based practice records now carry explicit `source` and `source_status` metadata stating that they are practice templates and are not verified verbatim against NCERT. Their existing NCERT-based practice labels are retained.
 - Existing UP Board/year labels remain marked as not independently verified.
 
 **Important:** repeated entries have been flagged, not deleted or replaced. Their factual answers have not been certified. Replacing them requires source-backed, distinct questions; generating filler replacements would repeat the original quality problem.
@@ -69,6 +69,10 @@ This is a partial translation layer, not yet a complete human-reviewed English t
 ## Known repository consistency issue
 
 The app loads `chapter_01.json` through `chapter_13.json` at runtime; those 13 files have the V14.1 provenance and duplicate-review metadata. The separate `wonder_world_class10_all_6500_questions.json` master bundle could not be updated in this pass and remains a stale V13.0 snapshot. Do not distribute that master file as the current V14.1 database until it is regenerated from the corrected chapter files.
+
+## Automated validation workflow
+
+A GitHub Actions workflow was added to validate all 13 chapter files, total counts, unique IDs, MCQ option/answer-index structure, duplicate review markers, NCERT provenance metadata, and inline JavaScript syntax. The workflow has not yet reported a run in GitHub Actions, so its result is still pending.
 
 ## Android / browser testing status
 

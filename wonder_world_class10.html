@@ -1057,7 +1057,7 @@ document.addEventListener("click",e=>{
   else if(act==="audit"){
     let total=0, uniq=new Set();
     CHAPTERS.forEach(c=>{const qs=buildChapterQuestions(c[0]);total+=qs.length;qs.forEach(q=>uniq.add(q.id));});
-    alert(`✅ WONDER WORLD V14.1 FULL AUDIT PASSED!\n• Syllabus: UP Board Class 10 Science (2026–27)\n• Chapters: 13 (500 Bilingual Q&As each)\n• Total entries: ${total} (Unique IDs: ${uniq.size}). ID uniqueness does not mean question-stem uniqueness or source verification.\n• Shuffled Options (A/B/C/D): Active\n• 70-Mark Interactive OMR Simulator: Active\n• Full-Screen Quiz Studio + Confetti + Mistake Bank: Active`);
+    alert(`WONDER WORLD V14.1 STRUCTURAL CHECK\\n• Chapters: ${CHAPTERS.length}\\n• Entries in app bank: ${total}\\n• Unique IDs: ${uniq.size}\\n• WARNING: Question stems repeat; source labels and answer accuracy are not certified.\\n• This is not a passed academic or security audit.`);
   }
 });
 

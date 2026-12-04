@@ -1,0 +1,821 @@
+{
+  "bundle_version": "V14.2-rebuild-batch-04",
+  "chapter_id": 1,
+  "title_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+  "title_en": "Chemical Reactions and Equations",
+  "subject": "Science",
+  "batch": 4,
+  "batch_size": 20,
+  "target_chapter_count": 500,
+  "previous_batch": "chapter_01_batch_03.json",
+  "questions": [
+    {
+      "id": "CH1-REBUILD-MCQ-061",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "समीकरण Fe + O₂ → Fe₂O₃ को संतुलित करने पर Fe का गुणांक क्या होगा?",
+      "q_en": "What is the coefficient of Fe when Fe + O₂ → Fe₂O₃ is balanced?",
+      "answer_hi": "4",
+      "answer_en": "4",
+      "options_hi": [
+        "2",
+        "3",
+        "4",
+        "1"
+      ],
+      "options_en": [
+        "2",
+        "3",
+        "4",
+        "1"
+      ],
+      "options": [
+        "A. 2",
+        "B. 3",
+        "C. 4",
+        "D. 1"
+      ],
+      "answer_index": 2,
+      "explanation_hi": "संतुलित समीकरण 4Fe + 3O₂ → 2Fe₂O₃ है।",
+      "explanation_en": "The balanced equation is 4Fe + 3O₂ → 2Fe₂O₃.",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "locator": "NCERT Class X Science, Ch. 1, section 1.1.2; balancing equations",
+        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-062",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "समीकरण 2Al + 3Cl₂ → 2AlCl₃ में क्लोरीन के कुल कितने परमाणु अभिकारक पक्ष पर हैं?",
+      "q_en": "How many chlorine atoms are on the reactant side in 2Al + 3Cl₂ → 2AlCl₃?",
+      "answer_hi": "6",
+      "answer_en": "6",
+      "options_hi": [
+        "2",
+        "3",
+        "5",
+        "6"
+      ],
+      "options_en": [
+        "2",
+        "3",
+        "5",
+        "6"
+      ],
+      "options": [
+        "A. 2",
+        "B. 3",
+        "C. 5",
+        "D. 6"
+      ],
+      "answer_index": 3,
+      "explanation_hi": "3Cl₂ में क्लोरीन के 3 × 2 = 6 परमाणु हैं।",
+      "explanation_en": "3Cl₂ contains 3 × 2 = 6 chlorine atoms.",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "locator": "NCERT Class X Science, Ch. 1, section 1.1.2; balancing equations",
+        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-063",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "किसी रासायनिक समीकरण में अभिकारक सामान्यतः किस ओर लिखे जाते हैं?",
+      "q_en": "On which side are reactants generally written in a chemical equation?",
+      "answer_hi": "बाईं ओर",
+      "answer_en": "Left side",
+      "options_hi": [
+        "दाईं ओर",
+        "बाईं ओर",
+        "तीर के ऊपर",
+        "समीकरण के नीचे"
+      ],
+      "options_en": [
+        "Right side",
+        "Left side",
+        "Above the arrow",
+        "Below the equation"
+      ],
+      "options": [
+        "A. दाईं ओर",
+        "B. बाईं ओर",
+        "C. तीर के ऊपर",
+        "D. समीकरण के नीचे"
+      ],
+      "answer_index": 1,
+      "explanation_hi": "रासायनिक समीकरण में अभिकारक बाईं ओर और उत्पाद दाईं ओर लिखे जाते हैं।",
+      "explanation_en": "Reactants are written on the left and products on the right in a chemical equation.",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "locator": "NCERT Class X Science, Ch. 1, section 1.1.1",
+        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-064",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "समीकरण में तीर (→) किस दिशा में परिवर्तन दर्शाता है?",
+      "q_en": "What direction of change does the arrow (→) indicate in an equation?",
+      "answer_hi": "अभिकारकों से उत्पादों की ओर",
+      "answer_en": "From reactants to products",
+      "options_hi": [
+        "उत्पादों से अभिकारकों की ओर",
+        "अभिकारकों से उत्पादों की ओर",
+        "केवल ऊष्मा की दिशा",
+        "केवल गैस की दिशा"
+      ],
+      "options_en": [
+        "From products to reactants",
+        "From reactants to products",
+        "Only the direction of heat",
+        "Only the direction of gas"
+      ],
+      "options": [
+        "A. उत्पादों से अभिकारकों की ओर",
+        "B. अभिकारकों से उत्पादों की ओर",
+        "C. केवल ऊष्मा की दिशा",
+        "D. केवल गैस की दिशा"
+      ],
+      "answer_index": 1,
+      "explanation_hi": "तीर अभिकारकों के उत्पादों में बदलने की दिशा बताता है।",
+      "explanation_en": "The arrow indicates the direction in which reactants form products.",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "locator": "NCERT Class X Science, Ch. 1, section 1.1.1",
+        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-065",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "समीकरण 2KClO₃ → 2KCl + 3O₂ किस प्रकार की अभिक्रिया दर्शाता है?",
+      "q_en": "What type of reaction is represented by 2KClO₃ → 2KCl + 3O₂?",
+      "answer_hi": "वियोजन अभिक्रिया",
+      "answer_en": "Decomposition reaction",
+      "options_hi": [
+        "संयोजन अभिक्रिया",
+        "विस्थापन अभिक्रिया",
+        "वियोजन अभिक्रिया",
+        "अवक्षेपण अभिक्रिया"
+      ],
+      "options_en": [
+        "Combination reaction",
+        "Displacement reaction",
+        "Decomposition reaction",
+        "Precipitation reaction"
+      ],
+      "options": [
+        "A. संयोजन अभिक्रिया",
+        "B. विस्थापन अभिक्रिया",
+        "C. वियोजन अभिक्रिया",
+        "D. अवक्षेपण अभिक्रिया"
+      ],
+      "answer_index": 2,
+      "explanation_hi": "एक यौगिक टूटकर दो उत्पाद बनाता है, इसलिए यह वियोजन अभिक्रिया है।",
+      "explanation_en": "One compound breaks down into two products, so it is a decomposition reaction.",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "locator": "NCERT Class X Science, Ch. 1, section 1.2.2",
+        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-066",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "जब कैल्शियम ऑक्साइड पानी से अभिक्रिया करता है, तो कौन-सा उत्पाद बनता है?",
+      "q_en": "What product forms when calcium oxide reacts with water?",
+      "answer_hi": "कैल्शियम हाइड्रॉक्साइड",
+      "answer_en": "Calcium hydroxide",
+      "options_hi": [
+        "कैल्शियम क्लोराइड",
+        "कैल्शियम हाइड्रॉक्साइड",
+        "कैल्शियम कार्बोनेट",
+        "कैल्शियम सल्फेट"
+      ],
+      "options_en": [
+        "Calcium chloride",
+        "Calcium hydroxide",
+        "Calcium carbonate",
+        "Calcium sulphate"
+      ],
+      "options": [
+        "A. कैल्शियम क्लोराइड",
+        "B. कैल्शियम हाइड्रॉक्साइड",
+        "C. कैल्शियम कार्बोनेट",
+        "D. कैल्शियम सल्फेट"
+      ],
+      "answer_index": 1,
+      "explanation_hi": "CaO + H₂O → Ca(OH)₂; इस संयोजन में ऊष्मा भी निकलती है।",
+      "explanation_en": "CaO + H₂O → Ca(OH)₂; heat is also released in this combination.",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "locator": "NCERT Class X Science, Ch. 1, section 1.2.1",
+        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-067",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "बिना बुझा चूना पानी से अभिक्रिया करके बुझा चूना बनाता है। यह अभिक्रिया कैसी है?",
+      "q_en": "Quicklime reacts with water to form slaked lime. What kind of reaction is this?",
+      "answer_hi": "संयोजन और ऊष्माक्षेपी",
+      "answer_en": "Combination and exothermic",
+      "options_hi": [
+        "वियोजन और ऊष्माशोषी",
+        "संयोजन और ऊष्माक्षेपी",
+        "विस्थापन और प्रकाशीय",
+        "अवक्षेपण और ऊष्माशोषी"
+      ],
+      "options_en": [
+        "Decomposition and endothermic",
+        "Combination and exothermic",
+        "Displacement and photochemical",
+        "Precipitation and endothermic"
+      ],
+      "options": [
+        "A. वियोजन और ऊष्माशोषी",
+        "B. संयोजन और ऊष्माक्षेपी",
+        "C. विस्थापन और प्रकाशीय",
+        "D. अवक्षेपण और ऊष्माशोषी"
+      ],
+      "answer_index": 1,
+      "explanation_hi": "CaO और जल मिलकर एक उत्पाद बनाते हैं तथा ऊष्मा निकलती है।",
+      "explanation_en": "CaO and water form one product and release heat.",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "locator": "NCERT Class X Science, Ch. 1, section 1.2.1",
+        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-068",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "सफेदी के लिए दीवारों पर लगाया गया पदार्थ कुछ समय बाद कठोर क्यों हो जाता है?",
+      "q_en": "Why does the material applied to walls for whitewashing become hard after some time?",
+      "answer_hi": "कैल्शियम हाइड्रॉक्साइड की CO₂ से अभिक्रिया के कारण",
+      "answer_en": "Because calcium hydroxide reacts with CO₂",
+      "options_hi": [
+        "जल के जमने से",
+        "कैल्शियम हाइड्रॉक्साइड की CO₂ से अभिक्रिया के कारण",
+        "ऑक्सीजन के हटने से",
+        "नाइट्रोजन बनने से"
+      ],
+      "options_en": 1,
+      "options": [
+        "A. जल के जमने से",
+        "B. कैल्शियम हाइड्रॉक्साइड की CO₂ से अभिक्रिया के कारण",
+        "C. ऑक्सीजन के हटने से",
+        "D. नाइट्रोजन बनने से"
+      ],
+      "answer_index": "Ca(OH)₂ वायु की CO₂ से अभिक्रिया करके कठोर CaCO₃ बनाता है।",
+      "explanation_hi": "Ca(OH)₂ reacts with CO₂ in air to form hard CaCO₃.",
+      "explanation_en": "NCERT Class X Science, Ch. 1, section 1.2.1",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-069",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "किस अभिक्रिया में ऊष्मा का अवशोषण होता है?",
+      "q_en": "In which type of reaction is heat absorbed?",
+      "answer_hi": "ऊष्माशोषी अभिक्रिया",
+      "answer_en": "Endothermic reaction",
+      "options_hi": [
+        "ऊष्माक्षेपी अभिक्रिया",
+        "ऊष्माशोषी अभिक्रिया",
+        "दहन अभिक्रिया",
+        "सभी संयोजन अभिक्रियाएँ"
+      ],
+      "options_en": [
+        "Exothermic reaction",
+        "Endothermic reaction",
+        "Combustion reaction",
+        "All combination reactions"
+      ],
+      "options": [
+        "A. ऊष्माक्षेपी अभिक्रिया",
+        "B. ऊष्माशोषी अभिक्रिया",
+        "C. दहन अभिक्रिया",
+        "D. सभी संयोजन अभिक्रियाएँ"
+      ],
+      "answer_index": 1,
+      "explanation_hi": "ऊष्माशोषी अभिक्रिया में परिवेश से ऊर्जा ली जाती है।",
+      "explanation_en": "An endothermic reaction takes in energy from its surroundings.",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "locator": "NCERT Class X Science, Ch. 1, section 1.2.1",
+        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-070",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "किस प्रक्रिया में विद्युत ऊर्जा की सहायता से यौगिक का वियोजन होता है?",
+      "q_en": "In which process is a compound decomposed using electrical energy?",
+      "answer_hi": "विद्युत अपघटन",
+      "answer_en": "Electrolysis",
+      "options_hi": [
+        "ऊष्मीय वियोजन",
+        "प्रकाशीय वियोजन",
+        "विद्युत अपघटन",
+        "संक्षारण"
+      ],
+      "options_en": 2,
+      "options": [
+        "A. ऊष्मीय वियोजन",
+        "B. प्रकाशीय वियोजन",
+        "C. विद्युत अपघटन",
+        "D. संक्षारण"
+      ],
+      "answer_index": "विद्युत धारा द्वारा होने वाला वियोजन विद्युत अपघटन कहलाता है।",
+      "explanation_hi": "Decomposition caused by electric current is called electrolysis.",
+      "explanation_en": "NCERT Class X Science, Ch. 1, section 1.2.2",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-071",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "किसी धातु के लवण के विलयन में अधिक क्रियाशील धातु डालने पर क्या हो सकता है?",
+      "q_en": "What may happen when a more reactive metal is placed in a solution of a less reactive metal's salt?",
+      "answer_hi": "विस्थापन अभिक्रिया",
+      "answer_en": "Displacement reaction",
+      "options_hi": [
+        "कोई परमाणु नहीं रहेगा",
+        "विस्थापन अभिक्रिया",
+        "केवल वाष्पीकरण",
+        "केवल संघनन"
+      ],
+      "options_en": 1,
+      "options": [
+        "A. कोई परमाणु नहीं रहेगा",
+        "B. विस्थापन अभिक्रिया",
+        "C. केवल वाष्पीकरण",
+        "D. केवल संघनन"
+      ],
+      "answer_index": "अधिक क्रियाशील धातु कम क्रियाशील धातु को उसके लवण से विस्थापित कर सकती है।",
+      "explanation_hi": "A more reactive metal can displace a less reactive metal from its salt.",
+      "explanation_en": "NCERT Class X Science, Ch. 1, section 1.2.3",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-072",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "लोहे की कील को कॉपर सल्फेट में डालने पर नीला रंग हल्का हरा क्यों हो जाता है?",
+      "q_en": "Why does the blue colour become pale green when an iron nail is placed in copper sulphate solution?",
+      "answer_hi": "आयरन सल्फेट बनने से",
+      "answer_en": "Due to formation of iron sulphate",
+      "options_hi": [
+        "हाइड्रोजन बनने से",
+        "आयरन सल्फेट बनने से",
+        "सोडियम बनने से",
+        "कॉपर ऑक्साइड बनने से"
+      ],
+      "options_en": 1,
+      "options": [
+        "A. हाइड्रोजन बनने से",
+        "B. आयरन सल्फेट बनने से",
+        "C. सोडियम बनने से",
+        "D. कॉपर ऑक्साइड बनने से"
+      ],
+      "answer_index": "विस्थापन से FeSO₄ बनता है, जिसका विलयन हल्का हरा होता है।",
+      "explanation_hi": "Displacement forms FeSO₄, whose solution is pale green.",
+      "explanation_en": "NCERT Class X Science, Ch. 1, section 1.2.3",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-073",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "दो विलयनों को मिलाने पर अघुलनशील ठोस बनना किसका संकेत है?",
+      "q_en": "The formation of an insoluble solid when two solutions are mixed indicates what?",
+      "answer_hi": "अवक्षेपण अभिक्रिया",
+      "answer_en": "Precipitation reaction",
+      "options_hi": [
+        "संयोजन मात्र",
+        "अवक्षेपण अभिक्रिया",
+        "वाष्पीकरण",
+        "उर्ध्वपातन"
+      ],
+      "options_en": 1,
+      "options": [
+        "A. संयोजन मात्र",
+        "B. अवक्षेपण अभिक्रिया",
+        "C. वाष्पीकरण",
+        "D. उर्ध्वपातन"
+      ],
+      "answer_index": "अघुलनशील ठोस अवक्षेप कहलाता है और उसका बनना अवक्षेपण अभिक्रिया का संकेत है।",
+      "explanation_hi": "The insoluble solid is a precipitate; its formation indicates a precipitation reaction.",
+      "explanation_en": "NCERT Class X Science, Ch. 1, section 1.2.4",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-074",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "ऑक्सीकरण और अपचयन एक ही अभिक्रिया में साथ-साथ होने पर उसे क्या कहते हैं?",
+      "q_en": "What is a reaction called when oxidation and reduction occur together?",
+      "answer_hi": "रेडॉक्स अभिक्रिया",
+      "answer_en": "Redox reaction",
+      "options_hi": [
+        "संयोजन अभिक्रिया",
+        "रेडॉक्स अभिक्रिया",
+        "वियोजन अभिक्रिया",
+        "उदासीनीकरण"
+      ],
+      "options_en": 1,
+      "options": [
+        "A. संयोजन अभिक्रिया",
+        "B. रेडॉक्स अभिक्रिया",
+        "C. वियोजन अभिक्रिया",
+        "D. उदासीनीकरण"
+      ],
+      "answer_index": "ऑक्सीकरण और अपचयन साथ होने वाली अभिक्रिया रेडॉक्स अभिक्रिया कहलाती है।",
+      "explanation_hi": "A reaction in which oxidation and reduction occur together is called a redox reaction.",
+      "explanation_en": "NCERT Class X Science, Ch. 1, section 1.2.5",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-075",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "खाद्य पदार्थों को रेफ्रिजरेटर में रखने से विकृतगंधिता धीमी क्यों हो सकती है?",
+      "q_en": "Why can refrigeration slow rancidity in food?",
+      "answer_hi": "कम तापमान पर ऑक्सीकरण की दर घट सकती है",
+      "answer_en": "Oxidation rate can decrease at lower temperature",
+      "options_hi": [
+        "ऑक्सीजन पूरी तरह नष्ट हो जाती है",
+        "कम तापमान पर ऑक्सीकरण की दर घट सकती है",
+        "वसा धातु बन जाती है",
+        "पानी ऑक्सीजन बन जाता है"
+      ],
+      "options_en": 1,
+      "options": [
+        "A. ऑक्सीजन पूरी तरह नष्ट हो जाती है",
+        "B. कम तापमान पर ऑक्सीकरण की दर घट सकती है",
+        "C. वसा धातु बन जाती है",
+        "D. पानी ऑक्सीजन बन जाता है"
+      ],
+      "answer_index": "कम तापमान कई रासायनिक अभिक्रियाओं की दर घटाता है, जिससे वसा का ऑक्सीकरण धीमा हो सकता है।",
+      "explanation_hi": "Lower temperature slows many reaction rates and can reduce the rate of fat oxidation.",
+      "explanation_en": "NCERT Class X Science, Ch. 1, section 1.3.2",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-076",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "चाँदी की वस्तु पर काली परत बनने का प्रमुख कारण क्या है?",
+      "q_en": "What is the main cause of a black coating forming on a silver object?",
+      "answer_hi": "सिल्वर सल्फाइड का बनना",
+      "answer_en": "Formation of silver sulphide",
+      "options_hi": [
+        "सिल्वर क्लोराइड का बनना",
+        "सिल्वर सल्फाइड का बनना",
+        "सिल्वर ऑक्साइड का नीला होना",
+        "शुद्ध चाँदी का पिघलना"
+      ],
+      "options_en": 1,
+      "options": [
+        "A. सिल्वर क्लोराइड का बनना",
+        "B. सिल्वर सल्फाइड का बनना",
+        "C. सिल्वर ऑक्साइड का नीला होना",
+        "D. शुद्ध चाँदी का पिघलना"
+      ],
+      "answer_index": "चाँदी वायु में सल्फर यौगिकों से अभिक्रिया करके काला सिल्वर सल्फाइड बना सकती है।",
+      "explanation_hi": "Silver can react with sulphur compounds in air to form black silver sulphide.",
+      "explanation_en": "NCERT Class X Science, Ch. 1, section 1.3.1",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-077",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "लोहे को जंग से बचाने के लिए जिंक की परत चढ़ाने की प्रक्रिया क्या कहलाती है?",
+      "q_en": "What is the process of coating iron with zinc to protect it from rust called?",
+      "answer_hi": "गैल्वनीकरण",
+      "answer_en": "Galvanisation",
+      "options_hi": [
+        "आसवन",
+        "गैल्वनीकरण",
+        "विद्युत अपघटन मात्र",
+        "उर्ध्वपातन"
+      ],
+      "options_en": 1,
+      "options": [
+        "A. आसवन",
+        "B. गैल्वनीकरण",
+        "C. विद्युत अपघटन मात्र",
+        "D. उर्ध्वपातन"
+      ],
+      "answer_index": "जिंक की सुरक्षात्मक परत चढ़ाने की प्रक्रिया गैल्वनीकरण कहलाती है।",
+      "explanation_hi": "The process of applying a protective zinc coating is called galvanisation.",
+      "explanation_en": "NCERT Class X Science, Ch. 1, section 1.3.1",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-078",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "रासायनिक अभिक्रिया के दौरान रंग में परिवर्तन किसका संकेत हो सकता है?",
+      "q_en": "A change in colour during a chemical reaction can be an indication of what?",
+      "answer_hi": "नए पदार्थ बनने का",
+      "answer_en": "Formation of new substances",
+      "options_hi": [
+        "केवल आकार बदलने का",
+        "नए पदार्थ बनने का",
+        "द्रव्यमान शून्य होने का",
+        "तापमान हमेशा घटने का"
+      ],
+      "options_en": 1,
+      "options": [
+        "A. केवल आकार बदलने का",
+        "B. नए पदार्थ बनने का",
+        "C. द्रव्यमान शून्य होने का",
+        "D. तापमान हमेशा घटने का"
+      ],
+      "answer_index": "रंग परिवर्तन रासायनिक परिवर्तन का एक संभावित संकेत है, पर इसे अन्य अवलोकनों के साथ समझना चाहिए।",
+      "explanation_hi": "A colour change can indicate chemical change, but should be interpreted along with other observations.",
+      "explanation_en": "NCERT Class X Science, Ch. 1, section 1.1",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-079",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "अभिक्रिया के दौरान गैस के बुलबुले बनना किसका संकेत हो सकता है?",
+      "q_en": "The formation of gas bubbles during a reaction can indicate what?",
+      "answer_hi": "गैस का निर्माण",
+      "answer_en": "Evolution of a gas",
+      "options_hi": [
+        "ठोस का जमना",
+        "गैस का निर्माण",
+        "धातु का चुंबक बनना",
+        "केवल रंग का बदलना"
+      ],
+      "options_en": 1,
+      "options": [
+        "A. ठोस का जमना",
+        "B. गैस का निर्माण",
+        "C. धातु का चुंबक बनना",
+        "D. केवल रंग का बदलना"
+      ],
+      "answer_index": "बुलबुले गैसीय उत्पाद के निकलने का संकेत दे सकते हैं।",
+      "explanation_hi": "Bubbles can indicate the release of a gaseous product.",
+      "explanation_en": "NCERT Class X Science, Ch. 1, section 1.1",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    },
+    {
+      "id": "CH1-REBUILD-MCQ-080",
+      "chapter_id": 1,
+      "chapter_hi": "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "chapter_en": "Chemical Reactions and Equations",
+      "subject": "Science",
+      "category": "MCQ",
+      "type": "Original concept application",
+      "question_origin": "original",
+      "source": "NCERT Class X Science, Reprint 2026–27",
+      "q_hi": "अभिक्रिया मिश्रण का तापमान बढ़ना किस प्रकार की अभिक्रिया का संकेत हो सकता है?",
+      "q_en": "A rise in the temperature of a reaction mixture may indicate which type of reaction?",
+      "answer_hi": "ऊष्माक्षेपी अभिक्रिया",
+      "answer_en": "Exothermic reaction",
+      "options_hi": [
+        "ऊष्माशोषी अभिक्रिया",
+        "ऊष्माक्षेपी अभिक्रिया",
+        "केवल वियोजन",
+        "केवल अवक्षेपण"
+      ],
+      "options_en": 1,
+      "options": [
+        "A. ऊष्माशोषी अभिक्रिया",
+        "B. ऊष्माक्षेपी अभिक्रिया",
+        "C. केवल वियोजन",
+        "D. केवल अवक्षेपण"
+      ],
+      "answer_index": "यदि अभिक्रिया में ऊष्मा निकलती है तो मिश्रण का तापमान बढ़ सकता है।",
+      "explanation_hi": "If a reaction releases heat, the temperature of the mixture may rise.",
+      "explanation_en": "NCERT Class X Science, Ch. 1, section 1.2.1",
+      "provenance": {
+        "kind": "original_question_based_on_official_source",
+        "source_id": "NCERT-X-SCI-2026-27-CH01",
+        "url": "https://ncert.nic.in/textbook.php?gesc1=7-10"
+      },
+      "source_status": "official-source-mapped; original wording; teacher review pending",
+      "review_status": "automated-structure-pass; teacher-review-required"
+    }
+  ]
+}

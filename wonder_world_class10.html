@@ -722,6 +722,58 @@ const PRAISE_LINES=[
   "वाह! आपकी समझ मजबूत हो रही है। इसी आत्मविश्वास के साथ आगे बढ़िए!",
   "उत्तम! आपने सही पहचाना। लगातार अभ्यास करते रहिए, सफलता आपकी होगी!"
 ];
+/* Science-aware Hindi speech: pronounce common chemical formulae by their scientific names. */
+function scienceSpeechText(raw){
+  let text=String(raw||"");
+  const formulaNames={
+    "CuSO4":"कॉपर सल्फेट",
+    "FeSO4":"फेरस सल्फेट",
+    "Na2SO4":"सोडियम सल्फेट",
+    "BaCl2":"बेरियम क्लोराइड",
+    "BaSO4":"बेरियम सल्फेट",
+    "NaCl":"सोडियम क्लोराइड",
+    "H2SO4":"सल्फ्यूरिक अम्ल",
+    "HCl":"हाइड्रोक्लोरिक अम्ल",
+    "HNO3":"नाइट्रिक अम्ल",
+    "CH3COOH":"एसिटिक अम्ल",
+    "CaCO3":"कैल्शियम कार्बोनेट",
+    "CaO":"कैल्शियम ऑक्साइड",
+    "CO2":"कार्बन डाइऑक्साइड",
+    "CO":"कार्बन मोनोऑक्साइड",
+    "H2O":"जल",
+    "O2":"ऑक्सीजन",
+    "H2":"हाइड्रोजन",
+    "N2":"नाइट्रोजन",
+    "MgO":"मैग्नीशियम ऑक्साइड",
+    "Mg":"मैग्नीशियम",
+    "Zn":"जिंक",
+    "Fe":"आयरन",
+    "Cu":"कॉपर",
+    "Ag":"सिल्वर",
+    "Au":"गोल्ड",
+    "Al":"एल्युमिनियम",
+    "Cl2":"क्लोरीन",
+    "NH3":"अमोनिया",
+    "NaOH":"सोडियम हाइड्रॉक्साइड",
+    "KOH":"पोटैशियम हाइड्रॉक्साइड"
+  };
+  const keys=Object.keys(formulaNames).sort((a,b)=>b.length-a.length);
+  for(const formula of keys){
+    const escaped=formula.replace(/[.*+?^${}()|[\]\\]/g,"\\function speakCorrectPraise(){");
+    text=text.replace(new RegExp("(?<![A-Za-z0-9])"+escaped+"(?![A-Za-z0-9])","g"),formulaNames[formula]);
+  }
+  text=text.replace(/→|⟶|➜/g," से अभिक्रिया करके ")
+    .replace(/\+/g," और ")
+    .replace(/=/g," बराबर ")
+    .replace(/²⁺/g," टू प्लस आयन")
+    .replace(/²⁻/g," टू माइनस आयन")
+    .replace(/³⁺/g," थ्री प्लस आयन")
+    .replace(/↓/g," अवक्षेप")
+    .replace(/↑/g," गैस निकलती है ")
+    .replace(/\bFe\b/g,"आयरन");
+  return text.replace(/\s+/g," ").trim();
+}
+
 function speakCorrectPraise(){
   const line=window.WW_PRAISE_LINE||PRAISE_LINES[Math.floor(Math.random()*PRAISE_LINES.length)];
   window.WW_PRAISE_LINE=line;
@@ -844,13 +896,22 @@ document.addEventListener("click",e=>{
   }
   else if(act==="speakQ"){
     try{
-      window.speechSynthesis?.cancel();
-      const txt=document.querySelector("#quizBody h3")?.textContent||"";
-      const u=new SpeechSynthesisUtterance(txt);
+      const synth=window.speechSynthesis;
+      if(!synth || typeof SpeechSynthesisUtterance==="undefined") throw new Error("Speech synthesis unavailable");
+      synth.cancel();
+      const raw=document.querySelector("#quizBody h3")?.textContent||"";
+      const spoken=scienceSpeechText(raw);
+      const u=new SpeechSynthesisUtterance(spoken);
       u.lang="hi-IN";
       u.rate=parseFloat(document.getElementById("voiceRate")?.value||"0.9");
-      window.speechSynthesis?.speak(u);
-    }catch(err){}
+      u.pitch=1.0;
+      const voices=synth.getVoices();
+      const hindiVoice=voices.find(v=>/^hi(-|_)?in$/i.test(v.lang))||voices.find(v=>/^hi/i.test(v.lang));
+      if(hindiVoice) u.voice=hindiVoice;
+      u.onerror=ev=>console.warn("Science voice playback error:",ev.error);
+      synth.resume();
+      synth.speak(u);
+    }catch(err){console.warn("Science voice unavailable:",err);}
   }
   else if(act==="stopSpeak"){try{window.speechSynthesis?.cancel();}catch(err){}}
   else if(act==="pickOMR"){

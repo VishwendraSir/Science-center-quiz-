@@ -71,7 +71,7 @@
 - Batch 07 covers corrosion examples, food preservation, oxidation/reduction, oxidising and reducing agents, precipitation, displacement, combination and decomposition reaction conditions.
 - Option/answer text alignment issues in batch 04 and a repeated Hindi stem in batch 05 were caught during validation and corrected before marking the candidate set structurally valid.
 - These are newly authored, source-mapped candidates, not verbatim NCERT exercises or actual UP Board past-paper questions. Teacher answer-key review is still required.
-- Current authored candidate count: 140 / 6,500 (2.15%). Remaining: 6,360.
+- Current authored candidate count: 140 / 6,500 (2.15%). Remaining: 6360.
 - No production chapter file has been replaced.
 
 ## Official references

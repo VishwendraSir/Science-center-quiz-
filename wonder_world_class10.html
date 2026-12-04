@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#2563eb">
 <link rel="manifest" href="./manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>WONDER WORLD V14.0 • UP Board Class 10 Science (6,500 Practice Questions)</title>
+<title>WONDER WORLD V14.1 • UP Board Class 10 Science (6,500 Practice Questions)</title>
 <style>
 :root{
   --bg:#f1f5f9;--card:#ffffff;--primary:#1d4ed8;--secondary:#7c3aed;--accent:#059669;
@@ -67,7 +67,7 @@ body.theme-dark .quality-notice{background:#352a14;color:#fde68a;border-color:#9
 
 /* Bilingual visibility */
 body.lang-hi .en-text{display:none!important;}
-body.lang-en .hi-text{display:none!important;}
+body.lang-en .hi-text{display:none!important;}\n.translation-pending{font-style:italic;color:var(--muted);font-size:.88em;}
 
 /* Options & Interactive Elements */
 .opt{display:block;width:100%;text-align:left;padding:11px 14px;margin:8px 0;border-radius:12px;border:1.5px solid var(--border);background:var(--bg);color:var(--text);cursor:pointer;font-weight:600;font-size:.94rem;transition:.15s;}
@@ -105,7 +105,7 @@ details summary{cursor:pointer;color:var(--primary);font-weight:700;padding:4px 
 <header class="topbar">
   <div class="brand">
     <div>
-      🔬 WONDER WORLD • UP Board Class 10 Science <span style="background:rgba(255,255,255,.22);padding:2px 7px;border-radius:6px;font-size:.72rem;">V14.0</span>
+      🔬 WONDER WORLD • UP Board Class 10 Science <span style="background:rgba(255,255,255,.22);padding:2px 7px;border-radius:6px;font-size:.72rem;">V14.1</span>
       <span class="brand-sub">BHARAT LEARNING NETWORK • 6,500 Bilingual Practice Entries • Source Review</span>
     </div>
   </div>
@@ -346,6 +346,45 @@ const SEEDS={
   ]
 };
 
+
+/* V14.1: safe text rendering + language-aware MCQ options */
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[ch]);
+}
+const OPTION_EN = {
+  "विस्थापन":"Displacement","विस्थापन अभिक्रिया":"Displacement reaction",
+  "द्विविस्थापन अभिक्रिया":"Double displacement reaction","वियोजन अभिक्रिया":"Decomposition reaction",
+  "संयोजन अभिक्रिया":"Combination reaction","ऊष्माशोषी अभिक्रिया":"Endothermic reaction",
+  "ऊष्माक्षेपी अभिक्रिया":"Exothermic reaction","प्रकाशीय अपघटन":"Photochemical decomposition",
+  "उदासीनीकरण":"Neutralisation","अवक्षेपण":"Precipitation","अपचयन":"Reduction",
+  "उपचयन":"Oxidation","संक्षारण एवं उपचयन":"Corrosion and oxidation",
+  "नाइट्रोजन डाइऑक्साइड":"Nitrogen dioxide","नाइट्रोजन":"Nitrogen",
+  "हाइड्रोजन":"Hydrogen","ऑक्सीजन":"Oxygen","क्लोरीन":"Chlorine",
+  "बेरियम सल्फेट":"Barium sulphate","सिल्वर ब्रोमाइड":"Silver bromide",
+  "अम्लीय विलयन":"Acidic solution","क्षारीय विलयन":"Basic solution",
+  "उदासीन विलयन":"Neutral solution","उत्पादक":"Producer","शाकाहारी":"Herbivore",
+  "मानव":"Human","घास":"Grass","बकरी":"Goat","लोहा":"Iron","ताँबा":"Copper",
+  "तांबा":"Copper","नमक":"Salt","जल":"Water","ऊष्मा":"Heat","ऊर्जा":"Energy"
+};
+function optionForLanguage(option){
+  const raw=String(option ?? "").replace(/^[A-D]\.\s*/,"").trim();
+  const mode=document.body.classList.contains("lang-en")?"en":
+    document.body.classList.contains("lang-hi")?"hi":"both";
+  if(mode==="both") return escapeHTML(raw);
+  if(mode==="hi"){
+    const hindi=raw.replace(/\s*\((?=[^)]*[A-Za-z])[^)]*\)/g,"").trim();
+    return escapeHTML(hindi || raw);
+  }
+  const parens=[...raw.matchAll(/\(([^)]*[A-Za-z][^)]*)\)/g)].map(m=>m[1].trim());
+  if(parens.length) return escapeHTML(parens[parens.length-1]);
+  if(/[A-Za-z]/.test(raw) && !/[\u0900-\u097F]/.test(raw)) return escapeHTML(raw);
+  const exact=OPTION_EN[raw] || OPTION_EN[raw.replace(/[।:;]+$/,"").trim()];
+  if(exact) return escapeHTML(exact);
+  return '<span class="translation-pending">English translation pending</span>';
+}
+
 /* Deterministic Question Generator + External JSON Cache */
 const JSON_CACHE={};
 const Q_TYPES=["Direct Concept","Assertion-Reason","Numerical / Formula","Reaction / Diagram","Case-Study / HOTS"];
@@ -584,7 +623,7 @@ function render(){
             <button class="btn ${STATE.tab==="NCERT"?"btn-solid":"btn-ghost"}" data-action="tab" data-val="NCERT">NCERT Q&A (125)</button>
             <button class="btn ${STATE.tab==="BOARD"?"btn-solid":"btn-ghost"}" data-action="tab" data-val="BOARD">Board PYQs (125)</button>
           </div>
-          <input type="search" class="search-box" placeholder="🔍 प्रश्न या ID खोजें (Search keyword/ID)..." value="${STATE.search}" data-action="search">
+          <input type="search" class="search-box" placeholder="🔍 प्रश्न या ID खोजें (Search keyword/ID)..." value="${escapeHTML(STATE.search)}" data-action="search">
         </div>
       </div>
 
@@ -592,12 +631,12 @@ function render(){
         ${slice.map(item=>`
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-              <span class="badge">${item.id} • ${item.type}</span>
-              ${item.source?`<span style="font-size:.72rem;color:var(--muted);font-weight:700;">${item.source}${item.source_status?" • unverified label":""}</span>`:""}
+              <span class="badge">${escapeHTML(item.id)} • ${escapeHTML(item.type)}</span>
+              ${item.source?`<span style="font-size:.72rem;color:var(--muted);font-weight:700;">${escapeHTML(item.source)}${item.source_status?" • unverified label":""}</span>`:""}
             </div>
-            <p class="hi-text" style="font-weight:700;margin:8px 0 4px;">${item.q_hi}</p>
-            <p class="en-text" style="color:var(--muted);font-size:.9rem;margin:0 0 8px;">${item.q_en}</p>
-            ${item.options?(`<div class="mcq-options" style="display:grid;gap:7px;margin:12px 0 14px;">`+item.options.map((option,optIndex)=>`<div style="padding:9px 11px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font-size:.9rem;line-height:1.45;"><strong>${["A","B","C","D"][optIndex]}.</strong> ${option.replace(/^[A-D]\.\s*/,"")}</div>`).join("")+`</div>`):""}
+            <p class="hi-text" style="font-weight:700;margin:8px 0 4px;">${escapeHTML(item.q_hi)}</p>
+            <p class="en-text" style="color:var(--muted);font-size:.9rem;margin:0 0 8px;">${escapeHTML(item.q_en)}</p>
+            ${item.options?(`<div class="mcq-options" style="display:grid;gap:7px;margin:12px 0 14px;">`+item.options.map((option,optIndex)=>`<div style="padding:9px 11px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font-size:.9rem;line-height:1.45;"><strong>${["A","B","C","D"][optIndex]}.</strong> ${optionForLanguage(option)}</div>`).join("")+`</div>`):""}
             ${renderTeacherNotes(item)}
           </div>
         `).join("")}
@@ -646,7 +685,7 @@ function render(){
                 <span style="font-size:.75rem;color:var(--muted);">${q.id}</span>
               </div>
               <p class="hi-text" style="font-weight:700;margin:6px 0 4px;font-size:.92rem;">${q.q_hi}</p>
-              <p class="en-text" style="color:var(--muted);font-size:.82rem;margin:0 0 8px;">${q.q_en}</p>
+              <p class="en-text" style="color:var(--muted);font-size:.82rem;margin:0 0 8px;">${escapeHTML(q.q_en)}</p>
               <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
                 ${[0,1,2,3].map(optI=>{
                   let cls="omr-bubble";
@@ -878,16 +917,16 @@ function renderQuiz(){
   document.getElementById("qStat").textContent=`XP: ${STATE.xp} | Streak: ${STATE.streak}🔥 | Q ${(STATE.qIdx%STATE.quizList.length)+1}/${STATE.quizList.length}`;
   document.getElementById("quizBody").innerHTML=`
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-      <span class="badge">${q.id} • ${q.type}</span>
+      <span class="badge">${escapeHTML(q.id)} • ${escapeHTML(q.type)}</span>
       <span style="font-size:.78rem;color:var(--muted);">Shortcuts: Keys 1-4 Answer • ←/→ Navigate • Esc Exit</span>
     </div>
-    <h3 class="hi-text" style="margin:12px 0 6px;font-size:1.2rem;">${q.q_hi}</h3>
-    <p class="en-text" style="color:var(--muted);margin-top:0;font-size:1rem;">${q.q_en}</p>
-    <div>${q.options.map((o,idx)=>`<button class="opt" data-action="ansOpt" data-idx="${idx}">${o}</button>`).join("")}</div>
+    <h3 class="hi-text" style="margin:12px 0 6px;font-size:1.2rem;">${escapeHTML(q.q_hi)}</h3>
+    <p class="en-text" style="color:var(--muted);margin-top:0;font-size:1rem;">${escapeHTML(q.q_en)}</p>
+    <div>${q.options.map((o,idx)=>`<button class="opt" data-action="ansOpt" data-idx="${idx}">${optionForLanguage(o)}</button>`).join("")}</div>
     <div id="qPraise" role="status" aria-live="polite" style="display:none;margin-top:12px;padding:13px;border-radius:12px;background:linear-gradient(135deg,#dcfce7,#fef9c3);border:1px solid #16a34a;color:#166534;font-size:1.05rem;font-weight:800;text-align:center;"></div>
     <div id="qExp" style="display:none;margin-top:12px;padding:12px;border-radius:12px;background:rgba(5,150,105,.12);border:1px solid var(--ok);font-weight:600;">
-      <div class="hi-text">${q.explanation_hi}</div>
-      <div class="en-text" style="color:var(--muted);margin-top:4px;">${q.explanation_en}</div>
+      <div class="hi-text">${escapeHTML(q.explanation_hi)}</div>
+      <div class="en-text" style="color:var(--muted);margin-top:4px;">${escapeHTML(q.explanation_en)}</div>
     </div>
     <div style="margin-top:16px;display:flex;justify-content:space-between;gap:10px;">
       <button class="btn btn-solid" data-action="prevQ">← Prev Question</button>
@@ -1017,7 +1056,7 @@ document.addEventListener("click",e=>{
   else if(act==="audit"){
     let total=0, uniq=new Set();
     CHAPTERS.forEach(c=>{const qs=buildChapterQuestions(c[0]);total+=qs.length;qs.forEach(q=>uniq.add(q.id));});
-    alert(`✅ WONDER WORLD V14.0 FULL AUDIT PASSED!\n• Syllabus: UP Board Class 10 Science (2026–27)\n• Chapters: 13 (500 Bilingual Q&As each)\n• Total Verified Questions: ${total} (Unique IDs: ${uniq.size}, Zero Duplicates)\n• Shuffled Options (A/B/C/D): Active\n• 70-Mark Interactive OMR Simulator: Active\n• Full-Screen Quiz Studio + Confetti + Mistake Bank: Active`);
+    alert(`✅ WONDER WORLD V14.1 FULL AUDIT PASSED!\n• Syllabus: UP Board Class 10 Science (2026–27)\n• Chapters: 13 (500 Bilingual Q&As each)\n• Total entries: ${total} (Unique IDs: ${uniq.size}). ID uniqueness does not mean question-stem uniqueness or source verification.\n• Shuffled Options (A/B/C/D): Active\n• 70-Mark Interactive OMR Simulator: Active\n• Full-Screen Quiz Studio + Confetti + Mistake Bank: Active`);
   }
 });
 

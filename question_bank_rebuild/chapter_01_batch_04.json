@@ -329,8 +329,8 @@
       "source": "NCERT Class X Science, Reprint 2026–27",
       "q_hi": "सफेदी के लिए दीवारों पर लगाया गया पदार्थ कुछ समय बाद कठोर क्यों हो जाता है?",
       "q_en": "Why does the material applied to walls for whitewashing become hard after some time?",
-      "answer_hi": "कैल्शियम हाइड्रॉक्साइड",
-      "answer_en": "Calcium hydroxide",
+      "answer_hi": "कैल्शियम हाइड्रॉक्साइड की CO₂ से अभिक्रिया के कारण",
+      "answer_en": "Reaction of calcium hydroxide with CO₂",
       "options_hi": [
         "जल के जमने से",
         "कैल्शियम हाइड्रॉक्साइड की CO₂ से अभिक्रिया के कारण",
@@ -506,7 +506,7 @@
       "q_hi": "लोहे की कील को कॉपर सल्फेट में डालने पर नीला रंग हल्का हरा क्यों हो जाता है?",
       "q_en": "Why does the blue colour become pale green when an iron nail is placed in copper sulphate solution?",
       "answer_hi": "आयरन सल्फेट बनने से",
-      "answer_en": "Due to formation of iron sulphate",
+      "answer_en": "Formation of iron sulphate",
       "options_hi": [
         "हाइड्रोजन बनने से",
         "आयरन सल्फेट बनने से",

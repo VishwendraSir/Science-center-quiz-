@@ -113,20 +113,26 @@
         "रासायनिक सूत्रों के आगे के गुणांक",
         "उत्पादों के नाम"
       ],
-      "options_en": 2,
+      "options_en": [
+        "Element symbols",
+        "Subscripts in formulae",
+        "Coefficients before chemical formulae",
+        "Names of products"
+      ],
       "options": [
         "A. तत्वों के प्रतीक",
         "B. सूत्रों के नीचे के संकेतांक",
         "C. रासायनिक सूत्रों के आगे के गुणांक",
         "D. उत्पादों के नाम"
       ],
-      "answer_index": "संतुलन में सूत्रों के संकेतांक नहीं बदलते; केवल गुणांक बदले जाते हैं।",
-      "explanation_hi": "Subscripts in formulae are not changed; only coefficients are adjusted.",
-      "explanation_en": "1.1.2, pp. 3–5",
+      "answer_index": 2,
+      "explanation_hi": "संतुलन में सूत्रों के संकेतांक नहीं बदलते; केवल गुणांक बदले जाते हैं।",
+      "explanation_en": "Subscripts in formulae are not changed; only coefficients are adjusted.",
       "provenance": {
         "kind": "original_question_based_on_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
-        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf",
+        "locator": "1.1.2, pp. 3–5"
       },
       "source_status": "official-source-mapped; original wording; teacher verification pending",
       "review_status": "structure-checked; teacher-review-required"
@@ -150,20 +156,26 @@
         "छह",
         "आठ"
       ],
-      "options_en": 1,
+      "options_en": [
+        "Two",
+        "Four",
+        "Six",
+        "Eight"
+      ],
       "options": [
         "A. दो",
         "B. चार",
         "C. छह",
         "D. आठ"
       ],
-      "answer_index": "बाईं ओर 2×2=4 और दाईं ओर 2×2=4 हाइड्रोजन परमाणु हैं।",
-      "explanation_hi": "There are 2×2=4 hydrogen atoms on each side.",
-      "explanation_en": "1.1.2, pp. 3–5",
+      "answer_index": 1,
+      "explanation_hi": "बाईं ओर 2×2=4 और दाईं ओर 2×2=4 हाइड्रोजन परमाणु हैं।",
+      "explanation_en": "There are 2×2=4 hydrogen atoms on each side.",
       "provenance": {
         "kind": "original_question_based_on_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
-        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf",
+        "locator": "1.1.2, pp. 3–5"
       },
       "source_status": "official-source-mapped; original wording; teacher verification pending",
       "review_status": "structure-checked; teacher-review-required"
@@ -187,20 +199,26 @@
         "गैस",
         "जलीय विलयन"
       ],
-      "options_en": 3,
+      "options_en": [
+        "Solid",
+        "Liquid",
+        "Gas",
+        "Aqueous solution"
+      ],
       "options": [
         "A. ठोस",
         "B. द्रव",
         "C. गैस",
         "D. जलीय विलयन"
       ],
-      "answer_index": "(aq) का अर्थ है पदार्थ जल में घुले विलयन के रूप में है।",
-      "explanation_hi": "(aq) means the substance is present as a solution in water.",
-      "explanation_en": "1.1.2, pp. 4–5",
+      "answer_index": 3,
+      "explanation_hi": "(aq) का अर्थ है पदार्थ जल में घुले विलयन के रूप में है।",
+      "explanation_en": "(aq) means the substance is present as a solution in water.",
       "provenance": {
         "kind": "original_question_based_on_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
-        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf",
+        "locator": "1.1.2, pp. 4–5"
       },
       "source_status": "official-source-mapped; original wording; teacher verification pending",
       "review_status": "structure-checked; teacher-review-required"
@@ -224,20 +242,26 @@
         "संयोजन अभिक्रिया",
         "द्विविस्थापन अभिक्रिया"
       ],
-      "options_en": 2,
+      "options_en": [
+        "Decomposition reaction",
+        "Displacement reaction",
+        "Combination reaction",
+        "Double displacement reaction"
+      ],
       "options": [
         "A. वियोजन अभिक्रिया",
         "B. विस्थापन अभिक्रिया",
         "C. संयोजन अभिक्रिया",
         "D. द्विविस्थापन अभिक्रिया"
       ],
-      "answer_index": "एकल उत्पाद बनाने वाली संयोजन प्रक्रिया को संयोजन अभिक्रिया कहते हैं।",
-      "explanation_hi": "A reaction forming a single product from multiple reactants is a combination reaction.",
-      "explanation_en": "1.2.1, pp. 5–7",
+      "answer_index": 2,
+      "explanation_hi": "एकल उत्पाद बनाने वाली संयोजन प्रक्रिया को संयोजन अभिक्रिया कहते हैं।",
+      "explanation_en": "A reaction forming a single product from multiple reactants is a combination reaction.",
       "provenance": {
         "kind": "original_question_based_on_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
-        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf",
+        "locator": "1.2.1, pp. 5–7"
       },
       "source_status": "official-source-mapped; original wording; teacher verification pending",
       "review_status": "structure-checked; teacher-review-required"
@@ -261,20 +285,26 @@
         "पानी जम जाता है",
         "कोई अभिक्रिया नहीं होती"
       ],
-      "options_en": 1,
+      "options_en": [
+        "Heat is absorbed",
+        "Heat is released",
+        "Water freezes",
+        "No reaction occurs"
+      ],
       "options": [
         "A. ऊष्मा अवशोषित होती है",
         "B. ऊष्मा मुक्त होती है",
         "C. पानी जम जाता है",
         "D. कोई अभिक्रिया नहीं होती"
       ],
-      "answer_index": "CaO और H₂O से Ca(OH)₂ बनते समय ऊष्मा निकलती है।",
-      "explanation_hi": "Heat is released when CaO reacts with H₂O to form Ca(OH)₂.",
-      "explanation_en": "1.2.1, pp. 5–7",
+      "answer_index": 1,
+      "explanation_hi": "CaO और H₂O से Ca(OH)₂ बनते समय ऊष्मा निकलती है।",
+      "explanation_en": "Heat is released when CaO reacts with H₂O to form Ca(OH)₂.",
       "provenance": {
         "kind": "original_question_based_on_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
-        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf",
+        "locator": "1.2.1, pp. 5–7"
       },
       "source_status": "official-source-mapped; original wording; teacher verification pending",
       "review_status": "structure-checked; teacher-review-required"
@@ -298,20 +328,26 @@
         "विस्थापन अभिक्रिया",
         "अवक्षेपण अभिक्रिया"
       ],
-      "options_en": 1,
+      "options_en": [
+        "Combination reaction",
+        "Decomposition reaction",
+        "Displacement reaction",
+        "Precipitation reaction"
+      ],
       "options": [
         "A. संयोजन अभिक्रिया",
         "B. वियोजन अभिक्रिया",
         "C. विस्थापन अभिक्रिया",
         "D. अवक्षेपण अभिक्रिया"
       ],
-      "answer_index": "एक अभिकारक से दो या अधिक सरल उत्पाद बनना वियोजन है।",
-      "explanation_hi": "Decomposition occurs when one reactant forms two or more simpler products.",
-      "explanation_en": "1.2.2, pp. 7–10",
+      "answer_index": 1,
+      "explanation_hi": "एक अभिकारक से दो या अधिक सरल उत्पाद बनना वियोजन है।",
+      "explanation_en": "Decomposition occurs when one reactant forms two or more simpler products.",
       "provenance": {
         "kind": "original_question_based_on_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
-        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf",
+        "locator": "1.2.2, pp. 7–10"
       },
       "source_status": "official-source-mapped; original wording; teacher verification pending",
       "review_status": "structure-checked; teacher-review-required"
@@ -335,20 +371,26 @@
         "विद्युत ऊर्जा",
         "केवल ऊष्मा ऊर्जा"
       ],
-      "options_en": 2,
+      "options_en": [
+        "Light energy",
+        "Sound energy",
+        "Electrical energy",
+        "Heat energy only"
+      ],
       "options": [
         "A. प्रकाश ऊर्जा",
         "B. ध्वनि ऊर्जा",
         "C. विद्युत ऊर्जा",
         "D. केवल ऊष्मा ऊर्जा"
       ],
-      "answer_index": "विद्युत धारा जल को हाइड्रोजन और ऑक्सीजन में विघटित करती है।",
-      "explanation_hi": "Electric current decomposes water into hydrogen and oxygen.",
-      "explanation_en": "1.2.2, pp. 8–10",
+      "answer_index": 2,
+      "explanation_hi": "विद्युत धारा जल को हाइड्रोजन और ऑक्सीजन में विघटित करती है।",
+      "explanation_en": "Electric current decomposes water into hydrogen and oxygen.",
       "provenance": {
         "kind": "original_question_based_on_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
-        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf",
+        "locator": "1.2.2, pp. 8–10"
       },
       "source_status": "official-source-mapped; original wording; teacher verification pending",
       "review_status": "structure-checked; teacher-review-required"
@@ -372,20 +414,26 @@
         "पानी ताँबे में बदलता है",
         "केवल विलयन वाष्पित होता है"
       ],
-      "options_en": 1,
+      "options_en": [
+        "Copper displaces iron",
+        "Iron displaces copper from its salt",
+        "Water changes into copper",
+        "Only the solution evaporates"
+      ],
       "options": [
         "A. ताँबा लोहे को विस्थापित करता है",
         "B. लोहा ताँबे को उसके लवण से विस्थापित करता है",
         "C. पानी ताँबे में बदलता है",
         "D. केवल विलयन वाष्पित होता है"
       ],
-      "answer_index": "लोहा ताँबे से अधिक क्रियाशील है और उसे कॉपर सल्फेट से विस्थापित करता है।",
-      "explanation_hi": "Iron is more reactive than copper and displaces it from copper sulphate.",
-      "explanation_en": "1.2.3, pp. 9–11",
+      "answer_index": 1,
+      "explanation_hi": "लोहा ताँबे से अधिक क्रियाशील है और उसे कॉपर सल्फेट से विस्थापित करता है।",
+      "explanation_en": "Iron is more reactive than copper and displaces it from copper sulphate.",
       "provenance": {
         "kind": "original_question_based_on_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
-        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf",
+        "locator": "1.2.3, pp. 9–11"
       },
       "source_status": "official-source-mapped; original wording; teacher verification pending",
       "review_status": "structure-checked; teacher-review-required"
@@ -409,20 +457,26 @@
         "अवक्षेप",
         "अम्ल"
       ],
-      "options_en": 2,
+      "options_en": [
+        "Catalyst",
+        "Solvent",
+        "Precipitate",
+        "Acid"
+      ],
       "options": [
         "A. उत्प्रेरक",
         "B. विलायक",
         "C. अवक्षेप",
         "D. अम्ल"
       ],
-      "answer_index": "अभिक्रिया में बना अघुलनशील ठोस अवक्षेप कहलाता है।",
-      "explanation_hi": "An insoluble solid formed in a reaction is called a precipitate.",
-      "explanation_en": "1.2.4, pp. 10–12",
+      "answer_index": 2,
+      "explanation_hi": "अभिक्रिया में बना अघुलनशील ठोस अवक्षेप कहलाता है।",
+      "explanation_en": "An insoluble solid formed in a reaction is called a precipitate.",
       "provenance": {
         "kind": "original_question_based_on_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
-        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf",
+        "locator": "1.2.4, pp. 10–12"
       },
       "source_status": "official-source-mapped; original wording; teacher verification pending",
       "review_status": "structure-checked; teacher-review-required"
@@ -446,20 +500,26 @@
         "आयन या आयनिक समूह",
         "केवल गैस के अणु"
       ],
-      "options_en": 2,
+      "options_en": [
+        "Heat only",
+        "Electrons only",
+        "Ions or ionic groups",
+        "Gas molecules only"
+      ],
       "options": [
         "A. केवल ऊष्मा",
         "B. केवल इलेक्ट्रॉन",
         "C. आयन या आयनिक समूह",
         "D. केवल गैस के अणु"
       ],
-      "answer_index": "दो अभिकारकों के आयन/आयनिक समूह परस्पर स्थान बदलते हैं।",
-      "explanation_hi": "Ions or ionic groups exchange partners between two reactants.",
-      "explanation_en": "1.2.4, pp. 10–12",
+      "answer_index": 2,
+      "explanation_hi": "दो अभिकारकों के आयन/आयनिक समूह परस्पर स्थान बदलते हैं।",
+      "explanation_en": "Ions or ionic groups exchange partners between two reactants.",
       "provenance": {
         "kind": "original_question_based_on_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
-        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf",
+        "locator": "1.2.4, pp. 10–12"
       },
       "source_status": "official-source-mapped; original wording; teacher verification pending",
       "review_status": "structure-checked; teacher-review-required"
@@ -483,20 +543,26 @@
         "हाइड्रोजन",
         "जल"
       ],
-      "options_en": 2,
+      "options_en": [
+        "Copper",
+        "Copper oxide",
+        "Hydrogen",
+        "Water"
+      ],
       "options": [
         "A. कॉपर",
         "B. कॉपर ऑक्साइड",
         "C. हाइड्रोजन",
         "D. जल"
       ],
-      "answer_index": "हाइड्रोजन ऑक्सीजन ग्रहण करके जल बनाता है, इसलिए ऑक्सीकरण होता है।",
-      "explanation_hi": "Hydrogen gains oxygen to form water, so it is oxidised.",
-      "explanation_en": "1.2.5, pp. 11–13",
+      "answer_index": 2,
+      "explanation_hi": "हाइड्रोजन ऑक्सीजन ग्रहण करके जल बनाता है, इसलिए ऑक्सीकरण होता है।",
+      "explanation_en": "Hydrogen gains oxygen to form water, so it is oxidised.",
       "provenance": {
         "kind": "original_question_based_on_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
-        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf",
+        "locator": "1.2.5, pp. 11–13"
       },
       "source_status": "official-source-mapped; original wording; teacher verification pending",
       "review_status": "structure-checked; teacher-review-required"
@@ -520,20 +586,26 @@
         "उदासीनीकरण",
         "वाष्पीकरण"
       ],
-      "options_en": 1,
+      "options_en": [
+        "Oxidation",
+        "Reduction",
+        "Neutralisation",
+        "Evaporation"
+      ],
       "options": [
         "A. ऑक्सीकरण",
         "B. अपचयन",
         "C. उदासीनीकरण",
         "D. वाष्पीकरण"
       ],
-      "answer_index": "CuO ऑक्सीजन खोकर Cu बनाता है; ऑक्सीजन खोना अपचयन है।",
-      "explanation_hi": "CuO loses oxygen to form Cu; loss of oxygen is reduction.",
-      "explanation_en": "1.2.5, pp. 11–13",
+      "answer_index": 1,
+      "explanation_hi": "CuO ऑक्सीजन खोकर Cu बनाता है; ऑक्सीजन खोना अपचयन है।",
+      "explanation_en": "CuO loses oxygen to form Cu; loss of oxygen is reduction.",
       "provenance": {
         "kind": "original_question_based_on_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
-        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf",
+        "locator": "1.2.5, pp. 11–13"
       },
       "source_status": "official-source-mapped; original wording; teacher verification pending",
       "review_status": "structure-checked; teacher-review-required"
@@ -557,20 +629,26 @@
         "उर्ध्वपातन",
         "उदासीनीकरण"
       ],
-      "options_en": 1,
+      "options_en": [
+        "Condensation",
+        "Corrosion",
+        "Sublimation",
+        "Neutralisation"
+      ],
       "options": [
         "A. संघनन",
         "B. संक्षारण",
         "C. उर्ध्वपातन",
         "D. उदासीनीकरण"
       ],
-      "answer_index": "परिवेश के प्रभाव से धातु का धीरे-धीरे क्षय संक्षारण कहलाता है।",
-      "explanation_hi": "The gradual deterioration of a metal due to its surroundings is corrosion.",
-      "explanation_en": "1.3.1, pp. 13–14",
+      "answer_index": 1,
+      "explanation_hi": "परिवेश के प्रभाव से धातु का धीरे-धीरे क्षय संक्षारण कहलाता है।",
+      "explanation_en": "The gradual deterioration of a metal due to its surroundings is corrosion.",
       "provenance": {
         "kind": "original_question_based_on_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
-        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf",
+        "locator": "1.3.1, pp. 13–14"
       },
       "source_status": "official-source-mapped; original wording; teacher verification pending",
       "review_status": "structure-checked; teacher-review-required"
@@ -594,20 +672,26 @@
         "वसा और तेल का ऑक्सीकरण",
         "केवल वाष्पीकरण"
       ],
-      "options_en": 2,
+      "options_en": [
+        "Freezing of water",
+        "Coagulation of proteins",
+        "Oxidation of fats and oils",
+        "Evaporation only"
+      ],
       "options": [
         "A. जल का जमना",
         "B. प्रोटीन का जमना",
         "C. वसा और तेल का ऑक्सीकरण",
         "D. केवल वाष्पीकरण"
       ],
-      "answer_index": "तेल और वसा के ऑक्सीकरण से स्वाद और गंध बदलते हैं।",
-      "explanation_hi": "Oxidation of oils and fats changes their smell and taste.",
-      "explanation_en": "1.3.2, pp. 13–14",
+      "answer_index": 2,
+      "explanation_hi": "तेल और वसा के ऑक्सीकरण से स्वाद और गंध बदलते हैं।",
+      "explanation_en": "Oxidation of oils and fats changes their smell and taste.",
       "provenance": {
         "kind": "original_question_based_on_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
-        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf",
+        "locator": "1.3.2, pp. 13–14"
       },
       "source_status": "official-source-mapped; original wording; teacher verification pending",
       "review_status": "structure-checked; teacher-review-required"
@@ -631,20 +715,26 @@
         "संघनन",
         "वियोजन"
       ],
-      "options_en": 0,
+      "options_en": [
+        "Oxidation",
+        "Melting",
+        "Condensation",
+        "Decomposition"
+      ],
       "options": [
         "A. ऑक्सीकरण",
         "B. गलन",
         "C. संघनन",
         "D. वियोजन"
       ],
-      "answer_index": "नाइट्रोजन ऑक्सीजन के संपर्क को घटाकर खाद्य तेलों का ऑक्सीकरण धीमा करती है।",
-      "explanation_hi": "Nitrogen reduces contact with oxygen and slows oxidation of food oils.",
-      "explanation_en": "1.3.2, pp. 13–14",
+      "answer_index": 0,
+      "explanation_hi": "नाइट्रोजन ऑक्सीजन के संपर्क को घटाकर खाद्य तेलों का ऑक्सीकरण धीमा करती है।",
+      "explanation_en": "Nitrogen reduces contact with oxygen and slows oxidation of food oils.",
       "provenance": {
         "kind": "original_question_based_on_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
-        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf",
+        "locator": "1.3.2, pp. 13–14"
       },
       "source_status": "official-source-mapped; original wording; teacher verification pending",
       "review_status": "structure-checked; teacher-review-required"
@@ -668,20 +758,26 @@
         "केवल द्रव का रंग",
         "केवल द्रव का आयतन"
       ],
-      "options_en": 1,
+      "options_en": [
+        "Only a change in container shape",
+        "A change in the container's temperature",
+        "Only a change in liquid colour",
+        "Only a change in liquid volume"
+      ],
       "options": [
         "A. केवल पात्र का आकार",
         "B. पात्र के तापमान में बदलाव",
         "C. केवल द्रव का रंग",
         "D. केवल द्रव का आयतन"
       ],
-      "answer_index": "तापमान में परिवर्तन रासायनिक अभिक्रिया का एक संभावित संकेत है।",
-      "explanation_hi": "A temperature change is one possible indicator of a chemical reaction.",
-      "explanation_en": "1.0, pp. 1–2",
+      "answer_index": 1,
+      "explanation_hi": "तापमान में परिवर्तन रासायनिक अभिक्रिया का एक संभावित संकेत है।",
+      "explanation_en": "A temperature change is one possible indicator of a chemical reaction.",
       "provenance": {
         "kind": "original_question_based_on_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
-        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf",
+        "locator": "1.0, pp. 1–2"
       },
       "source_status": "official-source-mapped; original wording; teacher verification pending",
       "review_status": "structure-checked; teacher-review-required"
@@ -705,20 +801,26 @@
         "परावर्तन का नियम",
         "ओम का नियम"
       ],
-      "options_en": 1,
+      "options_en": [
+        "Law of gravitation",
+        "Law of conservation of mass",
+        "Law of reflection",
+        "Ohm's law"
+      ],
       "options": [
         "A. गुरुत्वाकर्षण का नियम",
         "B. द्रव्यमान संरक्षण का नियम",
         "C. परावर्तन का नियम",
         "D. ओम का नियम"
       ],
-      "answer_index": "रासायनिक अभिक्रिया में कुल द्रव्यमान संरक्षित रहता है, इसलिए प्रत्येक तत्व के परमाणु बराबर होने चाहिए।",
-      "explanation_hi": "Total mass is conserved in a chemical reaction, so each element must have equal atom counts on both sides.",
-      "explanation_en": "1.1.2, pp. 3–4",
+      "answer_index": 1,
+      "explanation_hi": "रासायनिक अभिक्रिया में कुल द्रव्यमान संरक्षित रहता है, इसलिए प्रत्येक तत्व के परमाणु बराबर होने चाहिए।",
+      "explanation_en": "Total mass is conserved in a chemical reaction, so each element must have equal atom counts on both sides.",
       "provenance": {
         "kind": "original_question_based_on_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
-        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf",
+        "locator": "1.1.2, pp. 3–4"
       },
       "source_status": "official-source-mapped; original wording; teacher verification pending",
       "review_status": "structure-checked; teacher-review-required"
@@ -742,20 +844,26 @@
         "A + BC → AC + B",
         "AB + CD → AD + CB"
       ],
-      "options_en": 1,
+      "options_en": [
+        "A + B → AB",
+        "AB → A + B",
+        "A + BC → AC + B",
+        "AB + CD → AD + CB"
+      ],
       "options": [
         "A. A + B → AB",
         "B. AB → A + B",
         "C. A + BC → AC + B",
         "D. AB + CD → AD + CB"
       ],
-      "answer_index": "एक अभिकारक का कई उत्पादों में टूटना वियोजन अभिक्रिया का सामान्य रूप है।",
-      "explanation_hi": "The breakdown of one reactant into multiple products is the general form of decomposition.",
-      "explanation_en": "1.2.2, pp. 7–10",
+      "answer_index": 1,
+      "explanation_hi": "एक अभिकारक का कई उत्पादों में टूटना वियोजन अभिक्रिया का सामान्य रूप है।",
+      "explanation_en": "The breakdown of one reactant into multiple products is the general form of decomposition.",
       "provenance": {
         "kind": "original_question_based_on_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
-        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf"
+        "url": "https://ncert.nic.in/textbook/pdf/jesc101.pdf",
+        "locator": "1.2.2, pp. 7–10"
       },
       "source_status": "official-source-mapped; original wording; teacher verification pending",
       "review_status": "structure-checked; teacher-review-required"

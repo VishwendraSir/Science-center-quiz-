@@ -1073,6 +1073,9 @@ document.addEventListener("change",e=>{
   else if(el.dataset.action==="lang"){
     document.body.classList.remove("lang-hi","lang-en");
     if(el.value) document.body.classList.add(el.value);
+    // Rebuild visible question cards so option text follows the selected language.
+    if(document.body.classList.contains("quiz-fullscreen")) renderQuiz();
+    else render();
   }
   else if(el.dataset.action==="calcPh"){
     const v=parseFloat(el.value);

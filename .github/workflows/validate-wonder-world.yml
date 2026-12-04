@@ -66,10 +66,10 @@ jobs:
           import re
           from pathlib import Path
           html = Path("wonder_world_class10.html").read_text(encoding="utf-8")
-          scripts = re.findall(r"<script(?:\\s[^>]*)?>(.*?)</script>", html, re.S | re.I)
+          scripts = re.findall(r"<script(?:\s[^>]*)?>(.*?)</script>", html, re.S | re.I)
           inline = [part for part in scripts if part.strip()]
           if not inline:
               raise SystemExit("No inline application script found")
-          Path("/tmp/wonder-world-inline.js").write_text("\\n".join(inline), encoding="utf-8")
+          Path("/tmp/wonder-world-inline.js").write_text("\n".join(inline), encoding="utf-8")
           PY
           node --check /tmp/wonder-world-inline.js

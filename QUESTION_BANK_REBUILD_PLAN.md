@@ -60,10 +60,12 @@
 - Chapter 1 batch 01: 20 original bilingual MCQs in `question_bank_rebuild/chapter_01_batch_01.json`.
 - Chapter 1 batch 02: 20 original bilingual MCQs in `question_bank_rebuild/chapter_01_batch_02.json`.
 - Chapter 1 batch 03: 20 original bilingual MCQs in `question_bank_rebuild/chapter_01_batch_03.json`.
-- Combined automated structural check across all three batches: 60/60 unique IDs; 60/60 unique normalized English stems; all entries have four Hindi and four English options, valid answer indices, bilingual explanations, and source locators.
-- Batch 03 covers equation balancing, state symbols, combination and exothermic reactions, decomposition, electrolysis, displacement, double displacement, redox and corrosion prevention.
+- Chapter 1 batch 04: 20 original bilingual MCQs in `question_bank_rebuild/chapter_01_batch_04.json`.
+- Automated structural validation across batches 01–04: 80/80 unique IDs; 80/80 unique normalized English stems; all entries have four Hindi and four English options, valid answer indices, bilingual explanations, and source locators.
+- Batch 04 covers equation balancing, equation notation, combination and exothermic reactions, decomposition, displacement, precipitation, redox, corrosion and rancidity.
+- One option/answer alignment issue was caught in batch 04 during validation and corrected before marking the batch structurally valid.
 - These are newly authored, source-mapped candidates, not verbatim NCERT exercises or actual UP Board past-paper questions. Teacher answer-key review is still required.
-- Current authored candidate count: 60 / 6,500 (0.92%). Remaining: 6,440.
+- Current authored candidate count: 80 / 6,500 (1.23%). Remaining: 6,420.
 - No production chapter file has been replaced.
 
 ## Official references

@@ -379,6 +379,7 @@ function optionForLanguage(option){
   }
   const parens=[...raw.matchAll(/\(([^)]*[A-Za-z][^)]*)\)/g)].map(m=>m[1].trim());
   if(parens.length) return escapeHTML(parens[parens.length-1]);
+  if(/[A-Za-z]/.test(raw) && /[\u0900-\u097F]/.test(raw)) return escapeHTML(raw.split("(")[0].trim());
   if(/[A-Za-z]/.test(raw) && !/[\u0900-\u097F]/.test(raw)) return escapeHTML(raw);
   const exact=OPTION_EN[raw] || OPTION_EN[raw.replace(/[।:;]+$/,"").trim()];
   if(exact) return escapeHTML(exact);
@@ -544,7 +545,7 @@ function getOMRQuestions(){
 
 // Build consistent bilingual Class Teacher Notes from the answer fields supplied by each question.
 function renderTeacherNotes(item){
-  const clean = value => String(value || "").replace(/\s*।।/g,"।").replace(/\.{2,}/g,".").replace(/\s+/g," ").trim();
+  const clean = value => escapeHTML(String(value || "").replace(/\s*।।/g,"।").replace(/\.{2,}/g,".").replace(/\s+/g," ").trim());
   const section = (label, hi, en="") => '<section class="teacher-note-section"><div class="teacher-note-label">'+label+'</div><div class="teacher-note-body hi-text">'+clean(hi)+'</div>'+(en?'<div class="teacher-note-body en-text" style="color:var(--muted)">'+clean(en)+'</div>':'')+'</section>';
   let html = "";
   if(item.options){
@@ -568,7 +569,7 @@ function renderTeacherNotes(item){
       html += '<div class="teacher-note-tip">परीक्षा अभ्यास / Exam practice: '+clean(item.marks || item.type)+' • उत्तर को साफ़, क्रमबद्ध और प्रश्न के अंकों के अनुसार लिखें।</div>';
     }
   }
-  return '<details class="teacher-notes"><summary>📘 Class Teacher Notes — उत्तर एवं व्याख्या देखें / View Answer</summary><div class="teacher-notes-head">'+(item.chapter_hi || "अध्याय नोट्स")+' / '+(item.chapter_en || "Chapter Notes")+'</div>'+html+'</details>';
+  return '<details class="teacher-notes"><summary>📘 Class Teacher Notes — उत्तर एवं व्याख्या देखें / View Answer</summary><div class="teacher-notes-head">'+escapeHTML(item.chapter_hi || "अध्याय नोट्स")+' / '+escapeHTML(item.chapter_en || "Chapter Notes")+'</div>'+html+'</details>';
 }
 
 function render(){

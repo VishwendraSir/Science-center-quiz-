@@ -550,7 +550,7 @@ function renderTeacherNotes(item){
   let html = "";
   if(item.options){
     const correct = item.options[item.answer_index] || "उत्तर उपलब्ध नहीं";
-    html += section("1. सही उत्तर / Correct Answer", correct);
+    html += '<section class="teacher-note-section"><div class="teacher-note-label">1. सही उत्तर / Correct Answer</div><div class="teacher-note-body hi-text">'+clean(correct)+'</div><div class="teacher-note-body en-text">'+optionForLanguage(correct)+'</div></section>';
     html += section("2. अवधारणा एवं कारण / Concept & Reason", item.explanation_hi || "व्याख्या उपलब्ध नहीं।", item.explanation_en || "");
   } else {
     let hi = clean(item.a_hi || item.answer_hi || "");

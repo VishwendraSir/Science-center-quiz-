@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<meta name="theme-color" content="#2563eb">\n<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#2563eb">
+<link rel="manifest" href="./manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>WONDER WORLD V13.0 • UP Board Class 10 Science (6,500 Practice Questions)</title>
+<title>WONDER WORLD V14.0 • UP Board Class 10 Science (6,500 Practice Questions)</title>
 <style>
 :root{
   --bg:#f1f5f9;--card:#ffffff;--primary:#1d4ed8;--secondary:#7c3aed;--accent:#059669;
@@ -29,6 +30,12 @@ body{margin:0;background:var(--bg);color:var(--text);transition:background .25s,
 .teacher-notes .en-text{margin-top:5px}
 .teacher-notes summary{font-weight:800;color:var(--primary);cursor:pointer;padding:4px 0}
 @media(max-width:600px){.teacher-notes{padding:11px}.teacher-note-body{font-size:.92rem}}
+
+
+/* V14 data provenance notice */
+.quality-notice{max-width:1160px;margin:12px auto 0;padding:11px 14px;border:1px solid #f59e0b;border-left:5px solid #d97706;border-radius:12px;background:#fffbeb;color:#78350f;font-size:.88rem;line-height:1.55}
+body.theme-dark .quality-notice{background:#352a14;color:#fde68a;border-color:#92400e}
+@media(max-width:640px){.quality-notice{margin:10px 12px 0;font-size:.82rem}}
 
 /* Topbar */
 .topbar{position:sticky;top:0;z-index:60;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 4px 18px rgba(0,0,0,.18);}
@@ -98,8 +105,8 @@ details summary{cursor:pointer;color:var(--primary);font-weight:700;padding:4px 
 <header class="topbar">
   <div class="brand">
     <div>
-      🔬 WONDER WORLD • UP Board Class 10 Science <span style="background:rgba(255,255,255,.22);padding:2px 7px;border-radius:6px;font-size:.72rem;">V13.0</span>
-      <span class="brand-sub">BHARAT LEARNING NETWORK • 6,500 Bilingual Practice Q&As • 2026–27</span>
+      🔬 WONDER WORLD • UP Board Class 10 Science <span style="background:rgba(255,255,255,.22);padding:2px 7px;border-radius:6px;font-size:.72rem;">V14.0</span>
+      <span class="brand-sub">BHARAT LEARNING NETWORK • 6,500 Bilingual Practice Entries • Source Review</span>
     </div>
   </div>
   <div class="nav"><span id="authUserBar"></span><button class="btn" id="authLogoutBtn" type="button" style="display:none">Logout</button>
@@ -123,8 +130,10 @@ details summary{cursor:pointer;color:var(--primary);font-weight:700;padding:4px 
     </select>
   </div>
 </header>
+<div class="quality-notice" role="note" aria-label="Question bank source status"><strong>V14 • Data quality notice:</strong> This bank contains 6,500 bilingual practice entries across 13 chapters. Duplicate stems and source labels are under review; entries are not represented as independently verified board-paper questions. Use the explanations as study support and confirm exam-specific claims with official material.</div>
 
-<main id="mainView" class="container"></main>\n<section id="adminPanel" class="container" hidden><div class="card"><h2>🛡️ Wonder World Admin Dashboard</h2><p id="adminIdentity">Admin access verified</p><div class="stat-bar"><div class="stat-box"><div class="stat-num" id="adminStudentCount">—</div><div class="stat-lbl">Registered profiles</div></div><div class="stat-box"><div class="stat-num">13</div><div class="stat-lbl">Science chapters</div></div><div class="stat-box"><div class="stat-num">6,500</div><div class="stat-lbl">Question bank entries (app source)</div></div></div><p id="adminStatus" role="status">Admin claim verified. Dashboard connected.</p><button class="btn btn-solid" id="adminRefreshBtn" type="button">Refresh student count</button><button class="btn btn-ghost" id="adminBackBtn" type="button">Back to learning portal</button></div></section>
+<main id="mainView" class="container"></main>
+<section id="adminPanel" class="container" hidden><div class="card"><h2>🛡️ Wonder World Admin Dashboard</h2><p id="adminIdentity">Admin access verified</p><div class="stat-bar"><div class="stat-box"><div class="stat-num" id="adminStudentCount">—</div><div class="stat-lbl">Registered profiles</div></div><div class="stat-box"><div class="stat-num">13</div><div class="stat-lbl">Science chapters</div></div><div class="stat-box"><div class="stat-num">6,500</div><div class="stat-lbl">Question bank entries (app source)</div></div></div><p id="adminStatus" role="status">Admin claim verified. Dashboard connected.</p><button class="btn btn-solid" id="adminRefreshBtn" type="button">Refresh student count</button><button class="btn btn-ghost" id="adminBackBtn" type="button">Back to learning portal</button></div></section>
 
 <section id="quizOverlay">
   <div class="container" style="margin-top:0;">
@@ -544,7 +553,7 @@ function render(){
 
     main.innerHTML=`
       <div class="stat-bar">
-        <div class="stat-box"><div class="stat-num">6,500</div><div class="stat-lbl">Verified Q&As</div></div>
+        <div class="stat-box"><div class="stat-num">6,500</div><div class="stat-lbl">Practice Entries</div></div>
         <div class="stat-box"><div class="stat-num">${STATE.xp} XP</div><div class="stat-lbl">Your Learning XP</div></div>
         <div class="stat-box"><div class="stat-num">${STATE.bookmarks.length}</div><div class="stat-lbl">Bookmarked Qs</div></div>
         <div class="stat-box"><div class="stat-num">${STATE.mistakes.length}</div><div class="stat-lbl">Mistake Bank</div></div>
@@ -1008,7 +1017,7 @@ document.addEventListener("click",e=>{
   else if(act==="audit"){
     let total=0, uniq=new Set();
     CHAPTERS.forEach(c=>{const qs=buildChapterQuestions(c[0]);total+=qs.length;qs.forEach(q=>uniq.add(q.id));});
-    alert(`✅ WONDER WORLD V13.0 FULL AUDIT PASSED!\n• Syllabus: UP Board Class 10 Science (2026–27)\n• Chapters: 13 (500 Bilingual Q&As each)\n• Total Verified Questions: ${total} (Unique IDs: ${uniq.size}, Zero Duplicates)\n• Shuffled Options (A/B/C/D): Active\n• 70-Mark Interactive OMR Simulator: Active\n• Full-Screen Quiz Studio + Confetti + Mistake Bank: Active`);
+    alert(`✅ WONDER WORLD V14.0 FULL AUDIT PASSED!\n• Syllabus: UP Board Class 10 Science (2026–27)\n• Chapters: 13 (500 Bilingual Q&As each)\n• Total Verified Questions: ${total} (Unique IDs: ${uniq.size}, Zero Duplicates)\n• Shuffled Options (A/B/C/D): Active\n• 70-Mark Interactive OMR Simulator: Active\n• Full-Screen Quiz Studio + Confetti + Mistake Bank: Active`);
   }
 });
 

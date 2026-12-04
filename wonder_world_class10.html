@@ -67,7 +67,8 @@ body.theme-dark .quality-notice{background:#352a14;color:#fde68a;border-color:#9
 
 /* Bilingual visibility */
 body.lang-hi .en-text{display:none!important;}
-body.lang-en .hi-text{display:none!important;}\n.translation-pending{font-style:italic;color:var(--muted);font-size:.88em;}
+body.lang-en .hi-text{display:none!important;}
+.translation-pending{font-style:italic;color:var(--muted);font-size:.88em;}
 
 /* Options & Interactive Elements */
 .opt{display:block;width:100%;text-align:left;padding:11px 14px;margin:8px 0;border-radius:12px;border:1.5px solid var(--border);background:var(--bg);color:var(--text);cursor:pointer;font-weight:600;font-size:.94rem;transition:.15s;}
@@ -682,10 +683,10 @@ function render(){
             const chosen=STATE.omrAns[i];
             return `<div class="card" style="padding:12px;">
               <div style="display:flex;justify-content:space-between;">
-                <span class="badge">Q${i+1} • ${q.subject}</span>
-                <span style="font-size:.75rem;color:var(--muted);">${q.id}</span>
+                <span class="badge">Q${i+1} • ${escapeHTML(q.subject)}</span>
+                <span style="font-size:.75rem;color:var(--muted);">${escapeHTML(q.id)}</span>
               </div>
-              <p class="hi-text" style="font-weight:700;margin:6px 0 4px;font-size:.92rem;">${q.q_hi}</p>
+              <p class="hi-text" style="font-weight:700;margin:6px 0 4px;font-size:.92rem;">${escapeHTML(q.q_hi)}</p>
               <p class="en-text" style="color:var(--muted);font-size:.82rem;margin:0 0 8px;">${escapeHTML(q.q_en)}</p>
               <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
                 ${[0,1,2,3].map(optI=>{
@@ -696,9 +697,9 @@ function render(){
                   }else if(chosen===optI) cls+=" selected";
                   return `<button class="${cls}" data-action="pickOMR" data-qi="${i}" data-oi="${optI}">${["A","B","C","D"][optI]}</button>`;
                 }).join("")}
-                <span style="font-size:.78rem;color:var(--muted);">${chosen!==undefined?q.options[chosen]:"गोला चुनें"}</span>
+                <span style="font-size:.78rem;color:var(--muted);">${chosen!==undefined?escapeHTML(q.options[chosen]):"गोला चुनें"}</span>
               </div>
-              ${STATE.omrSubmitted?`<p style="margin:6px 0 0;font-size:.8rem;color:var(--ok);font-weight:700;">${q.explanation_hi}</p>`:""}
+              ${STATE.omrSubmitted?`<p style="margin:6px 0 0;font-size:.8rem;color:var(--ok);font-weight:700;">${escapeHTML(q.explanation_hi)}</p>`:""}
             </div>`;
           }).join("")}
         </div>
@@ -1057,7 +1058,7 @@ document.addEventListener("click",e=>{
   else if(act==="audit"){
     let total=0, uniq=new Set();
     CHAPTERS.forEach(c=>{const qs=buildChapterQuestions(c[0]);total+=qs.length;qs.forEach(q=>uniq.add(q.id));});
-    alert(`WONDER WORLD V14.1 STRUCTURAL CHECK\\n• Chapters: ${CHAPTERS.length}\\n• Entries in app bank: ${total}\\n• Unique IDs: ${uniq.size}\\n• WARNING: Question stems repeat; source labels and answer accuracy are not certified.\\n• This is not a passed academic or security audit.`);
+    alert(`WONDER WORLD V14.1 STRUCTURAL CHECK\n• Chapters: ${CHAPTERS.length}\n• Entries in app bank: ${total}\n• Unique IDs: ${uniq.size}\n• WARNING: Question stems repeat; source labels and answer accuracy are not certified.\n• This is not a passed academic or security audit.`);
   }
 });
 

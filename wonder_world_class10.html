@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <meta name="theme-color" content="#2563eb">\n<link rel="manifest" href="./manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>WONDER WORLD V13.0 • UP Board Class 10 Science (6,500 Verified Qs)</title>
+<title>WONDER WORLD V13.0 • UP Board Class 10 Science (6,500 Practice Questions)</title>
 <style>
 :root{
   --bg:#f1f5f9;--card:#ffffff;--primary:#1d4ed8;--secondary:#7c3aed;--accent:#059669;
@@ -99,7 +99,7 @@ details summary{cursor:pointer;color:var(--primary);font-weight:700;padding:4px 
   <div class="brand">
     <div>
       🔬 WONDER WORLD • UP Board Class 10 Science <span style="background:rgba(255,255,255,.22);padding:2px 7px;border-radius:6px;font-size:.72rem;">V13.0</span>
-      <span class="brand-sub">BHARAT LEARNING NETWORK • 6,500 Verified Bilingual Q&As (2026–27)</span>
+      <span class="brand-sub">BHARAT LEARNING NETWORK • 6,500 Bilingual Practice Q&As • 2026–27</span>
     </div>
   </div>
   <div class="nav"><span id="authUserBar"></span><button class="btn" id="authLogoutBtn" type="button" style="display:none">Logout</button>
@@ -584,7 +584,7 @@ function render(){
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
               <span class="badge">${item.id} • ${item.type}</span>
-              ${item.source?`<span style="font-size:.72rem;color:var(--muted);font-weight:700;">${item.source}</span>`:""}
+              ${item.source?`<span style="font-size:.72rem;color:var(--muted);font-weight:700;">${item.source}${item.source_status?" • unverified label":""}</span>`:""}
             </div>
             <p class="hi-text" style="font-weight:700;margin:8px 0 4px;">${item.q_hi}</p>
             <p class="en-text" style="color:var(--muted);font-size:.9rem;margin:0 0 8px;">${item.q_en}</p>

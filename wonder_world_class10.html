@@ -724,55 +724,54 @@ const PRAISE_LINES=[
 ];
 /* Science-aware Hindi speech: pronounce common chemical formulae by their scientific names. */
 const SCIENCE_FORMULA_NAMES={
-  "CuSO4":"कॉपर सल्फेट","FeSO4":"फेरस सल्फेट","Na2SO4":"सोडियम सल्फेट",
-  "BaCl2":"बेरियम क्लोराइड","BaSO4":"बेरियम सल्फेट","NaCl":"सोडियम क्लोराइड",
+  "Na2SO4":"सोडियम सल्फेट","BaCl2":"बेरियम क्लोराइड","BaSO4":"बेरियम सल्फेट",
+  "CuSO4":"कॉपर सल्फेट","FeSO4":"आयरन टू सल्फेट","CuO":"कॉपर ऑक्साइड",
+  "Fe2O3":"आयरन थ्री ऑक्साइड","FeO":"आयरन टू ऑक्साइड","MgO":"मैग्नीशियम ऑक्साइड",
+  "CaCO3":"कैल्शियम कार्बोनेट","CaO":"कैल्शियम ऑक्साइड","CO2":"कार्बन डाइऑक्साइड",
+  "CO":"कार्बन मोनोऑक्साइड","H2O":"जल","H2O2":"हाइड्रोजन परॉक्साइड",
   "H2SO4":"सल्फ्यूरिक अम्ल","HCl":"हाइड्रोक्लोरिक अम्ल","HNO3":"नाइट्रिक अम्ल",
-  "CH3COOH":"एसिटिक अम्ल","CaCO3":"कैल्शियम कार्बोनेट","CaO":"कैल्शियम ऑक्साइड",
-  "CO2":"कार्बन डाइऑक्साइड","CO":"कार्बन मोनोऑक्साइड","H2O":"जल",
-  "O2":"ऑक्सीजन","H2":"हाइड्रोजन","N2":"नाइट्रोजन","MgO":"मैग्नीशियम ऑक्साइड",
-  "Mg":"मैग्नीशियम","Zn":"जिंक","Fe":"आयरन","Cu":"कॉपर","Ag":"सिल्वर",
-  "Au":"गोल्ड","Al":"एल्युमिनियम","Cl2":"क्लोरीन","NH3":"अमोनिया",
-  "NaOH":"सोडियम हाइड्रॉक्साइड","KOH":"पोटैशियम हाइड्रॉक्साइड"
+  "CH3COOH":"एसिटिक अम्ल","NaCl":"सोडियम क्लोराइड","NaOH":"सोडियम हाइड्रॉक्साइड",
+  "KOH":"पोटैशियम हाइड्रॉक्साइड","NH3":"अमोनिया","CH4":"मीथेन",
+  "O2":"ऑक्सीजन","H2":"हाइड्रोजन","N2":"नाइट्रोजन","Cl2":"क्लोरीन",
+  "Mg":"मैग्नीशियम","Fe":"आयरन","Cu":"कॉपर","Zn":"जिंक","Al":"एल्युमिनियम",
+  "Ag":"सिल्वर","Au":"गोल्ड","C":"कार्बन","S":"सल्फर","P":"फॉस्फोरस"
 };
-function scienceTermSpeech(term){
-  const clean=String(term||"").trim();
-  const m=clean.match(/^(\\d+)\\s*([A-Za-z][A-Za-z0-9]*)$/);
+const SCIENCE_NUMBER_WORDS={1:"एक",2:"दो",3:"तीन",4:"चार",5:"पाँच",6:"छह",7:"सात",8:"आठ",9:"नौ",10:"दस"};
+function scienceCount(n){return SCIENCE_NUMBER_WORDS[n]||String(n);}
+function scienceTermSpeech(term,side){
+  let clean=String(term||"").trim().replace(/\s*\((?:s|l|g|aq)\)\s*/gi,"").replace(/[↓↑]/g,"").trim();
+  const m=clean.match(/^(\d+)\s*([A-Za-z][A-Za-z0-9]*)$/);
   const coefficient=m?Number(m[1]):1;
   const formula=m?m[2]:clean;
   const name=SCIENCE_FORMULA_NAMES[formula]||formula;
-  const numberWords={1:"एक",2:"दो",3:"तीन",4:"चार",5:"पाँच",6:"छह",7:"सात",8:"आठ",9:"नौ",10:"दस"};
-  const count=numberWords[coefficient]||String(coefficient);
-  if(formula==="Mg") return "मैग्नीशियम के "+count+" परमाणु";
-  if(formula==="O2") return "ऑक्सीजन के "+count+" अणु";
-  if(formula==="MgO") return "मैग्नीशियम ऑक्साइड की "+count+" सूत्र इकाइयाँ";
-  return (coefficient===1?"एक ":count+" ")+name;
+  if(formula==="Mg")return "मैग्नीशियम के "+scienceCount(coefficient)+" परमाणु";
+  if(formula==="O2")return "ऑक्सीजन के "+scienceCount(coefficient)+" अणु";
+  if(formula==="H2")return "हाइड्रोजन के "+scienceCount(coefficient)+" अणु";
+  if(formula==="MgO")return "मैग्नीशियम ऑक्साइड की "+scienceCount(coefficient)+" सूत्र इकाइयाँ";
+  if(coefficient===1)return name;
+  return scienceCount(coefficient)+" "+name+" की इकाइयाँ";
 }
 function scienceEquationSpeech(equation){
-  const match=String(equation).match(/([0-9A-Za-z]+(?:\\s*\\+\\s*[0-9A-Za-z]+)+)\\s*(?:→|⟶|➜|=)\\s*([0-9A-Za-z]+(?:\\s*\\+\\s*[0-9A-Za-z]+)*)/);
+  const match=String(equation).match(/([0-9A-Za-z()₀-₉⁺⁻]+(?:\s*\+\s*[0-9A-Za-z()₀-₉⁺⁻]+)*)\s*(?:→|⟶|➜|=)\s*([0-9A-Za-z()₀-₉⁺⁻]+(?:\s*\+\s*[0-9A-Za-z()₀-₉⁺⁻]+)*)/);
   if(!match)return "";
-  const left=match[1].split("+").map(scienceTermSpeech);
-  const right=match[2].split("+").map(scienceTermSpeech);
-  const lhs=left.length===1?left[0]:left.slice(0,-1).join(", ")+ " तथा "+left[left.length-1];
-  const rhs=right.length===1?right[0]:right.slice(0,-1).join(", ")+ " तथा "+right[right.length-1];
-  return "रासायनिक समीकरण को इस प्रकार पढ़ेंगे: "+lhs+" अभिक्रिया करके "+rhs+" बनाते हैं।";
+  const left=match[1].split("+").map(x=>scienceTermSpeech(x,"left"));
+  const right=match[2].split("+").map(x=>scienceTermSpeech(x,"right"));
+  const joinTerms=a=>a.length===1?a[0]:a.slice(0,-1).join(", ")+" तथा "+a[a.length-1];
+  if(left.length===1)return "इस अभिक्रिया में "+joinTerms(left)+" का अपघटन होकर "+joinTerms(right)+" बनते हैं।";
+  return "इस रासायनिक समीकरण को पढ़ेंगे: "+joinTerms(left)+" आपस में अभिक्रिया करके "+joinTerms(right)+" बनाते हैं।";
 }
 function scienceSpeechText(raw){
-  let text=String(raw||"").replace(/\\s+/g," ").trim();
-  const equation=scienceEquationSpeech(text);
-  if(equation){
-    const withoutEquation=text.replace(/([0-9A-Za-z]+(?:\\s*\\+\\s*[0-9A-Za-z]+)+)\\s*(?:→|⟶|➜|=)\\s*([0-9A-Za-z]+(?:\\s*\\+\\s*[0-9A-Za-z]+)*)/, "");
-    text=equation+" "+withoutEquation;
-  }
+  let text=String(raw||"").replace(/\s+/g," ").trim();
+  const equationPattern=/([0-9A-Za-z()₀-₉⁺⁻]+(?:\s*\+\s*[0-9A-Za-z()₀-₉⁺⁻]+)*)\s*(?:→|⟶|➜|=)\s*([0-9A-Za-z()₀-₉⁺⁻]+(?:\s*\+\s*[0-9A-Za-z()₀-₉⁺⁻]+)*)/;
+  const match=text.match(equationPattern);
+  if(match)text=text.replace(match[0],scienceEquationSpeech(match[0]));
   const keys=Object.keys(SCIENCE_FORMULA_NAMES).sort((a,b)=>b.length-a.length);
   for(const formula of keys){
-    const escaped=formula.replace(/[.*+?^${}()|[\\]\\\\]/g,"\\\\$&");
-    text=text.replace(new RegExp("(?<![A-Za-z0-9])"+escaped+"(?![A-Za-z0-9])","g"),SCIENCE_FORMULA_NAMES[formula]);
+    text=text.replace(new RegExp("(?<![A-Za-z0-9])"+formula+"(?![A-Za-z0-9])","g"),SCIENCE_FORMULA_NAMES[formula]);
   }
-  return text.replace(/→|⟶|➜/g," अभिक्रिया करके ")
-    .replace(/\\+/g," तथा ").replace(/=/g," बराबर ")
-    .replace(/²⁺/g," टू प्लस आयन").replace(/²⁻/g," टू माइनस आयन")
+  return text.replace(/²⁺/g," टू प्लस आयन").replace(/²⁻/g," टू माइनस आयन")
     .replace(/³⁺/g," थ्री प्लस आयन").replace(/↓/g," अवक्षेप")
-    .replace(/↑/g," गैस निकलती है").replace(/\\s+/g," ").trim();
+    .replace(/↑/g," गैस निकलती है").replace(/\s+/g," ").trim();
 }
 
 function speakCorrectPraise(){
@@ -901,7 +900,7 @@ document.addEventListener("click",e=>{
       if(!synth || typeof SpeechSynthesisUtterance==="undefined") throw new Error("Speech synthesis unavailable");
       synth.cancel();
       const question=document.querySelector("#quizBody h3")?.textContent||"";
-      const raw=question+" "+(document.querySelector("#quizBody p.en-text")?.textContent||"");
+      const raw=question;
       const spoken=scienceSpeechText(raw);
       const u=new SpeechSynthesisUtterance(spoken);
       u.lang="hi-IN";

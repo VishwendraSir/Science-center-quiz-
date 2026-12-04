@@ -714,6 +714,30 @@ function openQuizStudio(mode){
   renderQuiz();
 }
 
+const PRAISE_LINES=[
+  "बहुत बढ़िया! आपका उत्तर बिल्कुल सही है। ऐसे ही शानदार प्रदर्शन करते रहिए!",
+  "शाबाश! आपने सही जवाब दिया। आपकी मेहनत रंग ला रही है!",
+  "कमाल कर दिया! बिल्कुल सही उत्तर। आप बहुत अच्छा सीख रहे हैं!",
+  "बहुत खूब! सही उत्तर के लिए आपको दस में से दस प्रशंसा अंक!",
+  "वाह! आपकी समझ मजबूत हो रही है। इसी आत्मविश्वास के साथ आगे बढ़िए!",
+  "उत्तम! आपने सही पहचाना। लगातार अभ्यास करते रहिए, सफलता आपकी होगी!"
+];
+function speakCorrectPraise(){
+  const line=PRAISE_LINES[Math.floor(Math.random()*PRAISE_LINES.length)];
+  const box=document.getElementById("qPraise");
+  if(box){box.textContent="🌟 "+line;box.style.display="block";}
+  try{
+    if("speechSynthesis" in window){
+      window.speechSynthesis.cancel();
+      const utterance=new SpeechSynthesisUtterance(line);
+      utterance.lang="hi-IN";
+      utterance.rate=0.92;
+      utterance.pitch=1.08;
+      window.speechSynthesis.speak(utterance);
+    }
+  }catch(err){console.warn("Praise voice unavailable",err);}
+}
+
 function renderQuiz(){
   const sel=document.getElementById("quizChSel");
   sel.innerHTML=CHAPTERS.map(c=>`<option value="${c[0]}" ${c[0]===STATE.ch?"selected":""}>Ch ${c[0]}: ${c[1]}</option>`).join("");
@@ -729,6 +753,7 @@ function renderQuiz(){
     <h3 class="hi-text" style="margin:12px 0 6px;font-size:1.2rem;">${q.q_hi}</h3>
     <p class="en-text" style="color:var(--muted);margin-top:0;font-size:1rem;">${q.q_en}</p>
     <div>${q.options.map((o,idx)=>`<button class="opt" data-action="ansOpt" data-idx="${idx}">${o}</button>`).join("")}</div>
+    <div id="qPraise" role="status" aria-live="polite" style="display:none;margin-top:12px;padding:13px;border-radius:12px;background:linear-gradient(135deg,#dcfce7,#fef9c3);border:1px solid #16a34a;color:#166534;font-size:1.05rem;font-weight:800;text-align:center;"></div>
     <div id="qExp" style="display:none;margin-top:12px;padding:12px;border-radius:12px;background:rgba(5,150,105,.12);border:1px solid var(--ok);font-weight:600;">
       <div class="hi-text">${q.explanation_hi}</div>
       <div class="en-text" style="color:var(--muted);margin-top:4px;">${q.explanation_en}</div>
@@ -768,6 +793,7 @@ document.addEventListener("click",e=>{
       store.set("ww13_xp",STATE.xp);store.set("ww13_cor",STATE.correct);
       STATE.mistakes=STATE.mistakes.filter(id=>id!==q.id);store.set("ww13_err",STATE.mistakes);
       if(STATE.streak%5===0) fireConfetti();
+      speakCorrectPraise();
     }else{
       STATE.streak=0;
       if(!STATE.mistakes.includes(q.id)){STATE.mistakes.push(q.id);store.set("ww13_err",STATE.mistakes);}

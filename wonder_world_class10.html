@@ -770,7 +770,11 @@ function scienceEquationSpeech(equation){
 function scienceSpeechText(raw){
   let text=String(raw||"").replace(/\s+/g," ").trim();
   const match=text.match(SCIENCE_EQUATION_RX);
-  if(match)text=text.replace(match[0],"रासायनिक समीकरण: "+scienceEquationSpeech(match[0]));
+  if(match){
+    text=text.replace(match[0],"रासायनिक समीकरण: "+scienceEquationSpeech(match[0]));
+    text=text.replace(/\\s+में\\s+(?=किस|कौन|क्या|कैसी|किसका|किसकी)/," इस अभिक्रिया में ");
+    text=text.replace(/\\s+किस प्रकार की अभिक्रिया है/," यह किस प्रकार की अभिक्रिया है");
+  }
   const keys=Object.keys(SCIENCE_FORMULA_NAMES).sort((a,b)=>b.length-a.length);
   for(const formula of keys){
     text=text.replace(new RegExp("(?<![A-Za-z0-9])"+formula+"(?![A-Za-z0-9])","g"),SCIENCE_FORMULA_NAMES[formula]);

@@ -775,7 +775,7 @@ function scienceSpeechText(raw){
     text=text.replace(/\s+में\s+(?=किस|कौन|क्या|कैसी|किसका|किसकी)/," इस अभिक्रिया में ");
     text=text.replace(/\s+किस प्रकार की अभिक्रिया है/," यह किस प्रकार की अभिक्रिया है");
     text=text.replace(/\s+कैसी अभिक्रिया है/," यह कैसी अभिक्रिया है");
-    text=text.replace(/\s+में\s+अवक्षेप/," में बनने वाला अवक्षेप");
+    text=text.replace(/\s+में\s+अवक्षेप/," इस अभिक्रिया में बनने वाला अवक्षेप");
   }
   const keys=Object.keys(SCIENCE_FORMULA_NAMES).sort((a,b)=>b.length-a.length);
   for(const formula of keys){

@@ -1,0 +1,69 @@
+# V14.2 — 6,500-question authentic rebuild plan
+
+## Locked target
+- Keep exactly 6,500 questions: 13 chapters × 500 entries.
+- Keep the existing application-facing chapter JSON contract until a complete replacement chapter passes validation.
+- Do not publish partial replacement batches into production chapter files.
+- Each replacement must be distinct in concept and wording, bilingual, answer-keyed, explained in both languages, and mapped to an inspectable official source.
+- Do not claim a question is an actual UP Board past-paper question unless its exact paper, year, question number and official source are recorded.
+
+## Official source hierarchy
+1. NCERT Class X Science, Reprint 2026–27, chapter-level PDF. Use it as the concept and syllabus reference. Questions must be newly authored; do not reproduce textbook passages, exercises or question wording. NCERT's copyright notice prohibits republication of its material.
+2. UPMSP Class 10 Science Model Paper, session 2026–27 (subject code 931). Use it to align the assessment pattern and difficulty, not to copy the paper.
+3. UPMSP official question-bank and syllabus pages, when a Class 10 Science resource is available and can be individually identified. Record exact URLs and page/question locators. Do not infer provenance from a generic portal page.
+
+## Current NCERT chapter map (2026–27 edition)
+| App chapter | Official chapter title | PDF page range |
+|---:|---|---:|
+| 1 | Chemical Reactions and Equations | 1–16 |
+| 2 | Acids, Bases and Salts | 17–36 |
+| 3 | Metals and Non-metals | 37–57 |
+| 4 | Carbon and its Compounds | 58–78 |
+| 5 | Life Processes | 79–99 |
+| 6 | Control and Coordination | 100–112 |
+| 7 | How do Organisms Reproduce? | 113–127 |
+| 8 | Heredity | 128–133 |
+| 9 | Light – Reflection and Refraction | 134–160 |
+| 10 | The Human Eye and the Colourful World | 161–170 |
+| 11 | Electricity | 171–194 |
+| 12 | Magnetic Effects of Electric Current | 195–207 |
+| 13 | Our Environment | 208–217 |
+
+## Per-chapter distribution (preserve existing totals)
+- 250 MCQ / assertion-reason / application / numerical / diagram-based entries.
+- 125 original concept-practice entries (do not label these as verbatim NCERT questions).
+- 125 original board-pattern descriptive entries (do not label these as actual UP Board questions without exact official-paper provenance).
+
+## Required fields per replacement
+- Stable unique id and chapter id.
+- Hindi and English question stems.
+- Hindi and English options for MCQs; no mixed-language option strings.
+- Correct answer index and explicit answer text.
+- Hindi and English explanation.
+- Type, marks where applicable, difficulty and learning objective.
+- `provenance.source_id`, exact official URL, chapter/section/page locator, and source edition/session.
+- `question_origin: original`; `source_status: source-mapped`; `review_status` must distinguish automated checks from teacher approval.
+
+## Quality gates
+1. Parse and schema validation.
+2. Unique IDs across all chapters.
+3. Exact duplicate and normalized near-duplicate checks across Hindi and English stems.
+4. MCQ option count and answer-index validation.
+5. Bilingual completeness and language-purity checks (Hindi field must not silently contain English option text and vice versa).
+6. Scientific answer-key and explanation verification against cited source.
+7. Scope check against the 2026–27 chapter contents.
+8. Teacher review sign-off before production replacement.
+9. Full application regression tests, including Hindi-only, English-only and Both modes.
+
+## Batch 01 progress
+- Chapter 1: 20 newly authored, bilingual, source-mapped MCQs committed in `question_bank_rebuild/chapter_01_batch_01.json`.
+- These are isolated rebuild candidates; they do not replace the live chapter file yet.
+- The first batch is structurally complete and mapped to NCERT Chapter 1 sections/pages. Teacher approval and full chapter-level answer audit remain required.
+- Remaining: 6,480 of 6,500 target entries have not yet been rebuilt.
+
+## Official references
+- NCERT Class X Science 2026–27, Chapter 1: https://ncert.nic.in/textbook/pdf/jesc101.pdf
+- NCERT textbook catalogue: https://ncert.nic.in/textbook.php
+- UPMSP Board Model Paper portal: https://upmsp.edu.in/Board_ModelPaper.aspx
+- UPMSP Class 10 Science Model Paper 2026–27: https://upmsp.edu.in/Downloads/ModelPaper/class10/931-Science.pdf
+- UPMSP Question Bank portal: https://upmsp.edu.in/Board_QuestionBank.aspx

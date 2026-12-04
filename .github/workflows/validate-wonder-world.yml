@@ -59,3 +59,17 @@ jobs:
           if (total !== 6500 || mcq !== 3250) throw new Error(`Unexpected bank totals: total=${total}, mcq=${mcq}`);
           console.log(JSON.stringify({ total, uniqueIds: ids.size, mcq, repeatFlags }, null, 2));
           NODE
+
+      - name: Check inline application JavaScript syntax
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path("wonder_world_class10.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script(?:\\s[^>]*)?>(.*?)</script>", html, re.S | re.I)
+          inline = [part for part in scripts if part.strip()]
+          if not inline:
+              raise SystemExit("No inline application script found")
+          Path("/tmp/wonder-world-inline.js").write_text("\\n".join(inline), encoding="utf-8")
+          PY
+          node --check /tmp/wonder-world-inline.js

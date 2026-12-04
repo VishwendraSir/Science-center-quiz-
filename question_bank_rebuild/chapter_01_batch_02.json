@@ -209,21 +209,27 @@
         "जलीय विलयन",
         "गैसीय अवस्था"
       ],
-      "options_en": 3,
+      "options_en": [
+        "Solid state",
+        "Liquid state",
+        "Aqueous solution",
+        "Gaseous state"
+      ],
       "options": [
         "A. ठोस अवस्था",
         "B. द्रव अवस्था",
         "C. जलीय विलयन",
         "D. गैसीय अवस्था"
       ],
-      "answer_index": "(g) पदार्थ की गैसीय अवस्था दर्शाता है।",
-      "explanation_hi": "(g) indicates that the substance is in the gaseous state.",
-      "explanation_en": "NCERT Class X Science, Ch. 1, pp. 3–4",
+      "answer_index": 3,
+      "explanation_hi": "(g) पदार्थ की गैसीय अवस्था दर्शाता है।",
+      "explanation_en": "(g) indicates that the substance is in the gaseous state.",
       "provenance": {
         "kind": "original_question_based_on_official_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
         "url": "https://ncert.nic.in/textbook.php?gesc1=7-10",
-        "supporting_url": "https://ciet.ncert.gov.in/activity/grade10"
+        "supporting_url": "https://ciet.ncert.gov.in/activity/grade10",
+        "locator": "NCERT Class X Science, Ch. 1, pp. 3–4"
       },
       "source_status": "official-source-mapped; original wording; teacher review pending",
       "review_status": "automated-structure-pass; teacher-review-required"
@@ -428,21 +434,27 @@
         "आयरन सल्फेट बनने के कारण",
         "पानी के जमने के कारण"
       ],
-      "options_en": 2,
+      "options_en": [
+        "Copper sulphate deposits",
+        "Oxygen is released",
+        "Iron sulphate is formed",
+        "Water freezes"
+      ],
       "options": [
         "A. कॉपर सल्फेट जमने के कारण",
         "B. ऑक्सीजन निकलने के कारण",
         "C. आयरन सल्फेट बनने के कारण",
         "D. पानी के जमने के कारण"
       ],
-      "answer_index": "लोहा कॉपर सल्फेट से ताँबे को विस्थापित करके हल्का हरा आयरन सल्फेट बनाता है।",
-      "explanation_hi": "Iron displaces copper from copper sulphate, forming pale-green iron sulphate.",
-      "explanation_en": "NCERT Class X Science, Ch. 1, pp. 9–11; CIET Grade 10 activity: iron nail with CuSO₄",
+      "answer_index": 2,
+      "explanation_hi": "लोहा कॉपर सल्फेट से ताँबे को विस्थापित करके हल्का हरा आयरन सल्फेट बनाता है।",
+      "explanation_en": "Iron displaces copper from copper sulphate, forming pale-green iron sulphate.",
       "provenance": {
         "kind": "original_question_based_on_official_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
         "url": "https://ncert.nic.in/textbook.php?gesc1=7-10",
-        "supporting_url": "https://ciet.ncert.gov.in/activity/grade10"
+        "supporting_url": "https://ciet.ncert.gov.in/activity/grade10",
+        "locator": "NCERT Class X Science, Ch. 1, pp. 9–11; CIET Grade 10 activity: iron nail with CuSO₄"
       },
       "source_status": "official-source-mapped; original wording; teacher review pending",
       "review_status": "automated-structure-pass; teacher-review-required"
@@ -467,21 +479,27 @@
         "कॉपर सल्फेट",
         "आयरन सल्फेट"
       ],
-      "options_en": 1,
+      "options_en": [
+        "Iron oxide",
+        "Copper",
+        "Copper sulphate",
+        "Iron sulphate"
+      ],
       "options": [
         "A. लोहा ऑक्साइड",
         "B. ताँबा",
         "C. कॉपर सल्फेट",
         "D. आयरन सल्फेट"
       ],
-      "answer_index": "विस्थापन अभिक्रिया में मुक्त हुआ ताँबा कील की सतह पर जमता है।",
-      "explanation_hi": "Copper released in the displacement reaction deposits on the nail surface.",
-      "explanation_en": "NCERT Class X Science, Ch. 1, pp. 9–11; CIET Grade 10 activity: iron nail with CuSO₄",
+      "answer_index": 1,
+      "explanation_hi": "विस्थापन अभिक्रिया में मुक्त हुआ ताँबा कील की सतह पर जमता है।",
+      "explanation_en": "Copper released in the displacement reaction deposits on the nail surface.",
       "provenance": {
         "kind": "original_question_based_on_official_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
         "url": "https://ncert.nic.in/textbook.php?gesc1=7-10",
-        "supporting_url": "https://ciet.ncert.gov.in/activity/grade10"
+        "supporting_url": "https://ciet.ncert.gov.in/activity/grade10",
+        "locator": "NCERT Class X Science, Ch. 1, pp. 9–11; CIET Grade 10 activity: iron nail with CuSO₄"
       },
       "source_status": "official-source-mapped; original wording; teacher review pending",
       "review_status": "automated-structure-pass; teacher-review-required"
@@ -506,21 +524,27 @@
         "लोहा",
         "सोडियम"
       ],
-      "options_en": 1,
+      "options_en": [
+        "Zinc",
+        "Copper",
+        "Iron",
+        "Sodium"
+      ],
       "options": [
         "A. जिंक",
         "B. ताँबा",
         "C. लोहा",
         "D. सोडियम"
       ],
-      "answer_index": "जिंक ताँबे से अधिक क्रियाशील है और कॉपर सल्फेट से ताँबे को विस्थापित करता है।",
-      "explanation_hi": "Zinc is more reactive than copper and displaces copper from copper sulphate.",
-      "explanation_en": "NCERT Class X Science, Ch. 1, pp. 9–11",
+      "answer_index": 1,
+      "explanation_hi": "जिंक ताँबे से अधिक क्रियाशील है और कॉपर सल्फेट से ताँबे को विस्थापित करता है।",
+      "explanation_en": "Zinc is more reactive than copper and displaces copper from copper sulphate.",
       "provenance": {
         "kind": "original_question_based_on_official_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
         "url": "https://ncert.nic.in/textbook.php?gesc1=7-10",
-        "supporting_url": "https://ciet.ncert.gov.in/activity/grade10"
+        "supporting_url": "https://ciet.ncert.gov.in/activity/grade10",
+        "locator": "NCERT Class X Science, Ch. 1, pp. 9–11"
       },
       "source_status": "official-source-mapped; original wording; teacher review pending",
       "review_status": "automated-structure-pass; teacher-review-required"
@@ -545,21 +569,27 @@
         "विस्थापन अभिक्रिया",
         "उदासीनीकरण"
       ],
-      "options_en": 2,
+      "options_en": [
+        "Combination reaction",
+        "Decomposition reaction",
+        "Displacement reaction",
+        "Neutralisation"
+      ],
       "options": [
         "A. संयोजन अभिक्रिया",
         "B. वियोजन अभिक्रिया",
         "C. विस्थापन अभिक्रिया",
         "D. उदासीनीकरण"
       ],
-      "answer_index": "अधिक क्रियाशील तत्व कम क्रियाशील तत्व को उसके यौगिक से विस्थापित कर सकता है।",
-      "explanation_hi": "A more reactive element can displace a less reactive element from its compound.",
-      "explanation_en": "NCERT Class X Science, Ch. 1, pp. 9–11",
+      "answer_index": 2,
+      "explanation_hi": "अधिक क्रियाशील तत्व कम क्रियाशील तत्व को उसके यौगिक से विस्थापित कर सकता है।",
+      "explanation_en": "A more reactive element can displace a less reactive element from its compound.",
       "provenance": {
         "kind": "original_question_based_on_official_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
         "url": "https://ncert.nic.in/textbook.php?gesc1=7-10",
-        "supporting_url": "https://ciet.ncert.gov.in/activity/grade10"
+        "supporting_url": "https://ciet.ncert.gov.in/activity/grade10",
+        "locator": "NCERT Class X Science, Ch. 1, pp. 9–11"
       },
       "source_status": "official-source-mapped; original wording; teacher review pending",
       "review_status": "automated-structure-pass; teacher-review-required"
@@ -584,21 +614,27 @@
         "बेरियम ऑक्साइड",
         "सोडियम धातु"
       ],
-      "options_en": 1,
+      "options_en": [
+        "Sodium chloride",
+        "Barium sulphate",
+        "Barium oxide",
+        "Sodium metal"
+      ],
       "options": [
         "A. सोडियम क्लोराइड",
         "B. बेरियम सल्फेट",
         "C. बेरियम ऑक्साइड",
         "D. सोडियम धातु"
       ],
-      "answer_index": "BaCl₂ और Na₂SO₄ की अभिक्रिया से अघुलनशील BaSO₄ का सफेद अवक्षेप बनता है।",
-      "explanation_hi": "BaCl₂ reacts with Na₂SO₄ to form a white precipitate of insoluble BaSO₄.",
-      "explanation_en": "NCERT Class X Science, Ch. 1, pp. 10–12",
+      "answer_index": 1,
+      "explanation_hi": "BaCl₂ और Na₂SO₄ की अभिक्रिया से अघुलनशील BaSO₄ का सफेद अवक्षेप बनता है।",
+      "explanation_en": "BaCl₂ reacts with Na₂SO₄ to form a white precipitate of insoluble BaSO₄.",
       "provenance": {
         "kind": "original_question_based_on_official_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
         "url": "https://ncert.nic.in/textbook.php?gesc1=7-10",
-        "supporting_url": "https://ciet.ncert.gov.in/activity/grade10"
+        "supporting_url": "https://ciet.ncert.gov.in/activity/grade10",
+        "locator": "NCERT Class X Science, Ch. 1, pp. 10–12"
       },
       "source_status": "official-source-mapped; original wording; teacher review pending",
       "review_status": "automated-structure-pass; teacher-review-required"
@@ -623,21 +659,27 @@
         "वह हमेशा धातु होता है",
         "वह हमेशा रंगहीन द्रव होता है"
       ],
-      "options_en": 1,
+      "options_en": [
+        "It is always a gas",
+        "It is insoluble in the reaction mixture",
+        "It is always a metal",
+        "It is always a colourless liquid"
+      ],
       "options": [
         "A. वह हमेशा गैस होता है",
         "B. वह अभिक्रिया मिश्रण में अघुलनशील होता है",
         "C. वह हमेशा धातु होता है",
         "D. वह हमेशा रंगहीन द्रव होता है"
       ],
-      "answer_index": "अवक्षेप वह अघुलनशील ठोस है जो दो विलयनों की अभिक्रिया में बन सकता है।",
-      "explanation_hi": "A precipitate is an insoluble solid that can form when two solutions react.",
-      "explanation_en": "NCERT Class X Science, Ch. 1, pp. 10–12",
+      "answer_index": 1,
+      "explanation_hi": "अवक्षेप वह अघुलनशील ठोस है जो दो विलयनों की अभिक्रिया में बन सकता है।",
+      "explanation_en": "A precipitate is an insoluble solid that can form when two solutions react.",
       "provenance": {
         "kind": "original_question_based_on_official_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
         "url": "https://ncert.nic.in/textbook.php?gesc1=7-10",
-        "supporting_url": "https://ciet.ncert.gov.in/activity/grade10"
+        "supporting_url": "https://ciet.ncert.gov.in/activity/grade10",
+        "locator": "NCERT Class X Science, Ch. 1, pp. 10–12"
       },
       "source_status": "official-source-mapped; original wording; teacher review pending",
       "review_status": "automated-structure-pass; teacher-review-required"
@@ -662,21 +704,27 @@
         "अवक्षेपण",
         "वियोजन"
       ],
-      "options_en": 1,
+      "options_en": [
+        "Reduction",
+        "Oxidation",
+        "Precipitation",
+        "Decomposition"
+      ],
       "options": [
         "A. अपचयन",
         "B. ऑक्सीकरण",
         "C. अवक्षेपण",
         "D. वियोजन"
       ],
-      "answer_index": "ऑक्सीजन का जुड़ना ऑक्सीकरण तथा ऑक्सीजन का हटना अपचयन कहलाता है।",
-      "explanation_hi": "Addition of oxygen is oxidation, while removal of oxygen is reduction.",
-      "explanation_en": "NCERT Class X Science, Ch. 1, pp. 11–13",
+      "answer_index": 1,
+      "explanation_hi": "ऑक्सीजन का जुड़ना ऑक्सीकरण तथा ऑक्सीजन का हटना अपचयन कहलाता है।",
+      "explanation_en": "Addition of oxygen is oxidation, while removal of oxygen is reduction.",
       "provenance": {
         "kind": "original_question_based_on_official_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
         "url": "https://ncert.nic.in/textbook.php?gesc1=7-10",
-        "supporting_url": "https://ciet.ncert.gov.in/activity/grade10"
+        "supporting_url": "https://ciet.ncert.gov.in/activity/grade10",
+        "locator": "NCERT Class X Science, Ch. 1, pp. 11–13"
       },
       "source_status": "official-source-mapped; original wording; teacher review pending",
       "review_status": "automated-structure-pass; teacher-review-required"
@@ -701,21 +749,27 @@
         "संयोजन",
         "अवक्षेपण"
       ],
-      "options_en": 1,
+      "options_en": [
+        "Reduction",
+        "Oxidation",
+        "Combination",
+        "Precipitation"
+      ],
       "options": [
         "A. अपचयन",
         "B. ऑक्सीकरण",
         "C. संयोजन",
         "D. अवक्षेपण"
       ],
-      "answer_index": "पारंपरिक परिभाषा में हाइड्रोजन का हटना ऑक्सीकरण माना जाता है।",
-      "explanation_hi": "In the classical definition, removal of hydrogen is considered oxidation.",
-      "explanation_en": "NCERT Class X Science, Ch. 1, pp. 11–13",
+      "answer_index": 1,
+      "explanation_hi": "पारंपरिक परिभाषा में हाइड्रोजन का हटना ऑक्सीकरण माना जाता है।",
+      "explanation_en": "In the classical definition, removal of hydrogen is considered oxidation.",
       "provenance": {
         "kind": "original_question_based_on_official_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
         "url": "https://ncert.nic.in/textbook.php?gesc1=7-10",
-        "supporting_url": "https://ciet.ncert.gov.in/activity/grade10"
+        "supporting_url": "https://ciet.ncert.gov.in/activity/grade10",
+        "locator": "NCERT Class X Science, Ch. 1, pp. 11–13"
       },
       "source_status": "official-source-mapped; original wording; teacher review pending",
       "review_status": "automated-structure-pass; teacher-review-required"
@@ -740,21 +794,27 @@
         "उर्ध्वपातन",
         "दहन"
       ],
-      "options_en": 1,
+      "options_en": [
+        "Decomposition",
+        "Corrosion",
+        "Sublimation",
+        "Combustion"
+      ],
       "options": [
         "A. वियोजन",
         "B. संक्षारण",
         "C. उर्ध्वपातन",
         "D. दहन"
       ],
-      "answer_index": "ताँबे की सतह पर परिवेश के साथ अभिक्रिया से हरे रंग की संक्षारण परत बन सकती है।",
-      "explanation_hi": "Reaction of copper with its surroundings can form a green corrosion layer.",
-      "explanation_en": "NCERT Class X Science, Ch. 1, pp. 13–14",
+      "answer_index": 1,
+      "explanation_hi": "ताँबे की सतह पर परिवेश के साथ अभिक्रिया से हरे रंग की संक्षारण परत बन सकती है।",
+      "explanation_en": "Reaction of copper with its surroundings can form a green corrosion layer.",
       "provenance": {
         "kind": "original_question_based_on_official_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
         "url": "https://ncert.nic.in/textbook.php?gesc1=7-10",
-        "supporting_url": "https://ciet.ncert.gov.in/activity/grade10"
+        "supporting_url": "https://ciet.ncert.gov.in/activity/grade10",
+        "locator": "NCERT Class X Science, Ch. 1, pp. 13–14"
       },
       "source_status": "official-source-mapped; original wording; teacher review pending",
       "review_status": "automated-structure-pass; teacher-review-required"
@@ -779,21 +839,27 @@
         "ऑक्सीजन और नमी",
         "केवल कार्बन डाइऑक्साइड"
       ],
-      "options_en": 2,
+      "options_en": [
+        "Dry nitrogen only",
+        "Sunlight only",
+        "Oxygen and moisture",
+        "Carbon dioxide only"
+      ],
       "options": [
         "A. केवल शुष्क नाइट्रोजन",
         "B. केवल सूर्य का प्रकाश",
         "C. ऑक्सीजन और नमी",
         "D. केवल कार्बन डाइऑक्साइड"
       ],
-      "answer_index": "लोहे में जंग लगने के लिए ऑक्सीजन और जल/नमी दोनों की उपस्थिति आवश्यक होती है।",
-      "explanation_hi": "Rusting of iron generally requires both oxygen and water or moisture.",
-      "explanation_en": "NCERT Class X Science, Ch. 1, pp. 13–14",
+      "answer_index": 2,
+      "explanation_hi": "लोहे में जंग लगने के लिए ऑक्सीजन और जल/नमी दोनों की उपस्थिति आवश्यक होती है।",
+      "explanation_en": "Rusting of iron generally requires both oxygen and water or moisture.",
       "provenance": {
         "kind": "original_question_based_on_official_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
         "url": "https://ncert.nic.in/textbook.php?gesc1=7-10",
-        "supporting_url": "https://ciet.ncert.gov.in/activity/grade10"
+        "supporting_url": "https://ciet.ncert.gov.in/activity/grade10",
+        "locator": "NCERT Class X Science, Ch. 1, pp. 13–14"
       },
       "source_status": "official-source-mapped; original wording; teacher review pending",
       "review_status": "automated-structure-pass; teacher-review-required"
@@ -818,21 +884,27 @@
         "ऑक्सीजन के संपर्क में कमी",
         "वसा का पानी में बदलना"
       ],
-      "options_en": 2,
+      "options_en": [
+        "More oxygen dissolves in the food",
+        "The temperature is always zero",
+        "Contact with oxygen is reduced",
+        "Fat changes into water"
+      ],
       "options": [
         "A. खाद्य पदार्थ में अधिक ऑक्सीजन घुलना",
         "B. तापमान हमेशा शून्य होना",
         "C. ऑक्सीजन के संपर्क में कमी",
         "D. वसा का पानी में बदलना"
       ],
-      "answer_index": "वायुरुद्ध पात्र ऑक्सीजन का संपर्क घटाता है और वसा के ऑक्सीकरण को धीमा करता है।",
-      "explanation_hi": "An airtight container reduces oxygen exposure and slows oxidation of fats.",
-      "explanation_en": "NCERT Class X Science, Ch. 1, pp. 13–14",
+      "answer_index": 2,
+      "explanation_hi": "वायुरुद्ध पात्र ऑक्सीजन का संपर्क घटाता है और वसा के ऑक्सीकरण को धीमा करता है।",
+      "explanation_en": "An airtight container reduces oxygen exposure and slows oxidation of fats.",
       "provenance": {
         "kind": "original_question_based_on_official_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",
         "url": "https://ncert.nic.in/textbook.php?gesc1=7-10",
-        "supporting_url": "https://ciet.ncert.gov.in/activity/grade10"
+        "supporting_url": "https://ciet.ncert.gov.in/activity/grade10",
+        "locator": "NCERT Class X Science, Ch. 1, pp. 13–14"
       },
       "source_status": "official-source-mapped; original wording; teacher review pending",
       "review_status": "automated-structure-pass; teacher-review-required"

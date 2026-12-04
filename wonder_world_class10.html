@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<meta name="theme-color" content="#2563eb">
+<meta name="theme-color" content="#2563eb">\n<link rel="manifest" href="./manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>WONDER WORLD V13.0 • UP Board Class 10 Science (6,500 Verified Qs)</title>
 <style>
@@ -396,16 +396,31 @@ function buildChapterQuestions(chId){
   return list;
 }
 
-/* Try background loading external JSON if hosted via HTTP/GitHub Pages */
+/* Load all 13 chapter banks from the repository root.
+   The JSON files are stored beside this HTML file (chapter_01.json ... chapter_13.json). */
 (async function preloadExternalJSON(){
   if(location.protocol==="file:") return;
-  try{
-    const res=await fetch(`data/chapter_01.json`);
-    if(res.ok){
+  let loaded=0;
+  const jobs=CHAPTERS.map(async ch=>{
+    const chId=ch[0];
+    try{
+      const res=await fetch(`./chapter_${String(chId).padStart(2,"0")}.json`,{cache:"no-cache"});
+      if(!res.ok) throw new Error(`HTTP ${res.status}`);
       const d=await res.json();
-      if(d && Array.isArray(d.questions)) JSON_CACHE[1]=d.questions;
+      if(!d || d.chapter_id!==chId || !Array.isArray(d.questions) || d.questions.length!==500){
+        throw new Error("Invalid chapter data structure");
+      }
+      JSON_CACHE[chId]=d.questions;
+      loaded++;
+    }catch(err){
+      console.warn(`Wonder World: chapter ${chId} JSON not loaded; using built-in fallback bank.`,err);
     }
-  }catch(e){}
+  });
+  await Promise.all(jobs);
+  if(loaded>0){
+    console.info(`Wonder World: loaded ${loaded}/13 chapter banks (${loaded*500} questions).`);
+    render();
+  }
 })();
 
 /* App State */

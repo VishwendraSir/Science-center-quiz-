@@ -55,11 +55,16 @@
 8. Teacher review sign-off before production replacement.
 9. Full application regression tests, including Hindi-only, English-only and Both modes.
 
-## Batch 01 progress
-- Chapter 1: 20 newly authored, bilingual, source-mapped MCQs committed in `question_bank_rebuild/chapter_01_batch_01.json`.
-- These are isolated rebuild candidates; they do not replace the live chapter file yet.
-- The first batch is structurally complete and mapped to NCERT Chapter 1 sections/pages. Teacher approval and full chapter-level answer audit remain required.
-- Remaining: 6,480 of 6,500 target entries have not yet been rebuilt.
+## Rebuild progress (isolated candidate batches; not production)
+
+- Chapter 1 batch 01: 20 original bilingual MCQs in `question_bank_rebuild/chapter_01_batch_01.json`.
+- Chapter 1 batch 02: 20 original bilingual MCQs in `question_bank_rebuild/chapter_01_batch_02.json`.
+- Combined automated structural check: 40/40 unique IDs; 40/40 unique normalized English stems; all entries have four Hindi and four English options, valid answer indices, bilingual explanations, and source locators.
+- Batch 02 covers magnesium combustion, physical-state notation, endothermic/thermal and photochemical decomposition, displacement, precipitation, oxidation, corrosion and rancidity.
+- CIET Grade 10 practical-activity index was used as an additional official cross-reference for magnesium burning and iron nail/CuSO4 activities.
+- These are newly authored, source-mapped candidates, not verbatim NCERT exercises or actual UP Board past-paper questions. Teacher answer-key review is still required.
+- Current authored candidate count: 40 / 6,500 (0.62%). Remaining: 6,460.
+- No production chapter file has been replaced.
 
 ## Official references
 - NCERT Class X Science 2026–27, Chapter 1: https://ncert.nic.in/textbook/pdf/jesc101.pdf

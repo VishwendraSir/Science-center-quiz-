@@ -64,14 +64,16 @@
 - Chapter 1 batch 05: 20 original bilingual MCQs in `question_bank_rebuild/chapter_01_batch_05.json`.
 - Chapter 1 batch 06: 20 original bilingual MCQs in `question_bank_rebuild/chapter_01_batch_06.json`.
 - Chapter 1 batch 07: 20 original bilingual MCQs in `question_bank_rebuild/chapter_01_batch_07.json`.
-- Automated validation across batches 01–05: 100/100 unique IDs, 100/100 unique normalized English stems and 100/100 unique normalized Hindi stems; all entries have four Hindi and four English options, valid answer indices, answer text aligned with the selected option in both languages, bilingual explanations, and source locators. This is a structural/content-consistency check, not independent teacher sign-off.
+- Chapter 1 batch 08: 20 original bilingual MCQs in `question_bank_rebuild/chapter_01_batch_08.json` (questions 141–160).
+- Automated validation across batches 01–08: 160/160 unique IDs, 160/160 unique normalized English stems and 160/160 unique normalized Hindi stems; all entries have four Hindi and four English options, valid answer indices, answer text aligned with the selected option in both languages, bilingual explanations, and source locators. This is a structural/content-consistency check, not independent teacher sign-off.
 - Batch 04 covers equation balancing, equation notation, combination and exothermic reactions, decomposition, displacement, precipitation, redox, corrosion and rancidity.
 - Batch 05 covers magnesium ribbon preparation, reaction indicators, word-equation notation, conservation of atoms, balancing rules, state symbols, reaction conditions, combination, combustion, respiration, decomposition, photolysis, electrolysis and endothermic reactions.
 - Batch 06 covers thermal and photolytic decomposition, displacement, precipitation and double displacement, electron-based oxidation/reduction, redox reactions, rancidity and corrosion prevention.
 - Batch 07 covers corrosion examples, food preservation, oxidation/reduction, oxidising and reducing agents, precipitation, displacement, combination and decomposition reaction conditions.
 - Option/answer text alignment issues in batch 04 and a repeated Hindi stem in batch 05 were caught during validation and corrected before marking the candidate set structurally valid.
 - These are newly authored, source-mapped candidates, not verbatim NCERT exercises or actual UP Board past-paper questions. Teacher answer-key review is still required.
-- Current authored candidate count: 140 / 6,500 (2.15%). Remaining: 6360.
+- Batch 08 covers balanced-equation atom counts, state symbols, heat notation, combination and decomposition examples, photodecomposition, electrolysis, gas-evolution notation, double displacement, precipitation, exothermic reactions, respiration, redox and corrosion/rancidity prevention.
+- Current authored candidate count: 160 / 6,500 (2.46%). Remaining: 6340.
 - No production chapter file has been replaced.
 
 ## Official references

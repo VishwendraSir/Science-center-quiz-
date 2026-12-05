@@ -26,17 +26,20 @@
       "options_hi": [
         "समान",
         "शून्य",
-        "केवल धातुओं के लिए समान"
+        "केवल धातुओं के लिए समान",
+        "इनमें से कोई नहीं"
       ],
       "options_en": [
         "Equal",
         "Zero",
-        "Equal only for metals"
+        "Equal only for metals",
+        "None of these"
       ],
       "options": [
         "A. Equal",
         "B. Zero",
-        "C. Equal only for metals"
+        "C. Equal only for metals",
+        "D. None of these"
       ],
       "answer_index": 0,
       "explanation_hi": "द्रव्यमान संरक्षण के कारण प्रत्येक तत्व के परमाणुओं की संख्या दोनों ओर समान रहती है।",
@@ -67,17 +70,20 @@
       "options_hi": [
         "जलीय विलयन",
         "गैसीय अवस्था",
-        "शुद्ध द्रव"
+        "शुद्ध द्रव",
+        "इनमें से कोई नहीं"
       ],
       "options_en": [
         "Aqueous solution",
         "Gaseous state",
-        "Pure liquid"
+        "Pure liquid",
+        "None of these"
       ],
       "options": [
         "A. Aqueous solution",
         "B. Gaseous state",
-        "C. Pure liquid"
+        "C. Pure liquid",
+        "D. None of these"
       ],
       "answer_index": 1,
       "explanation_hi": "(aq) बताता है कि पदार्थ जल में घुले हुए जलीय विलयन के रूप में है।",
@@ -108,17 +114,20 @@
       "options_hi": [
         "द्रव",
         "गैस",
-        "ठोस"
+        "ठोस",
+        "इनमें से कोई नहीं"
       ],
       "options_en": [
         "Liquid",
         "Gas",
-        "Solid"
+        "Solid",
+        "None of these"
       ],
       "options": [
         "A. Liquid",
         "B. Gas",
-        "C. Solid"
+        "C. Solid",
+        "D. None of these"
       ],
       "answer_index": 2,
       "explanation_hi": "(g) पदार्थ की गैसीय अवस्था को दर्शाता है।",
@@ -149,17 +158,20 @@
       "options_hi": [
         "ऊष्मा देना",
         "प्रकाश देना",
-        "उत्प्रेरक हटाना"
+        "उत्प्रेरक हटाना",
+        "इनमें से कोई नहीं"
       ],
       "options_en": [
         "Supply of heat",
         "Supply of light",
-        "Removing a catalyst"
+        "Removing a catalyst",
+        "None of these"
       ],
       "options": [
         "A. Supply of heat",
         "B. Supply of light",
-        "C. Removing a catalyst"
+        "C. Removing a catalyst",
+        "D. None of these"
       ],
       "answer_index": 1,
       "explanation_hi": "Δ संकेत बताता है कि अभिक्रिया को आगे बढ़ाने के लिए गर्म करना आवश्यक है।",
@@ -190,17 +202,20 @@
       "options_hi": [
         "दो",
         "एक",
-        "चार"
+        "चार",
+        "इनमें से कोई नहीं"
       ],
       "options_en": [
         "Two",
         "One",
-        "Four"
+        "Four",
+        "None of these"
       ],
       "options": [
         "A. Two",
         "B. One",
-        "C. Four"
+        "C. Four",
+        "D. None of these"
       ],
       "answer_index": 1,
       "explanation_hi": "दो जल अणुओं में प्रत्येक में एक ऑक्सीजन परमाणु है, इसलिए कुल दो हैं।",
@@ -231,17 +246,20 @@
       "options_hi": [
         "संयोजन",
         "विस्थापन",
-        "द्विविस्थापन"
+        "द्विविस्थापन",
+        "इनमें से कोई नहीं"
       ],
       "options_en": [
         "Combination",
         "Displacement",
-        "Double displacement"
+        "Double displacement",
+        "None of these"
       ],
       "options": [
         "A. Combination",
         "B. Displacement",
-        "C. Double displacement"
+        "C. Double displacement",
+        "D. None of these"
       ],
       "answer_index": 0,
       "explanation_hi": "दो अभिकारक मिलकर एक उत्पाद बनाते हैं, इसलिए यह संयोजन अभिक्रिया है।",
@@ -272,17 +290,20 @@
       "options_hi": [
         "सूर्य के प्रकाश में रखने पर",
         "अंधेरे में रखने पर",
-        "केवल पानी मिलाने पर"
+        "केवल पानी मिलाने पर",
+        "इनमें से कोई नहीं"
       ],
       "options_en": [
         "On exposure to sunlight",
         "On keeping in darkness",
-        "Only by adding water"
+        "Only by adding water",
+        "None of these"
       ],
       "options": [
         "A. On exposure to sunlight",
         "B. On keeping in darkness",
-        "C. Only by adding water"
+        "C. Only by adding water",
+        "D. None of these"
       ],
       "answer_index": 1,
       "explanation_hi": "सिल्वर क्लोराइड प्रकाश में टूटकर सिल्वर और क्लोरीन बनाता है।",
@@ -313,17 +334,20 @@
       "options_hi": [
         "लोहा",
         "चाँदी",
-        "ताँबा"
+        "ताँबा",
+        "इनमें से कोई नहीं"
       ],
       "options_en": [
         "Iron",
         "Silver",
-        "Copper"
+        "Copper",
+        "None of these"
       ],
       "options": [
         "A. Iron",
         "B. Silver",
-        "C. Copper"
+        "C. Copper",
+        "D. None of these"
       ],
       "answer_index": 2,
       "explanation_hi": "प्रकाश के प्रभाव से AgCl से धात्विक चाँदी बनती है।",
@@ -354,17 +378,20 @@
       "options_hi": [
         "1:2",
         "2:1",
-        "1:1"
+        "1:1",
+        "इनमें से कोई नहीं"
       ],
       "options_en": [
         "1:2",
         "2:1",
-        "1:1"
+        "1:1",
+        "None of these"
       ],
       "options": [
         "A. 1:2",
         "B. 2:1",
-        "C. 1:1"
+        "C. 1:1",
+        "D. None of these"
       ],
       "answer_index": 2,
       "explanation_hi": "समीकरण 2H₂O → 2H₂ + O₂ के अनुसार हाइड्रोजन का आयतन ऑक्सीजन से दोगुना होता है।",
@@ -395,17 +422,20 @@
       "options_hi": [
         "कैल्शियम ऑक्साइड और कार्बन डाइऑक्साइड",
         "कैल्शियम हाइड्रॉक्साइड और हाइड्रोजन",
-        "कैल्शियम क्लोराइड और जल"
+        "कैल्शियम क्लोराइड और जल",
+        "इनमें से कोई नहीं"
       ],
       "options_en": [
         "Calcium oxide and carbon dioxide",
         "Calcium hydroxide and hydrogen",
-        "Calcium chloride and water"
+        "Calcium chloride and water",
+        "None of these"
       ],
       "options": [
         "A. Calcium oxide and carbon dioxide",
         "B. Calcium hydroxide and hydrogen",
-        "C. Calcium chloride and water"
+        "C. Calcium chloride and water",
+        "D. None of these"
       ],
       "answer_index": 0,
       "explanation_hi": "CaCO₃ गर्म करने पर CaO और CO₂ में टूटता है; यह तापीय वियोजन है।",
@@ -436,17 +466,20 @@
       "options_hi": [
         "ऊष्मा",
         "ध्वनि",
-        "विद्युत धारा हमेशा"
+        "विद्युत धारा हमेशा",
+        "इनमें से कोई नहीं"
       ],
       "options_en": [
         "Heat",
         "Sound",
-        "Always electric current"
+        "Always electric current",
+        "None of these"
       ],
       "options": [
         "A. Heat",
         "B. Sound",
-        "C. Always electric current"
+        "C. Always electric current",
+        "D. None of these"
       ],
       "answer_index": 1,
       "explanation_hi": "तापीय वियोजन में ऊष्मा देकर यौगिक को सरल पदार्थों में तोड़ा जाता है।",
@@ -477,17 +510,20 @@
       "options_hi": [
         "CaCO₃ → CaO + CO₂↑",
         "Zn + CuSO₄ → ZnSO₄ + Cu",
-        "2Mg + O₂ → 2MgO"
+        "2Mg + O₂ → 2MgO",
+        "इनमें से कोई नहीं"
       ],
       "options_en": [
         "CaCO₃ → CaO + CO₂↑",
         "Zn + CuSO₄ → ZnSO₄ + Cu",
-        "2Mg + O₂ → 2MgO"
+        "2Mg + O₂ → 2MgO",
+        "None of these"
       ],
       "options": [
         "A. CaCO₃ → CaO + CO₂↑",
         "B. Zn + CuSO₄ → ZnSO₄ + Cu",
-        "C. 2Mg + O₂ → 2MgO"
+        "C. 2Mg + O₂ → 2MgO",
+        "D. None of these"
       ],
       "answer_index": 1,
       "explanation_hi": "ऊपर की ओर तीर (↑) गैस के निकलने को दर्शाता है।",
@@ -518,17 +554,20 @@
       "options_hi": [
         "वियोजन",
         "द्विविस्थापन",
-        "संयोजन"
+        "संयोजन",
+        "इनमें से कोई नहीं"
       ],
       "options_en": [
         "Decomposition",
         "Double displacement",
-        "Combination"
+        "Combination",
+        "None of these"
       ],
       "options": [
         "A. Decomposition",
         "B. Double displacement",
-        "C. Combination"
+        "C. Combination",
+        "D. None of these"
       ],
       "answer_index": 2,
       "explanation_hi": "द्विविस्थापन में दो यौगिकों के आयन/समूह परस्पर स्थान बदलते हैं।",
@@ -559,17 +598,20 @@
       "options_hi": [
         "अघुलनशील ठोस",
         "शुद्ध द्रव",
-        "धात्विक वाष्प"
+        "धात्विक वाष्प",
+        "इनमें से कोई नहीं"
       ],
       "options_en": [
         "Insoluble solid",
         "Pure liquid",
-        "Metal vapour"
+        "Metal vapour",
+        "None of these"
       ],
       "options": [
         "A. Insoluble solid",
         "B. Pure liquid",
-        "C. Metal vapour"
+        "C. Metal vapour",
+        "D. None of these"
       ],
       "answer_index": 0,
       "explanation_hi": "अवक्षेपण में विलयन से अघुलनशील ठोस अलग होकर दिखाई देता है।",
@@ -600,17 +642,20 @@
       "options_hi": [
         "अभिक्रिया तंत्र से परिवेश में",
         "परिवेश से अभिक्रिया तंत्र में",
-        "केवल प्रकाश के रूप में भीतर"
+        "केवल प्रकाश के रूप में भीतर",
+        "इनमें से कोई नहीं"
       ],
       "options_en": [
         "From the reaction system to surroundings",
         "From surroundings into the reaction system",
-        "Into the system only as light"
+        "Into the system only as light",
+        "None of these"
       ],
       "options": [
         "A. From the reaction system to surroundings",
         "B. From surroundings into the reaction system",
-        "C. Into the system only as light"
+        "C. Into the system only as light",
+        "D. None of these"
       ],
       "answer_index": 1,
       "explanation_hi": "ऊष्माक्षेपी अभिक्रिया परिवेश को ऊर्जा, सामान्यतः ऊष्मा, देती है।",
@@ -641,17 +686,20 @@
       "options_hi": [
         "यह ऊर्जा मुक्त करता है",
         "यह जल को जमाता है",
-        "यह कोई रासायनिक परिवर्तन नहीं है"
+        "यह कोई रासायनिक परिवर्तन नहीं है",
+        "इनमें से कोई नहीं"
       ],
       "options_en": [
         "It releases energy",
         "It freezes water",
-        "It is not a chemical change"
+        "It is not a chemical change",
+        "None of these"
       ],
       "options": [
         "A. It releases energy",
         "B. It freezes water",
-        "C. It is not a chemical change"
+        "C. It is not a chemical change",
+        "D. None of these"
       ],
       "answer_index": 0,
       "explanation_hi": "ग्लूकोज़ के ऑक्सीकरण से ऊर्जा मुक्त होती है, जिसका उपयोग कोशिकाएँ करती हैं।",
@@ -682,17 +730,20 @@
       "options_hi": [
         "रेडॉक्स अभिक्रिया",
         "केवल वियोजन",
-        "उदासीनीकरण"
+        "उदासीनीकरण",
+        "इनमें से कोई नहीं"
       ],
       "options_en": [
         "Redox reaction",
         "Decomposition only",
-        "Neutralisation"
+        "Neutralisation",
+        "None of these"
       ],
       "options": [
         "A. Redox reaction",
         "B. Decomposition only",
-        "C. Neutralisation"
+        "C. Neutralisation",
+        "D. None of these"
       ],
       "answer_index": 1,
       "explanation_hi": "एक साथ ऑक्सीकरण और अपचयन होने वाली अभिक्रिया रेडॉक्स कहलाती है।",
@@ -723,17 +774,20 @@
       "options_hi": [
         "मैग्नीशियम ऑक्साइड",
         "मैग्नीशियम क्लोराइड",
-        "मैग्नीशियम कार्बोनेट"
+        "मैग्नीशियम कार्बोनेट",
+        "इनमें से कोई नहीं"
       ],
       "options_en": [
         "Magnesium oxide",
         "Magnesium chloride",
-        "Magnesium carbonate"
+        "Magnesium carbonate",
+        "None of these"
       ],
       "options": [
         "A. Magnesium oxide",
         "B. Magnesium chloride",
-        "C. Magnesium carbonate"
+        "C. Magnesium carbonate",
+        "D. None of these"
       ],
       "answer_index": 1,
       "explanation_hi": "मैग्नीशियम ऑक्सीजन से मिलकर सफेद मैग्नीशियम ऑक्साइड बनाता है।",
@@ -764,17 +818,20 @@
       "options_hi": [
         "हवा और नमी का संपर्क रोककर",
         "लोहे का द्रव्यमान बढ़ाकर",
-        "ऑक्सीजन बनाकर"
+        "ऑक्सीजन बनाकर",
+        "इनमें से कोई नहीं"
       ],
       "options_en": [
         "By blocking contact with air and moisture",
         "By increasing the mass of iron",
-        "By producing oxygen"
+        "By producing oxygen",
+        "None of these"
       ],
       "options": [
         "A. By blocking contact with air and moisture",
         "B. By increasing the mass of iron",
-        "C. By producing oxygen"
+        "C. By producing oxygen",
+        "D. None of these"
       ],
       "answer_index": 1,
       "explanation_hi": "पेंट सुरक्षात्मक परत बनाता है, जो लोहे को हवा और नमी से अलग रखती है।",
@@ -805,17 +862,20 @@
       "options_hi": [
         "अभिक्रियाएँ धीमी हो जाती हैं",
         "वसा पूरी तरह जमकर नष्ट हो जाती है",
-        "नाइट्रोजन स्वतः बनती है"
+        "नाइट्रोजन स्वतः बनती है",
+        "इनमें से कोई नहीं"
       ],
       "options_en": [
         "Reactions become slower",
         "Fats freeze and are destroyed completely",
-        "Nitrogen forms automatically"
+        "Nitrogen forms automatically",
+        "None of these"
       ],
       "options": [
         "A. Reactions become slower",
         "B. Fats freeze and are destroyed completely",
-        "C. Nitrogen forms automatically"
+        "C. Nitrogen forms automatically",
+        "D. None of these"
       ],
       "answer_index": 0,
       "explanation_hi": "कम तापमान पर ऑक्सीकरण सहित कई रासायनिक प्रक्रियाओं की गति घटती है।",

@@ -1515,31 +1515,31 @@
       "type": "Original concept application",
       "question_origin": "original",
       "source": "NCERT Class X Science, Reprint 2026–27",
-      "q_hi": "लोहे को जंग से बचाने के लिए जिंक की परत चढ़ाने की प्रक्रिया क्या कहलाती है?",
-      "q_en": "What is the process of coating iron with zinc to protect it from rusting called?",
-      "answer_hi": "गैल्वनीकरण",
-      "answer_en": "Galvanisation",
+      "q_hi": "गैल्वनीकरण में लोहे की सतह पर किस धातु की परत चढ़ाई जाती है?",
+      "q_en": "Which metal is coated onto iron during galvanisation?",
+      "answer_hi": "जिंक",
+      "answer_en": "Zinc",
       "options_hi": [
-        "गैल्वनीकरण",
-        "आसवन",
-        "क्रिस्टलीकरण",
-        "उर्ध्वपातन"
+        "जिंक",
+        "ताँबा",
+        "चाँदी",
+        "टिन"
       ],
       "options_en": [
-        "Galvanisation",
-        "Distillation",
-        "Crystallisation",
-        "Sublimation"
+        "Zinc",
+        "Copper",
+        "Silver",
+        "Tin"
       ],
       "options": [
-        "A. Galvanisation",
-        "B. Distillation",
-        "C. Crystallisation",
-        "D. Sublimation"
+        "A. Zinc",
+        "B. Copper",
+        "C. Silver",
+        "D. Tin"
       ],
       "answer_index": 0,
-      "explanation_hi": "गैल्वनीकरण में लोहे या इस्पात पर जिंक की सुरक्षात्मक परत चढ़ाई जाती है।",
-      "explanation_en": "Galvanisation protects iron or steel by applying a zinc coating.",
+      "explanation_hi": "गैल्वनीकरण में लोहे या इस्पात पर जिंक की परत चढ़ाकर उसे जंग से बचाया जाता है।",
+      "explanation_en": "In galvanisation, iron or steel is coated with zinc to protect it from rusting.",
       "provenance": {
         "kind": "original_question_based_on_official_source",
         "source_id": "NCERT-X-SCI-2026-27-CH01",

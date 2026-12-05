@@ -195,8 +195,8 @@
       "type": "Original concept application",
       "question_origin": "original",
       "source": "NCERT Class X Science, Reprint 2026–27",
-      "q_hi": "2H₂ + O₂ → 2H₂O में ऑक्सीजन के कितने परमाणु उत्पाद पक्ष पर हैं?",
-      "q_en": "How many oxygen atoms are on the product side in 2H₂ + O₂ → 2H₂O?",
+      "q_hi": "2H₂ + O₂ → 2H₂O में जल का गुणांक कितना है?",
+      "q_en": "What is the coefficient of water in 2H₂ + O₂ → 2H₂O?",
       "answer_hi": "एक",
       "answer_en": "One",
       "options_hi": [
@@ -679,8 +679,8 @@
       "type": "Original concept application",
       "question_origin": "original",
       "source": "NCERT Class X Science, Reprint 2026–27",
-      "q_hi": "श्वसन को ऊष्माक्षेपी प्रक्रिया क्यों माना जाता है?",
-      "q_en": "Why is respiration considered an exothermic process?",
+      "q_hi": "श्वसन के दौरान ऊर्जा परिवर्तन का सही वर्णन क्या है?",
+      "q_en": "Which statement correctly describes the energy change during respiration?",
       "answer_hi": "यह ऊर्जा मुक्त करता है",
       "answer_en": "It releases energy",
       "options_hi": [

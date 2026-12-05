@@ -371,8 +371,8 @@
       "type": "Original concept application",
       "question_origin": "original",
       "source": "NCERT Class X Science, Reprint 2026–27",
-      "q_hi": "जल के विद्युत अपघटन में हाइड्रोजन और ऑक्सीजन का आयतन अनुपात क्या होता है?",
-      "q_en": "What is the volume ratio of hydrogen to oxygen in electrolysis of water?",
+      "q_hi": "जल के विद्युत अपघटन में हाइड्रोजन : ऑक्सीजन का सही आयतन अनुपात किस रूप में लिखा जाता है?",
+      "q_en": "Which notation correctly expresses the hydrogen-to-oxygen volume ratio in electrolysis of water?",
       "answer_hi": "1:1",
       "answer_en": "1:1",
       "options_hi": [

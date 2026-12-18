@@ -141,8 +141,8 @@ export const TeacherAdminView: React.FC<TeacherAdminViewProps> = ({
         </div>
         <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
           {isFirebaseAdmin
-            ? 'Your authenticated Google account is verified as Admin. Click below or enter PIN (1234) to open the Admin Console.'
-            : 'Student accounts cannot view or modify teacher controls. Enter the educator access PIN (default demo PIN: 1234) or sign in with an authorized Admin Google account.'}
+            ? 'Your Google account is authenticated and verified as an Admin. Open the Admin Console below.'
+            : 'Student accounts cannot view or modify teacher controls. Sign in with an authorized Google account that has the Firebase Admin claim.'}
         </p>
         <div className="flex gap-2">
           <button
@@ -168,7 +168,7 @@ export const TeacherAdminView: React.FC<TeacherAdminViewProps> = ({
           onSubmit={(e) => {
             e.preventDefault();
             if (!onUnlockRole(targetRole, pinInput)) {
-              setPinError('Incorrect PIN. Use 1234 for Teacher/Admin verification.');
+              setPinError('Access denied. Sign in with an authorized Firebase Admin account.');
             } else {
               setPinError('');
               setPinInput('');

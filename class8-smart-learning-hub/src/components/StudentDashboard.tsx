@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import heroImage from '../assets/images/hero_classroom_hub_1797529071853.jpg';
+import studentAvatar from '../assets/images/avatar_student_default_1797529073562.jpg';
 import { Award, BookOpen, CheckCircle2, Clock, Flame, TrendingUp, Users } from 'lucide-react';
 import { SUBJECTS } from '../data/subjects';
 import type { AppNavSection, ChapterContent, Language } from '../types/learning';
@@ -112,7 +114,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
 
           <div className="lg:col-span-5 relative min-h-[200px] bg-slate-100 dark:bg-slate-800">
             <img
-              src="/src/assets/images/hero_classroom_hub_1797529071853.jpg"
+              src={heroImage}
               alt="Class 8 Science and Mathematics study desk with prism, compass, molecular model, and tablet"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
@@ -125,7 +127,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
       <section className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
         <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex items-center gap-3">
           <img
-            src="/src/assets/images/avatar_student_default_1797529073562.jpg"
+            src={studentAvatar}
             alt={state.studentName}
             referrerPolicy="no-referrer"
             className="w-12 h-12 rounded-full object-cover border border-slate-200 dark:border-slate-700 shrink-0"

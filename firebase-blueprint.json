@@ -1,0 +1,251 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized teacher or admin account record for Science Centre Learning Hub.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["teacher", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Per-student progress summary and classroom profile synced across devices.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "classSection": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "rollNo": { "type": "string", "maxLength": 24 },
+        "learningMinutes": { "type": "number" },
+        "streakDays": { "type": "number" },
+        "lastActiveDate": { "type": "string", "maxLength": 20 },
+        "completedCount": { "type": "number" },
+        "startedCount": { "type": "number" },
+        "averageScore": { "type": "number" },
+        "points": { "type": "number" },
+        "stars": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "studentName", "classSection", "learningMinutes", "streakDays", "lastActiveDate", "completedCount", "averageScore", "points", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Strictly isolated PII for an authenticated student or educator.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "email", "createdAt", "updatedAt"]
+    },
+    "ChapterProgress": {
+      "title": "ChapterProgress",
+      "description": "Per-student, per-chapter progress record tracking completion criteria, time spent, bookmarks, and revision status.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chapterId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "started": { "type": "boolean" },
+        "completed": { "type": "boolean" },
+        "notesRead": { "type": "boolean" },
+        "conceptsReviewed": { "type": "boolean" },
+        "formulasReviewed": { "type": "boolean" },
+        "quizBestScore": { "type": "number" },
+        "quizAttemptsCount": { "type": "number" },
+        "timeSpentSec": { "type": "number" },
+        "bookmarked": { "type": "boolean" },
+        "revisionStatus": { "type": "string", "enum": ["not_started", "needs_revision", "in_progress", "mastered"] },
+        "personalNote": { "type": "string", "maxLength": 4000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "chapterId", "started", "completed", "notesRead", "conceptsReviewed", "quizBestScore", "quizAttemptsCount", "timeSpentSec", "bookmarked", "revisionStatus", "createdAt", "updatedAt"]
+    },
+    "QuizAttemptRecord": {
+      "title": "QuizAttemptRecord",
+      "description": "Deduplicated test attempt record for analytics and score trends.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "attemptId": { "type": "string", "minLength": 1, "maxLength": 100, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "mode": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "chapterId": { "type": "string", "maxLength": 64 },
+        "score": { "type": "number" },
+        "maxScore": { "type": "number" },
+        "percentage": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "wrongCount": { "type": "number" },
+        "unansweredCount": { "type": "number" },
+        "durationSec": { "type": "number" },
+        "timestamp": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "attemptId", "title", "mode", "subjectId", "score", "maxScore", "percentage", "correctCount", "wrongCount", "unansweredCount", "durationSec", "timestamp", "createdAt"]
+    },
+    "AdminChapterConfig": {
+      "title": "AdminChapterConfig",
+      "description": "Admin-managed chapter override, publish flag, or custom chapter definition.",
+      "type": "object",
+      "properties": {
+        "chapterId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "chapterNumber": { "type": "number" },
+        "titleEn": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "titleHi": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "bookRef": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "introductionEn": { "type": "string", "maxLength": 4000 },
+        "introductionHi": { "type": "string", "maxLength": 4000 },
+        "published": { "type": "boolean" },
+        "isCustom": { "type": "boolean" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chapterId", "subjectId", "chapterNumber", "titleEn", "titleHi", "published", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "CustomQuestionRecord": {
+      "title": "CustomQuestionRecord",
+      "description": "Teacher/Admin curated MCQ or descriptive question with answer key.",
+      "type": "object",
+      "properties": {
+        "questionId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "chapterId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "type": { "type": "string", "enum": ["mcq", "short", "long", "competency", "assertion_reason", "case_based", "hots"] },
+        "difficulty": { "type": "string", "enum": ["Easy", "Medium", "Hard"] },
+        "questionEn": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "questionHi": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "answerEn": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "answerHi": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "explanationEn": { "type": "string", "maxLength": 2000 },
+        "published": { "type": "boolean" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["questionId", "subjectId", "chapterId", "type", "difficulty", "questionEn", "answerEn", "published", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "HomeworkAssignment": {
+      "title": "HomeworkAssignment",
+      "description": "Homework or worksheet published by Teacher/Admin for Class 8 students.",
+      "type": "object",
+      "properties": {
+        "homeworkId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "titleEn": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "chapterId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "dueDate": { "type": "string", "maxLength": 60 },
+        "published": { "type": "boolean" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["homeworkId", "titleEn", "subjectId", "chapterId", "published", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "HomeworkSubmission": {
+      "title": "HomeworkSubmission",
+      "description": "Student homework submission with teacher review and grade.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "homeworkId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentAnswer": { "type": "string", "minLength": 1, "maxLength": 6000 },
+        "status": { "type": "string", "enum": ["pending", "submitted", "reviewed"] },
+        "teacherFeedback": { "type": "string", "maxLength": 1000 },
+        "grade": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "homeworkId", "studentAnswer", "status", "createdAt", "updatedAt"]
+    },
+    "AnnouncementRecord": {
+      "title": "AnnouncementRecord",
+      "description": "Classroom announcement posted by Vishwendra Sir or Admin.",
+      "type": "object",
+      "properties": {
+        "announcementId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "author": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "published": { "type": "boolean" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["announcementId", "title", "body", "author", "published", "updatedBy", "createdAt"]
+    },
+    "AttachmentMetadata": {
+      "title": "AttachmentMetadata",
+      "description": "Metadata and summary notes for teacher-uploaded PDFs and revision sheets.",
+      "type": "object",
+      "properties": {
+        "attachmentId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chapterId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "mimeType": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "sizeBytes": { "type": "number" },
+        "summaryNote": { "type": "string", "maxLength": 4000 },
+        "published": { "type": "boolean" },
+        "uploadedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["attachmentId", "chapterId", "fileName", "mimeType", "sizeBytes", "published", "uploadedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authorized teachers and administrators."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Student learning profile summary owned by userId."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Strictly private PII document for the user."
+    },
+    "/users/{userId}/progress/{chapterId}": {
+      "schema": { "$ref": "#/entities/ChapterProgress" },
+      "description": "Chapter completion and activity progress per student and chapter."
+    },
+    "/users/{userId}/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttemptRecord" },
+      "description": "Deduplicated student quiz attempts."
+    },
+    "/users/{userId}/homeworkSubmissions/{homeworkId}": {
+      "schema": { "$ref": "#/entities/HomeworkSubmission" },
+      "description": "Student homework answers and teacher feedback."
+    },
+    "/chapters/{chapterId}": {
+      "schema": { "$ref": "#/entities/AdminChapterConfig" },
+      "description": "Admin-managed chapter configurations, overrides, and publish states."
+    },
+    "/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/CustomQuestionRecord" },
+      "description": "Admin-managed custom MCQs and answer keys."
+    },
+    "/homework/{homeworkId}": {
+      "schema": { "$ref": "#/entities/HomeworkAssignment" },
+      "description": "Teacher-assigned homework items."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/AnnouncementRecord" },
+      "description": "Classroom announcements."
+    },
+    "/chapterAttachments/{attachmentId}": {
+      "schema": { "$ref": "#/entities/AttachmentMetadata" },
+      "description": "Teacher-uploaded chapter notes and PDF resource metadata."
+    }
+  }
+}

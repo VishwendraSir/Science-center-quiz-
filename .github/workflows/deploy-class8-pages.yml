@@ -37,6 +37,9 @@ jobs:
       - name: Install dependencies
         working-directory: class8-smart-learning-hub
         run: npm install
+      - name: Audit authentic curriculum and duplicate questions
+        working-directory: class8-smart-learning-hub
+        run: npm test
       - name: Build Class 8 app
         working-directory: class8-smart-learning-hub
         run: npm run build

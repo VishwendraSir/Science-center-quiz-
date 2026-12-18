@@ -1137,9 +1137,11 @@ export default function App() {
               attachments={state.attachments}
               announcements={state.announcements}
               homeworkList={state.homeworkList}
-              onUnlockRole={(target, pin) => {
-                if (pin.trim() === '1234' || isAdmin) {
-                  setRole(target);
+              onUnlockRole={(target, _pin) => {
+                // Client-side demo PINs are not authentication.
+                // Only a Firebase-authenticated account with the Admin claim may unlock privileged views.
+                if (isAdmin && target === 'admin') {
+                  setRole('admin');
                   return true;
                 }
                 return false;

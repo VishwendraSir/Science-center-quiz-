@@ -1,0 +1,6 @@
+{
+  "name": "Science Centre Learning Hub — Class 8 Smart Learning Hub",
+  "description": "Complete CBSE / NCERT Class 8 AI-Powered Digital Learning Application guided by Vishwendra Sir.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

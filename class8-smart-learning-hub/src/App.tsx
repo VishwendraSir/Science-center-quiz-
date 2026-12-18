@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import crestImage from './assets/images/crest_learning_hub_1797529072743.jpg';
 import {
   Atom,
   BookOpen,
@@ -847,7 +848,7 @@ export default function App() {
           {/* Branding Mentor Crest */}
           <div className="flex items-center gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
             <img
-              src="/src/assets/images/crest_learning_hub_1797529072743.jpg"
+              src={crestImage}
               alt="Science Centre Learning Hub Crest"
               referrerPolicy="no-referrer"
               className="w-10 h-10 rounded-lg object-cover border border-slate-200 dark:border-slate-700 shrink-0"

@@ -1,0 +1,65 @@
+name: Class 8 Learning Hub - Build and Deploy
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "class8-smart-learning-hub/**"
+      - ".github/workflows/deploy-class8-pages.yml"
+  push:
+    branches: [main]
+    paths:
+      - "class8-smart-learning-hub/**"
+      - ".github/workflows/deploy-class8-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: class8-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: class8-smart-learning-hub/package.json
+      - name: Install dependencies
+        working-directory: class8-smart-learning-hub
+        run: npm install
+      - name: Build Class 8 app
+        working-directory: class8-smart-learning-hub
+        run: npm run build
+      - name: Assemble Pages site while preserving existing root project
+        run: |
+          mkdir -p _site
+          tar --exclude='./.git' --exclude='./_site' --exclude='./class8-smart-learning-hub/node_modules' --exclude='./class8-smart-learning-hub/dist' -cf - . | tar -xf - -C _site
+          rm -rf _site/class8-smart-learning-hub
+          mkdir -p _site/class8-smart-learning-hub
+          cp -R class8-smart-learning-hub/dist/. _site/class8-smart-learning-hub/
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - id: deployment
+        name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4

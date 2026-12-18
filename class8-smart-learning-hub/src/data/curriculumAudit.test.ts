@@ -58,7 +58,7 @@ function normalizeQuestionStem(value: string): string {
     .normalize('NFKC')
     .toLocaleLowerCase()
     .replace(/[“”‘’"'\`]/g, '')
-    .replace(/[^\\p{L}\\p{N}]+/gu, ' ')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim();
 }
 

@@ -52,6 +52,47 @@ test('Zero duplicate chapter IDs, zero duplicate chapter titles, and zero duplic
   }
 });
 
+
+function normalizeQuestionStem(value: string): string {
+  return value
+    .normalize('NFKC')
+    .toLocaleLowerCase()
+    .replace(/[“”‘’"'\`]/g, '')
+    .replace(/[^\\p{L}\\p{N}]+/gu, ' ')
+    .trim();
+}
+
+test('No repeated question stems across all chapters in English or Hindi', () => {
+  const seenEnglish = new Map<string, string>();
+  const seenHindi = new Map<string, string>();
+
+  for (const chapter of ALL_CHAPTERS) {
+    for (const question of chapter.questions) {
+      const englishStem = normalizeQuestionStem(question.question.en);
+      const hindiStem = normalizeQuestionStem(question.question.hi);
+
+      assert.ok(englishStem.length > 0, `Empty English question in ${chapter.id} (${question.id})`);
+      assert.ok(hindiStem.length > 0, `Empty Hindi question in ${chapter.id} (${question.id})`);
+
+      const previousEnglishChapter = seenEnglish.get(englishStem);
+      assert.equal(
+        previousEnglishChapter,
+        undefined,
+        `Repeated English question in ${chapter.id}; first seen in ${previousEnglishChapter}: ${question.question.en}`
+      );
+      seenEnglish.set(englishStem, chapter.id);
+
+      const previousHindiChapter = seenHindi.get(hindiStem);
+      assert.equal(
+        previousHindiChapter,
+        undefined,
+        `Repeated Hindi question in ${chapter.id}; first seen in ${previousHindiChapter}: ${question.question.hi}`
+      );
+      seenHindi.set(hindiStem, chapter.id);
+    }
+  }
+});
+
 test('All 38 chapters have all 17 content sections & >= 30 valid distinct bilingual MCQs + answer keys', () => {
   for (const ch of ALL_CHAPTERS) {
     assert.ok(ch.introduction.en.trim().length > 10, `${ch.id} missing introduction.en`);

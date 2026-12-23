@@ -107,7 +107,8 @@ details summary{cursor:pointer;color:var(--primary);font-weight:700;padding:4px 
 
 </head>
 <body>
-<canvas id="confettiCanvas"></canvas>\n<div id="wwInstallHint" role="status" aria-live="polite"></div>
+<canvas id="confettiCanvas"></canvas>
+<div id="wwInstallHint" role="status" aria-live="polite"></div>
 
 <header class="topbar">
   <div class="brand">
@@ -116,7 +117,8 @@ details summary{cursor:pointer;color:var(--primary);font-weight:700;padding:4px 
       <span class="brand-sub">BHARAT LEARNING NETWORK • 6,500 Bilingual Practice Q&As • 2026–27</span>
     </div>
   </div>
-  <div class="nav">\n    <button class="btn active" data-action="view" data-val="chapters">📚 Chapters (13)</button>
+  <div class="nav">
+    <button class="btn active" data-action="view" data-val="chapters">📚 Chapters (13)</button>
     <button class="btn" data-action="openQuiz" data-mode="chapter">🎯 Quiz Studio</button>
     <button class="btn" data-action="view" data-val="paper">🏛️ 70M OMR Paper</button>
     <button class="btn" data-action="view" data-val="lab">🧪 30M Lab & Calc</button>
@@ -135,7 +137,8 @@ details summary{cursor:pointer;color:var(--primary);font-weight:700;padding:4px 
       <option value="theme-dark">Dark Mode</option>
     </select>
   </div>
-</header>\n
+</header>
+
 <section id="wwInstallHomeCard" aria-label="Install Wonder World app">
   <div class="ww-install-copy">
     <strong>📲 WONDER WORLD App अपने मोबाइल में Install करें</strong>
@@ -145,7 +148,8 @@ details summary{cursor:pointer;color:var(--primary);font-weight:700;padding:4px 
 </section>
 
 
-<main id="mainView" class="container"></main>\n
+<main id="mainView" class="container"></main>
+
 <section id="quizOverlay">
   <div class="container" style="margin-top:0;">
     <div class="quiz-head">
@@ -1147,5 +1151,6 @@ openQuizStudio("chapter");
   updateInstallButton();
   window.matchMedia('(display-mode: standalone)').addEventListener?.('change', updateInstallButton);
 })();
-</script>\n</body>
+</script>
+</body>
 </html>

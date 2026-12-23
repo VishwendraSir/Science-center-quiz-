@@ -1,10 +1,13 @@
 /* WONDER WORLD Class 10 PWA service worker */
-const CACHE_NAME = 'wonder-world-class10-v13-pwa-1';
+const CACHE_NAME = 'wonder-world-class10-v13-pwa-2';
 const APP_SHELL = [
   './',
   './index.html',
   './wonder_world_class10.html',
-  './manifest.json'
+  './manifest.json',
+  './wonder-world-icon.svg',
+  './wonder-world-icon-192.svg',
+  './wonder-world-icon-512.svg'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -27,8 +30,10 @@ self.addEventListener('fetch', event => {
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req).then(response => {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(req, copy));
+        if (response && response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(req, copy));
+        }
         return response;
       }).catch(async () => {
         const cached = await caches.match(req);
@@ -39,14 +44,14 @@ self.addEventListener('fetch', event => {
   }
   event.respondWith(
     caches.match(req).then(cached => {
-      const network = fetch(req).then(response => {
+      if (cached) return cached;
+      return fetch(req).then(response => {
         if (response && response.ok) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then(cache => cache.put(req, copy));
         }
         return response;
-      }).catch(() => cached);
-      return cached || network;
+      });
     })
   );
 });

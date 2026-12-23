@@ -1,9 +1,23 @@
 {
-  "name": "WONDER WORLD - UP Board Class 10 Science (V13.0)",
-  "short_name": "WW Science 10",
+  "name": "WONDER WORLD - UP Board Class 10 Science",
+  "short_name": "Wonder World 10",
   "start_url": "./wonder_world_class10.html",
   "display": "standalone",
   "background_color": "#f1f5f9",
   "theme_color": "#1d4ed8",
-  "description": "UP Board Class 10 Science Complete 6,500 Bilingual Question Bank, Full-Screen Quiz Studio & 70-Mark OMR Simulator."
+  "description": "Class 10 Science bilingual learning app with quiz, OMR, scorecard and offline support.",
+  "scope": "./",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./wonder-world-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }

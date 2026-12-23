@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="110" fill="#1d4ed8"/>
+<circle cx="256" cy="210" r="118" fill="none" stroke="#fff" stroke-width="18"/>
+<ellipse cx="256" cy="210" rx="48" ry="118" fill="none" stroke="#fff" stroke-width="12"/>
+<path d="M145 160h222M138 210h236M153 260h206" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+<path d="M256 80v260" stroke="#fff" stroke-width="10"/>
+<path d="M150 365h212M180 397h152" stroke="#fde68a" stroke-width="18" stroke-linecap="round"/>
+<text x="256" y="455" font-size="48" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle" fill="#fff">WW 10</text>
+</svg>

@@ -89,7 +89,15 @@ input,select{padding:8px 10px;border-radius:9px;border:1px solid var(--border);b
 details summary{cursor:pointer;color:var(--primary);font-weight:700;padding:4px 0;}
 @media(max-width:640px){.brand{font-size:.95rem;}.btn{padding:7px 9px;font-size:.78rem;}}
 
-</style>
+
+#wwInstallHomeCard{margin:14px auto 18px;max-width:1200px;padding:14px 18px;border-radius:16px;background:linear-gradient(110deg,#1d4ed8,#6d28d9);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 8px 22px rgba(29,78,216,.2)}
+#wwInstallHomeCard .ww-install-copy{display:grid;gap:3px}
+#wwInstallHomeCard .ww-install-copy strong{font-size:1rem;font-weight:900}
+#wwInstallHomeCard .ww-install-copy span{font-size:.86rem;opacity:.94}
+#wwInstallBtn{background:#fff!important;color:#1d4ed8!important;border:2px solid #fff!important;border-radius:12px!important;padding:11px 18px!important;font-weight:900!important;white-space:nowrap;box-shadow:0 3px 12px rgba(0,0,0,.18)}
+#wwInstallBtn[hidden]{display:none!important}
+@media(max-width:620px){#wwInstallHomeCard{margin:10px 10px 16px;display:grid;text-align:center;padding:15px;gap:10px}#wwInstallBtn{width:100%;font-size:1rem!important}}
+\n</style>
 <!-- PWA install and offline support -->
 <style>
 #wwInstallBtn{background:#fff!important;color:#1d4ed8!important;border:2px solid rgba(255,255,255,.75)!important;font-weight:900!important;box-shadow:0 3px 12px rgba(0,0,0,.18)}
@@ -108,7 +116,7 @@ details summary{cursor:pointer;color:var(--primary);font-weight:700;padding:4px 
       <span class="brand-sub">BHARAT LEARNING NETWORK • 6,500 Bilingual Practice Q&As • 2026–27</span>
     </div>
   </div>
-  <div class="nav">\n    <button class="btn" id="wwInstallBtn" type="button" hidden>⬇️ Install App</button><button class="btn active" data-action="view" data-val="chapters">📚 Chapters (13)</button>
+  <div class="nav">\n    <button class="btn active" data-action="view" data-val="chapters">📚 Chapters (13)</button>
     <button class="btn" data-action="openQuiz" data-mode="chapter">🎯 Quiz Studio</button>
     <button class="btn" data-action="view" data-val="paper">🏛️ 70M OMR Paper</button>
     <button class="btn" data-action="view" data-val="lab">🧪 30M Lab & Calc</button>
@@ -127,7 +135,15 @@ details summary{cursor:pointer;color:var(--primary);font-weight:700;padding:4px 
       <option value="theme-dark">Dark Mode</option>
     </select>
   </div>
-</header>
+</header>\n
+<section id="wwInstallHomeCard" aria-label="Install Wonder World app">
+  <div class="ww-install-copy">
+    <strong>📲 WONDER WORLD App अपने मोबाइल में Install करें</strong>
+    <span>एक बार Install करें और Home Screen से सीधे पढ़ाई शुरू करें।</span>
+  </div>
+  <button class="btn" id="wwInstallBtn" type="button">⬇️ Install App</button>
+</section>
+
 
 <main id="mainView" class="container"></main>\n
 <section id="quizOverlay">
@@ -1085,7 +1101,7 @@ openQuizStudio("chapter");
     window.navigator.standalone === true;
   const updateInstallButton = () => {
     if (!installBtn) return;
-    installBtn.hidden = isStandalone() || (!deferredPrompt && !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent));
+    installBtn.hidden = isStandalone();
     installBtn.textContent = isStandalone() ? '✅ App Installed' : '⬇️ Install App';
   };
   window.addEventListener('beforeinstallprompt', (event) => {

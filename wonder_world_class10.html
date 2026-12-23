@@ -1105,8 +1105,11 @@ openQuizStudio("chapter");
     window.navigator.standalone === true;
   const updateInstallButton = () => {
     if (!installBtn) return;
-    installBtn.hidden = isStandalone();
-    installBtn.textContent = isStandalone() ? '✅ App Installed' : '⬇️ Install App';
+    // Keep the control visible: embedded browsers may report standalone mode
+    // even when the student still needs browser-level install guidance.
+    installBtn.hidden = false;
+    installBtn.textContent = isStandalone() ? '✅ App Already Installed' : '⬇️ Install App';
+    installBtn.setAttribute('aria-label', isStandalone() ? 'Wonder World app already installed' : 'Install Wonder World app');
   };
   window.addEventListener('beforeinstallprompt', (event) => {
     event.preventDefault();
@@ -1121,7 +1124,7 @@ openQuizStudio("chapter");
   });
   installBtn?.addEventListener('click', async () => {
     if (isStandalone()) {
-      showHint('App is already running in standalone mode.');
+      showHint('✅ WONDER WORLD पहले से App की तरह खुला है। Home Screen पर इसका icon इस्तेमाल करें।');
       return;
     }
     if (deferredPrompt) {

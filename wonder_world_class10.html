@@ -89,9 +89,16 @@ details summary{cursor:pointer;color:var(--primary);font-weight:700;padding:4px 
 @media(max-width:640px){.brand{font-size:.95rem;}.btn{padding:7px 9px;font-size:.78rem;}}
 
 </style>
+<!-- PWA install and offline support -->
+<style>
+#wwInstallBtn{background:#fff!important;color:#1d4ed8!important;border:2px solid rgba(255,255,255,.75)!important;font-weight:900!important;box-shadow:0 3px 12px rgba(0,0,0,.18)}
+#wwInstallBtn[hidden]{display:none!important}
+#wwInstallHint{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:10001;max-width:calc(100% - 24px);background:#0f172a;color:#fff;padding:11px 15px;border-radius:12px;box-shadow:0 5px 20px #0004;font-size:14px;display:none}
+</style>
+
 </head>
 <body>
-<canvas id="confettiCanvas"></canvas>
+<canvas id="confettiCanvas"></canvas>\n<div id="wwInstallHint" role="status" aria-live="polite"></div>
 
 <header class="topbar">
   <div class="brand">
@@ -100,7 +107,7 @@ details summary{cursor:pointer;color:var(--primary);font-weight:700;padding:4px 
       <span class="brand-sub">BHARAT LEARNING NETWORK • 6,500 Bilingual Practice Q&As • 2026–27</span>
     </div>
   </div>
-  <div class="nav"><button class="btn active" data-action="view" data-val="chapters">📚 Chapters (13)</button>
+  <div class="nav">\n    <button class="btn" id="wwInstallBtn" type="button" hidden>⬇️ Install App</button><button class="btn active" data-action="view" data-val="chapters">📚 Chapters (13)</button>
     <button class="btn" data-action="openQuiz" data-mode="chapter">🎯 Quiz Studio</button>
     <button class="btn" data-action="view" data-val="paper">🏛️ 70M OMR Paper</button>
     <button class="btn" data-action="view" data-val="lab">🧪 30M Lab & Calc</button>
@@ -1058,5 +1065,70 @@ render();
 openQuizStudio("chapter");
 
 </script>
-</body>
+
+<script>
+/* Wonder World Class 10 - Installable PWA */
+(() => {
+  const installBtn = document.getElementById('wwInstallBtn');
+  const hint = document.getElementById('wwInstallHint');
+  let deferredPrompt = null;
+  const showHint = (message) => {
+    if (!hint) return;
+    hint.textContent = message;
+    hint.style.display = 'block';
+    clearTimeout(showHint.timer);
+    showHint.timer = setTimeout(() => { hint.style.display = 'none'; }, 6500);
+  };
+  const isStandalone = () =>
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true;
+  const updateInstallButton = () => {
+    if (!installBtn) return;
+    installBtn.hidden = isStandalone() || (!deferredPrompt && !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent));
+    installBtn.textContent = isStandalone() ? '✅ App Installed' : '⬇️ Install App';
+  };
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    deferredPrompt = event;
+    updateInstallButton();
+    installBtn.hidden = false;
+  });
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    updateInstallButton();
+    showHint('✅ WONDER WORLD App installed successfully!');
+  });
+  installBtn?.addEventListener('click', async () => {
+    if (isStandalone()) {
+      showHint('App is already running in standalone mode.');
+      return;
+    }
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const choice = await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      showHint(choice.outcome === 'accepted' ? '✅ App installation started.' : 'Installation was cancelled. You can install later from browser menu.');
+      updateInstallButton();
+      return;
+    }
+    const ua = navigator.userAgent;
+    if (/Android/i.test(ua)) {
+      showHint('Chrome menu ⋮ खोलें → Add to Home screen / Install app चुनें।');
+    } else if (/iPhone|iPad|iPod/i.test(ua)) {
+      showHint('Safari में Share बटन दबाएँ → Add to Home Screen चुनें।');
+    } else {
+      showHint('अपने browser menu में Install WONDER WORLD / Add to Home Screen चुनें।');
+    }
+  });
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then(() => console.info('WONDER WORLD offline service worker ready'))
+        .catch(err => console.warn('Service worker registration failed:', err));
+    });
+  }
+  updateInstallButton();
+  window.matchMedia('(display-mode: standalone)').addEventListener?.('change', updateInstallButton);
+})();
+</script>\n</body>
 </html>

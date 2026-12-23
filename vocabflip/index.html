@@ -1,1 +1,1695 @@
-<!-- uploaded content encoded in next step -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VocabFlip — English to Hindi Flashcards (Ch-1 to Ch-18)</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+            hindi: ['Noto Sans Devanagari', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* 3D Flip Card Perspective & Transitions */
+    .perspective {
+      perspective: 1200px;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Slide Transitions */
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(48px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-48px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    .slide-right {
+      animation: slideInRight 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .slide-left {
+      animation: slideInLeft 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Hide scrollbar for chapter tabs on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 flex flex-col">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-gradient-to-br from-indigo-600 to-teal-500 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-600 to-teal-600 dark:from-indigo-400 dark:to-teal-400 bg-clip-text text-transparent truncate">
+            VocabFlip
+          </h1>
+          <p class="text-[10px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 truncate">
+            English–Hindi Flashcards • 16 Chapters • 800 Words
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Toggle Front Language -->
+        <button
+          id="toggleLangBtn"
+          type="button"
+          title="Switch Front Side Language"
+          class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-amber-50 text-amber-700 hover:bg-amber-100 dark:bg-amber-500/15 dark:text-amber-300 dark:hover:bg-amber-500/25 border border-amber-200 dark:border-amber-500/30 transition cursor-pointer"
+        >
+          <span id="langModeLabel">EN → HI</span>
+        </button>
+
+        <!-- Shuffle Button -->
+        <button
+          id="shuffleBtn"
+          type="button"
+          title="Shuffle current deck"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold bg-teal-50 text-teal-700 hover:bg-teal-100 dark:bg-teal-500/15 dark:text-teal-300 dark:hover:bg-teal-500/25 border border-teal-200 dark:border-teal-500/30 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+          </svg>
+          <span class="hidden md:inline">Shuffle</span>
+        </button>
+
+        <!-- Reset Button -->
+        <button
+          id="resetBtn"
+          type="button"
+          title="Restart current deck"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 dark:bg-rose-500/15 dark:text-rose-300 dark:hover:bg-rose-500/25 border border-rose-200 dark:border-rose-500/30 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span class="hidden md:inline">Reset</span>
+        </button>
+
+        <!-- Dark/Light Mode Toggle -->
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-label="Toggle Dark Mode"
+          class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 transition cursor-pointer"
+        >
+          <svg id="sunIcon" class="w-4 h-4 sm:w-5 sm:h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Chapter Selector Pills Bar -->
+    <div class="border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/50">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-2">
+        <div id="chapterTabs" class="flex-1 flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          <!-- Tabs injected by JS -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 py-5 sm:py-8 max-w-3xl w-full mx-auto">
+
+    <!-- Progress & Mastery Header -->
+    <div class="w-full mb-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-semibold mb-2">
+        <span id="currentChapterTitle" class="text-indigo-700 dark:text-indigo-300 truncate max-w-[65%]">
+          Ch-1: Cleanliness of the Body Parts
+        </span>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="learnedCounter" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300 tabular-nums">
+            ✓ 0 Mastered
+          </span>
+          <span id="cardCounter" class="text-slate-600 dark:text-slate-400 tabular-nums">
+            1 / 50
+          </span>
+        </div>
+      </div>
+      <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+        <div
+          id="progressBar"
+          class="h-full bg-gradient-to-r from-indigo-500 via-teal-500 to-emerald-500 rounded-full transition-all duration-300 ease-out"
+          style="width: 2%"
+        ></div>
+      </div>
+    </div>
+
+    <!-- 3D Flip Card Wrapper -->
+    <div id="cardStage" class="w-full perspective select-none">
+      <div
+        id="flashcard"
+        class="card-inner w-full min-h-[340px] sm:min-h-[390px] cursor-pointer"
+        role="button"
+        tabindex="0"
+        aria-label="Flashcard. Click or press Space to flip."
+      >
+        <!-- FRONT FACE -->
+        <div class="card-face bg-white dark:bg-slate-900 rounded-3xl shadow-xl shadow-slate-200/70 dark:shadow-black/40 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 flex flex-col justify-between">
+          <!-- Top badges -->
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span id="frontChapterBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">
+                Ch-1
+              </span>
+              <span id="frontNumberBadge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 tabular-nums">
+                #1
+              </span>
+            </div>
+
+            <!-- Learned badge on card -->
+            <button
+              id="learnedFrontBtn"
+              type="button"
+              title="Toggle Learned status"
+              class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold border transition cursor-pointer"
+            >
+              <span id="learnedFrontLabel">Mark Learned</span>
+            </button>
+          </div>
+
+          <!-- Center Word -->
+          <div class="flex-1 flex flex-col items-center justify-center text-center my-4">
+            <p id="frontLangHint" class="text-xs font-semibold uppercase tracking-widest text-teal-600 dark:text-teal-400 mb-3">
+              English Word
+            </p>
+            <h2 id="frontMainText" class="text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight break-words max-w-full">
+              Cleanliness
+            </h2>
+
+            <!-- Audio button -->
+            <button
+              id="speakFrontBtn"
+              type="button"
+              title="Listen to pronunciation"
+              class="mt-6 inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:hover:bg-indigo-500/30 dark:text-indigo-300 transition cursor-pointer shadow-sm"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+              </svg>
+              Listen
+            </button>
+          </div>
+
+          <!-- Bottom flip hint -->
+          <div class="text-center text-xs sm:text-sm font-medium text-slate-400 dark:text-slate-500 flex items-center justify-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Tap or press <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-bold">Space</kbd> to flip
+          </div>
+        </div>
+
+        <!-- BACK FACE -->
+        <div class="card-face card-back bg-gradient-to-br from-indigo-600 via-indigo-700 to-teal-700 dark:from-indigo-900 dark:via-slate-900 dark:to-teal-900 rounded-3xl shadow-xl shadow-indigo-500/20 dark:shadow-black/50 border border-indigo-500/30 p-6 sm:p-8 flex flex-col justify-between text-white">
+          <!-- Top badges -->
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span id="backChapterBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-white/15 backdrop-blur-sm text-indigo-100">
+                Ch-1
+              </span>
+              <span id="backNumberBadge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-white/15 backdrop-blur-sm text-white tabular-nums">
+                #1
+              </span>
+            </div>
+
+            <button
+              id="learnedBackBtn"
+              type="button"
+              title="Toggle Learned status"
+              class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold border transition cursor-pointer"
+            >
+              <span id="learnedBackLabel">Mark Learned</span>
+            </button>
+          </div>
+
+          <!-- Center Meaning -->
+          <div class="flex-1 flex flex-col items-center justify-center text-center my-4">
+            <p id="backLangHint" class="text-xs font-semibold uppercase tracking-widest text-amber-300 mb-3">
+              Hindi Meaning
+            </p>
+            <h2 id="backMainText" class="font-hindi text-4xl sm:text-5xl font-bold text-white leading-snug break-words max-w-full">
+              स्वच्छता
+            </h2>
+
+            <!-- Audio button for back side -->
+            <button
+              id="speakBackBtn"
+              type="button"
+              title="Listen to pronunciation"
+              class="mt-6 inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold bg-white/15 hover:bg-white/25 text-white backdrop-blur-sm border border-white/20 transition cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+              </svg>
+              Listen
+            </button>
+          </div>
+
+          <!-- Bottom hint -->
+          <div class="text-center text-xs sm:text-sm font-medium text-indigo-200/80 flex items-center justify-center gap-1.5">
+            Tap card to flip back
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Controls -->
+    <div class="w-full flex items-center justify-between gap-3 mt-6">
+      <button
+        id="prevBtn"
+        type="button"
+        class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 rounded-2xl font-bold text-sm sm:text-base bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 shadow-sm hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        Previous
+      </button>
+
+      <button
+        id="flipBtn"
+        type="button"
+        class="hidden sm:inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl font-bold text-sm sm:text-base bg-amber-500 hover:bg-amber-600 text-white shadow-md shadow-amber-500/20 active:scale-95 transition cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+        Flip Card
+      </button>
+
+      <button
+        id="nextBtn"
+        type="button"
+        class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 rounded-2xl font-bold text-sm sm:text-base bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-500/25 active:scale-95 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+      >
+        Next
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Subtle Keyboard Hint -->
+    <p class="mt-5 text-xs text-slate-400 dark:text-slate-500 text-center">
+      Tip: Use <kbd class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold">←</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold">→</kbd> arrow keys or swipe left/right to slide cards.
+    </p>
+  </main>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-300"
+  ></div>
+
+  <script>
+    // Complete Vocabulary Data: 16 Chapters × 50 Unique Words = 800 Flashcards
+    const CHAPTERS = [
+      {
+        id: 'ch1',
+        short: 'Ch-1',
+        title: 'Ch-1: Cleanliness of the Body Parts',
+        words: [
+          { num: 1, en: 'Cleanliness', hi: 'स्वच्छता' },
+          { num: 2, en: 'Health', hi: 'स्वास्थ्य' },
+          { num: 3, en: 'Body', hi: 'शरीर' },
+          { num: 4, en: 'Rest', hi: 'आराम' },
+          { num: 5, en: 'Sleep', hi: 'नींद' },
+          { num: 6, en: 'Routine', hi: 'दिनचर्या' },
+          { num: 7, en: 'Wealth', hi: 'धन' },
+          { num: 8, en: 'Properly', hi: 'सही तरीके से' },
+          { num: 9, en: 'Gums', hi: 'मसूड़े' },
+          { num: 10, en: 'Enamel', hi: 'दाँत की ऊपरी परत' },
+          { num: 11, en: 'Vegetables', hi: 'सब्जियाँ' },
+          { num: 12, en: 'Fibrous', hi: 'रेशेदार' },
+          { num: 13, en: 'Germs', hi: 'कीटाणु' },
+          { num: 14, en: 'Bathing', hi: 'स्नान' },
+          { num: 15, en: 'Dust', hi: 'धूल' },
+          { num: 16, en: 'Clean', hi: 'साफ करना' },
+          { num: 17, en: 'Infection', hi: 'संक्रमण' },
+          { num: 18, en: 'Strong', hi: 'मजबूत' },
+          { num: 19, en: 'Active', hi: 'सक्रिय' },
+          { num: 20, en: 'Exercise', hi: 'व्यायाम' },
+          { num: 21, en: 'Delicate', hi: 'नाजुक' },
+          { num: 22, en: 'Bacteria', hi: 'जीवाणु' },
+          { num: 23, en: 'Hygiene', hi: 'साफ-सफाई / स्वास्थ्य विज्ञान' },
+          { num: 24, en: 'Brushing', hi: 'दाँत साफ करना' },
+          { num: 25, en: 'Toothpaste', hi: 'दंतमंजन' },
+          { num: 26, en: 'Toothbrush', hi: 'दाँत साफ करने का ब्रश' },
+          { num: 27, en: 'Cavity', hi: 'दाँत का खोखलापन / कीड़ा' },
+          { num: 28, en: 'Decay', hi: 'सड़न' },
+          { num: 29, en: 'Plaque', hi: 'दाँत पर जमा मैल' },
+          { num: 30, en: 'Tongue', hi: 'जीभ' },
+          { num: 31, en: 'Floss', hi: 'दाँत साफ करने का धागा' },
+          { num: 32, en: 'Soap', hi: 'साबुन' },
+          { num: 33, en: 'Shampoo', hi: 'शैम्पू / बाल धोने का तरल' },
+          { num: 34, en: 'Towel', hi: 'तौलिया' },
+          { num: 35, en: 'Comb', hi: 'कंघी' },
+          { num: 36, en: 'Nails', hi: 'नाखून' },
+          { num: 37, en: 'Trim', hi: 'काटना / संवारना' },
+          { num: 38, en: 'Sweat', hi: 'पसीना' },
+          { num: 39, en: 'Odour', hi: 'दुर्गंध / गंध' },
+          { num: 40, en: 'Skin', hi: 'त्वचा' },
+          { num: 41, en: 'Pores', hi: 'रोमछिद्र' },
+          { num: 42, en: 'Eyesight', hi: 'आँखों की रोशनी' },
+          { num: 43, en: 'Eardrum', hi: 'कान का पर्दा' },
+          { num: 44, en: 'Wax', hi: 'कान का मैल' },
+          { num: 45, en: 'Handkerchief', hi: 'रुमाल' },
+          { num: 46, en: 'Sanitizer', hi: 'रोगाणुनाशक' },
+          { num: 47, en: 'Posture', hi: 'शारीरिक मुद्रा' },
+          { num: 48, en: 'Freshness', hi: 'ताजगी' },
+          { num: 49, en: 'Disease', hi: 'बीमारी / रोग' },
+          { num: 50, en: 'Habit', hi: 'आदत' },
+        ],
+      },
+      {
+        id: 'ch2',
+        short: 'Ch-2',
+        title: 'Ch-2: Tasty Food',
+        words: [
+          { num: 1, en: 'Nutrients', hi: 'पोषक तत्व' },
+          { num: 2, en: 'Fat', hi: 'वसा' },
+          { num: 3, en: 'Minerals', hi: 'खनिज' },
+          { num: 4, en: 'Deficiency', hi: 'कमी' },
+          { num: 5, en: 'Balanced Diet', hi: 'सन्तुलित आहार' },
+          { num: 6, en: 'Energy', hi: 'ऊर्जा' },
+          { num: 7, en: 'Growth', hi: 'वृद्धि' },
+          { num: 8, en: 'Diet', hi: 'आहार' },
+          { num: 9, en: 'Repair', hi: 'मरम्मत' },
+          { num: 10, en: 'Cell', hi: 'कोशिका' },
+          { num: 11, en: 'Protect', hi: 'रक्षा करना' },
+          { num: 12, en: 'Develop', hi: 'विकसित होना' },
+          { num: 13, en: 'Function', hi: 'कार्य' },
+          { num: 14, en: 'Obesity', hi: 'मोटापा' },
+          { num: 15, en: 'Sources', hi: 'स्त्रोत' },
+          { num: 16, en: 'Shortage', hi: 'कमी' },
+          { num: 17, en: 'Tissues', hi: 'ऊतक' },
+          { num: 18, en: 'Organ', hi: 'अंग' },
+          { num: 19, en: 'Unhealthy', hi: 'अस्वस्थ' },
+          { num: 20, en: 'Sensitive', hi: 'संवेदनशील' },
+          { num: 21, en: 'Digestion', hi: 'पाचन' },
+          { num: 22, en: 'Cholesterol', hi: 'रक्त में वसा' },
+          { num: 23, en: 'Carbohydrates', hi: 'कार्बोहाइड्रेट (ऊर्जा दाता)' },
+          { num: 24, en: 'Proteins', hi: 'प्रोटीन (शरीर निर्माता)' },
+          { num: 25, en: 'Vitamins', hi: 'विटामिन' },
+          { num: 26, en: 'Roughage', hi: 'रूक्षांश / मोटा रेशा' },
+          { num: 27, en: 'Starch', hi: 'स्टार्च / मांड' },
+          { num: 28, en: 'Sugar', hi: 'चीनी / शर्करा' },
+          { num: 29, en: 'Pulses', hi: 'दालें' },
+          { num: 30, en: 'Cereals', hi: 'अनाज' },
+          { num: 31, en: 'Dairy', hi: 'दुग्ध उत्पाद' },
+          { num: 32, en: 'Spices', hi: 'मसाले' },
+          { num: 33, en: 'Flavour', hi: 'स्वाद / सुगंध' },
+          { num: 34, en: 'Nutrition', hi: 'पोषण' },
+          { num: 35, en: 'Malnutrition', hi: 'कुपोषण' },
+          { num: 36, en: 'Anaemia', hi: 'रक्त की कमी' },
+          { num: 37, en: 'Scurvy', hi: 'स्कर्वी (मसूड़ों का रोग)' },
+          { num: 38, en: 'Rickets', hi: 'सूखा रोग' },
+          { num: 39, en: 'Goitre', hi: 'घेंघा रोग' },
+          { num: 40, en: 'Night blindness', hi: 'रतौंधी' },
+          { num: 41, en: 'Calcium', hi: 'कैल्शियम' },
+          { num: 42, en: 'Iron', hi: 'लौह तत्व' },
+          { num: 43, en: 'Iodine', hi: 'आयोडीन' },
+          { num: 44, en: 'Preservation', hi: 'संरक्षण' },
+          { num: 45, en: 'Boiling', hi: 'उबालना' },
+          { num: 46, en: 'Freezing', hi: 'जमाना' },
+          { num: 47, en: 'Canning', hi: 'डिब्बाबंदी' },
+          { num: 48, en: 'Pickling', hi: 'अचार बनाना' },
+          { num: 49, en: 'Junk food', hi: 'जंक फूड (हानिकारक भोजन)' },
+          { num: 50, en: 'Appetite', hi: 'भूख' },
+        ],
+      },
+      {
+        id: 'ch3',
+        short: 'Ch-3',
+        title: 'Ch-3: Eating Together Family',
+        words: [
+          { num: 1, en: 'Together', hi: 'साथ-साथ' },
+          { num: 2, en: 'Bond', hi: 'रिश्ता' },
+          { num: 3, en: 'Oneness', hi: 'एकता' },
+          { num: 4, en: 'Experience', hi: 'अनुभव' },
+          { num: 5, en: 'Thoughts', hi: 'विचार' },
+          { num: 6, en: 'Proper meal', hi: 'पूरा भोजन' },
+          { num: 7, en: 'Provide', hi: 'उपलब्ध करना' },
+          { num: 8, en: 'High Court', hi: 'उच्च न्यायालय' },
+          { num: 9, en: 'Order', hi: 'आदेश' },
+          { num: 10, en: 'Occasions', hi: 'अवसर / त्यौहार' },
+          { num: 11, en: 'Festival', hi: 'त्यौहार' },
+          { num: 12, en: 'Relatives', hi: 'रिश्तेदार' },
+          { num: 13, en: 'Special dishes', hi: 'विशेष भोजन' },
+          { num: 14, en: 'Vessels', hi: 'बर्तन' },
+          { num: 15, en: 'Crockery', hi: 'बर्तन (प्याली / प्लेट)' },
+          { num: 16, en: 'Community', hi: 'समुदाय' },
+          { num: 17, en: 'Common kitchen', hi: 'सामुदायिक रसोई' },
+          { num: 18, en: 'Supervise', hi: 'निगरानी करना' },
+          { num: 19, en: 'Supervisor', hi: 'निगरानी करने वाला' },
+          { num: 20, en: 'Wind', hi: 'हवा' },
+          { num: 21, en: 'Midday Meal', hi: 'मध्यान्ह (दोपहर का भोजन)' },
+          { num: 22, en: 'Supreme Court', hi: 'सर्वोच्च न्यायालय' },
+          { num: 23, en: 'Family', hi: 'परिवार' },
+          { num: 24, en: 'Feast', hi: 'दावत / भोज' },
+          { num: 25, en: 'Langar', hi: 'लंगर (सामुदायिक भोजन)' },
+          { num: 26, en: 'Bhandara', hi: 'भंडारा' },
+          { num: 27, en: 'Gurudwara', hi: 'गुरुद्वारा' },
+          { num: 28, en: 'Temple', hi: 'मंदिर' },
+          { num: 29, en: 'Prasad', hi: 'प्रसाद' },
+          { num: 30, en: 'Hostel', hi: 'छात्रावास' },
+          { num: 31, en: 'Mess', hi: 'भोजनालय' },
+          { num: 32, en: 'Caterer', hi: 'खान-पान प्रबंधक' },
+          { num: 33, en: 'Buffet', hi: 'बुफे (स्वयं परोसकर खाना)' },
+          { num: 34, en: 'Wedding', hi: 'विवाह / शादी' },
+          { num: 35, en: 'Invitation', hi: 'निमंत्रण' },
+          { num: 36, en: 'Guest', hi: 'अतिथि / मेहमान' },
+          { num: 37, en: 'Host', hi: 'मेजबान' },
+          { num: 38, en: 'Sharing', hi: 'बाँटना / साझा करना' },
+          { num: 39, en: 'Caring', hi: 'देखभाल करना' },
+          { num: 40, en: 'Equality', hi: 'समानता' },
+          { num: 41, en: 'Harmony', hi: 'सद्भाव / मेलजोल' },
+          { num: 42, en: 'Unity', hi: 'एकता' },
+          { num: 43, en: 'Celebration', hi: 'उत्सव / समारोह' },
+          { num: 44, en: 'Utensils', hi: 'बर्तन / औजार' },
+          { num: 45, en: 'Serve', hi: 'परोसना' },
+          { num: 46, en: 'Manners', hi: 'शिष्टाचार' },
+          { num: 47, en: 'Respect', hi: 'सम्मान / आदर' },
+          { num: 48, en: 'Tradition', hi: 'परंपरा' },
+          { num: 49, en: 'Gather', hi: 'इकट्ठा होना' },
+          { num: 50, en: 'Nourish', hi: 'पोषण देना' },
+        ],
+      },
+      {
+        id: 'ch4',
+        short: 'Ch-4',
+        title: 'Ch-4: Reproduction in Plants',
+        words: [
+          { num: 1, en: 'Reproduction', hi: 'प्रजनन' },
+          { num: 2, en: 'Ability', hi: 'क्षमता' },
+          { num: 3, en: 'Seed', hi: 'बीज' },
+          { num: 4, en: 'Stem', hi: 'तना' },
+          { num: 5, en: 'Root', hi: 'जड़' },
+          { num: 6, en: 'Spores', hi: 'बीजाणु' },
+          { num: 7, en: 'Petals', hi: 'फूल की पंखुड़ियाँ' },
+          { num: 8, en: 'Leaf', hi: 'पत्ती' },
+          { num: 9, en: 'Bud', hi: 'कली' },
+          { num: 10, en: 'Photosynthesis', hi: 'प्रकाश संश्लेषण' },
+          { num: 11, en: 'Shelter', hi: 'आश्रय' },
+          { num: 12, en: 'Consumer', hi: 'उपभोक्ता' },
+          { num: 13, en: 'Producer', hi: 'उत्पादक' },
+          { num: 14, en: 'Insect', hi: 'कीड़े' },
+          { num: 15, en: 'Hooks', hi: 'कांटे' },
+          { num: 16, en: 'Explosion', hi: 'फटना' },
+          { num: 17, en: 'Float', hi: 'तैरना' },
+          { num: 18, en: 'Grow', hi: 'बढ़ना' },
+          { num: 19, en: 'Shrink', hi: 'सिकुड़ना' },
+          { num: 20, en: 'Fall off', hi: 'गिर जाना' },
+          { num: 21, en: 'Scatter', hi: 'बिखेरना' },
+          { num: 22, en: 'Develop', hi: 'विकसित होना' },
+          { num: 23, en: 'Germination', hi: 'अंकुरण' },
+          { num: 24, en: 'Seedling', hi: 'नन्हा पौधा / अंकुर' },
+          { num: 25, en: 'Embryo', hi: 'भ्रूण' },
+          { num: 26, en: 'Cotyledon', hi: 'बीजपत्र' },
+          { num: 27, en: 'Seed coat', hi: 'बीज आवरण' },
+          { num: 28, en: 'Dispersal', hi: 'प्रकीर्णन / फैलाव' },
+          { num: 29, en: 'Pollination', hi: 'परागण' },
+          { num: 30, en: 'Pollen', hi: 'परागकण' },
+          { num: 31, en: 'Stamen', hi: 'पुंकेसर' },
+          { num: 32, en: 'Pistil', hi: 'स्त्रीकेसर' },
+          { num: 33, en: 'Ovary', hi: 'अंडाशय' },
+          { num: 34, en: 'Sepal', hi: 'बाह्यदल' },
+          { num: 35, en: 'Nectar', hi: 'मकरंद / फूलों का रस' },
+          { num: 36, en: 'Vegetative', hi: 'कायिक / वनस्पति संबंधी' },
+          { num: 37, en: 'Cutting', hi: 'कलम लगाना' },
+          { num: 38, en: 'Grafting', hi: 'ग्राफ्टिंग / पैबंद लगाना' },
+          { num: 39, en: 'Layering', hi: 'दाब कलम' },
+          { num: 40, en: 'Tuber', hi: 'कंद' },
+          { num: 41, en: 'Bulb', hi: 'शल्ककंद' },
+          { num: 42, en: 'Fern', hi: 'फर्न (बीजाणु पौधा)' },
+          { num: 43, en: 'Moss', hi: 'काई' },
+          { num: 44, en: 'Fungus', hi: 'कवक / फफूंद' },
+          { num: 45, en: 'Monocot', hi: 'एकबीजपत्री' },
+          { num: 46, en: 'Dicot', hi: 'द्विबीजपत्री' },
+          { num: 47, en: 'Crops', hi: 'फसलें' },
+          { num: 48, en: 'Kharif', hi: 'खरीफ फसल' },
+          { num: 49, en: 'Rabi', hi: 'रबी फसल' },
+          { num: 50, en: 'Harvest', hi: 'कटाई / उपज' },
+        ],
+      },
+      {
+        id: 'ch5',
+        short: 'Ch-5',
+        title: 'Ch-5: Plant and Animals',
+        words: [
+          { num: 1, en: 'Herbivores', hi: 'शाकाहारी' },
+          { num: 2, en: 'Carnivores', hi: 'मांसाहारी' },
+          { num: 3, en: 'Omnivores', hi: 'सर्वाहारी' },
+          { num: 4, en: 'Photosynthesis', hi: 'प्रकाश संश्लेषण' },
+          { num: 5, en: 'Disperse', hi: 'फैलाना' },
+          { num: 6, en: 'Seeds', hi: 'बीज' },
+          { num: 7, en: 'Hooks', hi: 'कांटे' },
+          { num: 8, en: 'Insect', hi: 'कीड़े' },
+          { num: 9, en: 'Timber', hi: 'इमारती लकड़ी' },
+          { num: 10, en: 'Medicine', hi: 'दवाइयाँ' },
+          { num: 11, en: 'Floods', hi: 'बाढ़' },
+          { num: 12, en: 'Soil', hi: 'मिट्टी' },
+          { num: 13, en: 'Protection', hi: 'सुरक्षा' },
+          { num: 14, en: 'Pollution', hi: 'प्रदूषण' },
+          { num: 15, en: 'Poaching', hi: 'अवैध शिकार' },
+          { num: 16, en: 'Wildlife', hi: 'वन्यजीव' },
+          { num: 17, en: 'Habitat', hi: 'आवास' },
+          { num: 18, en: 'Forest', hi: 'जंगल' },
+          { num: 19, en: 'Industries', hi: 'उद्योग' },
+          { num: 20, en: 'Martyrs', hi: 'शहीद' },
+          { num: 21, en: 'Hoist', hi: 'फहराना' },
+          { num: 22, en: 'National', hi: 'राष्ट्रीय' },
+          { num: 23, en: 'Ecosystem', hi: 'पारिस्थितिकी तंत्र' },
+          { num: 24, en: 'Food chain', hi: 'खाद्य श्रृंखला' },
+          { num: 25, en: 'Food web', hi: 'खाद्य जाल' },
+          { num: 26, en: 'Decomposer', hi: 'अपघटक' },
+          { num: 27, en: 'Scavenger', hi: 'अपमार्जक' },
+          { num: 28, en: 'Predator', hi: 'शिकारी' },
+          { num: 29, en: 'Prey', hi: 'शिकार' },
+          { num: 30, en: 'Parasite', hi: 'परजीवी' },
+          { num: 31, en: 'Host', hi: 'परपोषी' },
+          { num: 32, en: 'Symbiosis', hi: 'सहजीवन' },
+          { num: 33, en: 'Adaptation', hi: 'अनुकूलन' },
+          { num: 34, en: 'Camouflage', hi: 'छलावरण / रंग बदलना' },
+          { num: 35, en: 'Hibernation', hi: 'शीतनिद्रा' },
+          { num: 36, en: 'Migration', hi: 'प्रवास' },
+          { num: 37, en: 'Aquatic', hi: 'जलीय' },
+          { num: 38, en: 'Terrestrial', hi: 'स्थलीय' },
+          { num: 39, en: 'Amphibian', hi: 'उभयचर' },
+          { num: 40, en: 'Mammal', hi: 'स्तनधारी' },
+          { num: 41, en: 'Reptile', hi: 'सरीसृप' },
+          { num: 42, en: 'Biodiversity', hi: 'जैव विविधता' },
+          { num: 43, en: 'Endangered', hi: 'लुप्तप्राय / संकटग्रस्त' },
+          { num: 44, en: 'Extinct', hi: 'विलुप्त' },
+          { num: 45, en: 'Sanctuary', hi: 'अभयारण्य' },
+          { num: 46, en: 'National Park', hi: 'राष्ट्रीय उद्यान' },
+          { num: 47, en: 'Oxygen', hi: 'ऑक्सीजन / प्राणवायु' },
+          { num: 48, en: 'Chlorophyll', hi: 'पर्णहरित' },
+          { num: 49, en: 'Stomata', hi: 'रंध्र' },
+          { num: 50, en: 'Interdependence', hi: 'परस्पर निर्भरता' },
+        ],
+      },
+      {
+        id: 'ch6',
+        short: 'Ch-6',
+        title: 'Ch-6: Special Celebration',
+        words: [
+          { num: 1, en: 'Celebration', hi: 'उत्सव' },
+          { num: 2, en: 'Special', hi: 'विशेष' },
+          { num: 3, en: 'Memorable', hi: 'यादगार' },
+          { num: 4, en: 'International', hi: 'अंतर्राष्ट्रीय' },
+          { num: 5, en: 'Patriotic', hi: 'देशभक्ति पूर्ण' },
+          { num: 6, en: 'Rule', hi: 'शासन' },
+          { num: 7, en: 'British Rule', hi: 'ब्रिटिश शासन' },
+          { num: 8, en: 'Sacrifice', hi: 'बलिदान' },
+          { num: 9, en: 'National Flag', hi: 'राष्ट्रीय ध्वज' },
+          { num: 10, en: 'Unfurled', hi: 'फैलाया गया' },
+          { num: 11, en: 'Distribute', hi: 'बाँटना' },
+          { num: 12, en: 'Republic', hi: 'गणतन्त्र' },
+          { num: 13, en: 'Parade', hi: 'परेड' },
+          { num: 14, en: 'Salute', hi: 'सलामी' },
+          { num: 15, en: 'Defence force', hi: 'रक्षाबल' },
+          { num: 16, en: 'Cultural', hi: 'सांस्कृतिक' },
+          { num: 17, en: 'Troops', hi: 'सैनिक दल' },
+          { num: 18, en: 'Honour', hi: 'सम्मान' },
+          { num: 19, en: 'Bravery', hi: 'वीरता' },
+          { num: 20, en: 'Efforts', hi: 'प्रयास' },
+          { num: 21, en: 'Responsible', hi: 'जिम्मेदारी' },
+          { num: 22, en: 'Environment', hi: 'पर्यावरण' },
+          { num: 23, en: 'Awareness', hi: 'जागरूकता' },
+          { num: 24, en: 'Independence', hi: 'स्वतंत्रता / आज़ादी' },
+          { num: 25, en: 'Constitution', hi: 'संविधान' },
+          { num: 26, en: 'Freedom', hi: 'आज़ादी' },
+          { num: 27, en: 'Freedom fighter', hi: 'स्वतंत्रता सेनानी' },
+          { num: 28, en: 'National Anthem', hi: 'राष्ट्रगान' },
+          { num: 29, en: 'National Song', hi: 'राष्ट्रीय गीत' },
+          { num: 30, en: 'Tricolour', hi: 'तिरंगा' },
+          { num: 31, en: 'Saffron', hi: 'केसरिया' },
+          { num: 32, en: 'Courage', hi: 'साहस' },
+          { num: 33, en: 'Peace', hi: 'शांति' },
+          { num: 34, en: 'Prosperity', hi: 'समृद्धि' },
+          { num: 35, en: 'Tableau', hi: 'झाँकी' },
+          { num: 36, en: 'Red Fort', hi: 'लाल किला' },
+          { num: 37, en: 'President', hi: 'राष्ट्रपति' },
+          { num: 38, en: 'Prime Minister', hi: 'प्रधानमंत्री' },
+          { num: 39, en: 'Citizens', hi: 'नागरिक' },
+          { num: 40, en: 'Unity', hi: 'एकता' },
+          { num: 41, en: 'Harmony', hi: 'सद्भाव' },
+          { num: 42, en: 'Tribute', hi: 'श्रद्धांजलि' },
+          { num: 43, en: 'Non-violence', hi: 'अहिंसा' },
+          { num: 44, en: 'Truth', hi: 'सत्य' },
+          { num: 45, en: 'Harvest festival', hi: 'फसल उत्सव' },
+          { num: 46, en: 'Procession', hi: 'जुलूस / शोभायात्रा' },
+          { num: 47, en: 'Decoration', hi: 'सजावट' },
+          { num: 48, en: 'Joyful', hi: 'आनंदमय' },
+          { num: 49, en: 'Ceremony', hi: 'समारोह' },
+          { num: 50, en: 'Earth Day', hi: 'पृथ्वी दिवस' },
+        ],
+      },
+      {
+        id: 'ch7',
+        short: 'Ch-7',
+        title: 'Ch-7: Games and Sports',
+        words: [
+          { num: 1, en: 'Activity', hi: 'गतिविधि' },
+          { num: 2, en: 'Pleasure', hi: 'आनंद' },
+          { num: 3, en: 'Excitement', hi: 'उत्साह' },
+          { num: 4, en: 'Physical', hi: 'शारीरिक' },
+          { num: 5, en: 'Mental', hi: 'मानसिक' },
+          { num: 6, en: 'Social', hi: 'सामाजिक' },
+          { num: 7, en: 'Competition', hi: 'प्रतियोगिता' },
+          { num: 8, en: 'Environment', hi: 'पर्यावरण' },
+          { num: 9, en: 'Communication', hi: 'संचार' },
+          { num: 10, en: 'Rules', hi: 'नियम' },
+          { num: 11, en: 'Individual', hi: 'व्यक्तिगत' },
+          { num: 12, en: 'Cooperation', hi: 'सहयोग' },
+          { num: 13, en: 'Cycling', hi: 'साइकिल चलाना' },
+          { num: 14, en: 'Players', hi: 'खिलाड़ी' },
+          { num: 15, en: 'Referee', hi: 'निर्णायक' },
+          { num: 16, en: 'Regulations', hi: 'नियम' },
+          { num: 17, en: 'Team work', hi: 'सामूहिक कार्य' },
+          { num: 18, en: 'Coordination', hi: 'तालमेल' },
+          { num: 19, en: 'Team spirit', hi: 'टीम भावना' },
+          { num: 20, en: 'Selflessness', hi: 'निःस्वार्थ' },
+          { num: 21, en: 'Olympic', hi: 'ओलम्पिक' },
+          { num: 22, en: 'Medal', hi: 'पदक' },
+          { num: 23, en: 'Strength', hi: 'शक्ति' },
+          { num: 24, en: 'Sportsmanship', hi: 'खेल भावना' },
+          { num: 25, en: 'Discipline', hi: 'अनुशासन' },
+          { num: 26, en: 'Stamina', hi: 'सहनशक्ति / दमखम' },
+          { num: 27, en: 'Fitness', hi: 'तंदुरुस्ती' },
+          { num: 28, en: 'Indoor', hi: 'भीतर खेले जाने वाले' },
+          { num: 29, en: 'Outdoor', hi: 'बाहर खेले जाने वाले' },
+          { num: 30, en: 'Tournament', hi: 'प्रतियोगिता श्रृंखला' },
+          { num: 31, en: 'Trophy', hi: 'विजय चिन्ह' },
+          { num: 32, en: 'Coach', hi: 'प्रशिक्षक' },
+          { num: 33, en: 'Captain', hi: 'कप्तान' },
+          { num: 34, en: 'Umpire', hi: 'निर्णायक / अंपायर' },
+          { num: 35, en: 'Victory', hi: 'जीत / विजय' },
+          { num: 36, en: 'Defeat', hi: 'हार / पराजय' },
+          { num: 37, en: 'Fair play', hi: 'निष्पक्ष खेल' },
+          { num: 38, en: 'Foul', hi: 'गलत खेल' },
+          { num: 39, en: 'Penalty', hi: 'दंड' },
+          { num: 40, en: 'Score', hi: 'अंक' },
+          { num: 41, en: 'Opponent', hi: 'प्रतिद्वंद्वी' },
+          { num: 42, en: 'Athlete', hi: 'धावक / खिलाड़ी' },
+          { num: 43, en: 'Athletics', hi: 'खेलकूद' },
+          { num: 44, en: 'Martial art', hi: 'युद्ध कला' },
+          { num: 45, en: 'Archery', hi: 'तीरंदाजी' },
+          { num: 46, en: 'Gymnastics', hi: 'व्यायाम कला' },
+          { num: 47, en: 'Swimming', hi: 'तैराकी' },
+          { num: 48, en: 'Badminton', hi: 'बैडमिंटन' },
+          { num: 49, en: 'Kabaddi', hi: 'कबड्डी' },
+          { num: 50, en: 'Recreation', hi: 'मनोरंजन' },
+        ],
+      },
+      {
+        id: 'ch10',
+        short: 'Ch-10',
+        title: 'Ch-10: Soil',
+        words: [
+          { num: 1, en: 'Soil', hi: 'मिट्टी' },
+          { num: 2, en: 'Fertile', hi: 'उपजाऊ' },
+          { num: 3, en: 'Erosion', hi: 'कटाव' },
+          { num: 4, en: 'Clay', hi: 'चिकनी मिट्टी' },
+          { num: 5, en: 'Loamy soil', hi: 'दोमट मिट्टी' },
+          { num: 6, en: 'Crop', hi: 'फसल' },
+          { num: 7, en: 'Irrigation', hi: 'सिंचाई' },
+          { num: 8, en: 'Ploughing', hi: 'जोतना' },
+          { num: 9, en: 'Manure', hi: 'खाद' },
+          { num: 10, en: 'Minerals', hi: 'खनिज' },
+          { num: 11, en: 'Terrace farming', hi: 'सीढ़ीदार खेती' },
+          { num: 12, en: 'Moisture', hi: 'नमी' },
+          { num: 13, en: 'Drought', hi: 'सूखा' },
+          { num: 14, en: 'Flood', hi: 'बाढ़' },
+          { num: 15, en: 'Matter', hi: 'पदार्थ' },
+          { num: 16, en: 'Desert soil', hi: 'मरुस्थलीय मिट्टी' },
+          { num: 17, en: 'Black soil', hi: 'काली मिट्टी' },
+          { num: 18, en: 'Alluvial', hi: 'जलोढ़ मिट्टी' },
+          { num: 19, en: 'Top soil', hi: 'सबसे ऊपर की परत' },
+          { num: 20, en: 'Soil profile', hi: 'मिट्टी की परत' },
+          { num: 21, en: 'Weathering', hi: 'चट्टानों का टूटना' },
+          { num: 22, en: 'Deforestation', hi: 'वनों की कटाई' },
+          { num: 23, en: 'Humus', hi: 'जीवांश / खाद मिट्टी' },
+          { num: 24, en: 'Subsoil', hi: 'उप-मृदा' },
+          { num: 25, en: 'Bedrock', hi: 'आधार चट्टान' },
+          { num: 26, en: 'Sandy soil', hi: 'बलुई मिट्टी' },
+          { num: 27, en: 'Red soil', hi: 'लाल मिट्टी' },
+          { num: 28, en: 'Mountain soil', hi: 'पर्वतीय मिट्टी' },
+          { num: 29, en: 'Gravel', hi: 'बजरी / कंकड़' },
+          { num: 30, en: 'Silt', hi: 'गाद / बारीक रेत' },
+          { num: 31, en: 'Porous', hi: 'छिद्रयुक्त' },
+          { num: 32, en: 'Percolation', hi: 'रिसन / नीचे टपकना' },
+          { num: 33, en: 'Conservation', hi: 'संरक्षण' },
+          { num: 34, en: 'Afforestation', hi: 'वृक्षारोपण' },
+          { num: 35, en: 'Overgrazing', hi: 'अत्यधिक चराई' },
+          { num: 36, en: 'Embankment', hi: 'तटबंध / बाँध' },
+          { num: 37, en: 'Fertilizer', hi: 'उर्वरक' },
+          { num: 38, en: 'Compost', hi: 'जैविक खाद' },
+          { num: 39, en: 'Organic', hi: 'जैविक' },
+          { num: 40, en: 'Inorganic', hi: 'अजैविक' },
+          { num: 41, en: 'Rock', hi: 'चट्टान' },
+          { num: 42, en: 'Pebble', hi: 'कंकड़' },
+          { num: 43, en: 'Particles', hi: 'कण' },
+          { num: 44, en: 'Texture', hi: 'बनावट' },
+          { num: 45, en: 'Drainage', hi: 'जल निकासी' },
+          { num: 46, en: 'Crop rotation', hi: 'फसल चक्र' },
+          { num: 47, en: 'Microbe', hi: 'सूक्ष्मजीव' },
+          { num: 48, en: 'Barren', hi: 'बंजर' },
+          { num: 49, en: 'Vegetation', hi: 'वनस्पति' },
+          { num: 50, en: 'Layer', hi: 'परत' },
+        ],
+      },
+      {
+        id: 'ch11',
+        short: 'Ch-11',
+        title: 'Ch-11: Light and Shadow',
+        words: [
+          { num: 1, en: 'Light', hi: 'प्रकाश' },
+          { num: 2, en: 'Sunlight', hi: 'सूर्य का प्रकाश' },
+          { num: 3, en: 'Shadow', hi: 'परछाई' },
+          { num: 4, en: 'Solar eclipse', hi: 'सूर्य ग्रहण' },
+          { num: 5, en: 'Lunar eclipse', hi: 'चन्द्र ग्रहण' },
+          { num: 6, en: 'Candle', hi: 'मोमबत्ती' },
+          { num: 7, en: 'Thing', hi: 'वस्तु' },
+          { num: 8, en: 'Source', hi: 'स्त्रोत' },
+          { num: 9, en: 'Object', hi: 'वस्तु' },
+          { num: 10, en: 'Brightly', hi: 'चमकदार' },
+          { num: 11, en: 'Straight line', hi: 'सीधी रेखा' },
+          { num: 12, en: 'Opaque', hi: 'अपारदर्शक' },
+          { num: 13, en: 'Path', hi: 'रास्ता' },
+          { num: 14, en: 'Material', hi: 'वस्तु / पदार्थ' },
+          { num: 15, en: 'Transparent', hi: 'पारदर्शक' },
+          { num: 16, en: 'Between', hi: 'बीच में' },
+          { num: 17, en: 'Block', hi: 'रोकना' },
+          { num: 18, en: 'A few', hi: 'कुछ' },
+          { num: 19, en: 'Sunglasses', hi: 'धूप का चश्मा' },
+          { num: 20, en: 'Translucent', hi: 'अर्द्ध पारदर्शक' },
+          { num: 21, en: 'Luminous', hi: 'दीप्त / चमकने वाला' },
+          { num: 22, en: 'Non-luminous', hi: 'अदीप्त / न चमकने वाला' },
+          { num: 23, en: 'Reflection', hi: 'परावर्तन' },
+          { num: 24, en: 'Refraction', hi: 'अपवर्तन' },
+          { num: 25, en: 'Ray', hi: 'किरण' },
+          { num: 26, en: 'Beam', hi: 'किरण पुंज' },
+          { num: 27, en: 'Mirror', hi: 'दर्पण / आईना' },
+          { num: 28, en: 'Lens', hi: 'लेंस / ताल' },
+          { num: 29, en: 'Prism', hi: 'प्रिज्म' },
+          { num: 30, en: 'Spectrum', hi: 'वर्णक्रम / रंग पट्टी' },
+          { num: 31, en: 'Rainbow', hi: 'इंद्रधनुष' },
+          { num: 32, en: 'Umbra', hi: 'प्रच्छाया (गहरी छाया)' },
+          { num: 33, en: 'Penumbra', hi: 'उपच्छाया (हल्की छाया)' },
+          { num: 34, en: 'Darkness', hi: 'अंधेरा' },
+          { num: 35, en: 'Glow', hi: 'चमक / दमक' },
+          { num: 36, en: 'Flashlight', hi: 'टॉर्च' },
+          { num: 37, en: 'Lamp', hi: 'दीपक / लैम्प' },
+          { num: 38, en: 'Bulb', hi: 'बल्ब' },
+          { num: 39, en: 'Firefly', hi: 'जुगनू' },
+          { num: 40, en: 'Star', hi: 'तारा' },
+          { num: 41, en: 'Moon', hi: 'चन्द्रमा' },
+          { num: 42, en: 'Image', hi: 'प्रतिबिम्ब' },
+          { num: 43, en: 'Inverted', hi: 'उल्टा' },
+          { num: 44, en: 'Screen', hi: 'पर्दा' },
+          { num: 45, en: 'Distance', hi: 'दूरी' },
+          { num: 46, en: 'Position', hi: 'स्थिति' },
+          { num: 47, en: 'Angle', hi: 'कोण' },
+          { num: 48, en: 'Brightness', hi: 'चमक / तीव्रता' },
+          { num: 49, en: 'Dim', hi: 'धुंधला / मद्धम' },
+          { num: 50, en: 'Vision', hi: 'दृष्टि' },
+        ],
+      },
+      {
+        id: 'ch12',
+        short: 'Ch-12',
+        title: 'Ch-12: Our Green Environment',
+        words: [
+          { num: 1, en: 'Environment', hi: 'पर्यावरण' },
+          { num: 2, en: 'Green house', hi: 'हरित गृह' },
+          { num: 3, en: 'Global warming', hi: 'वैश्विक तापमान वृद्धि' },
+          { num: 4, en: 'Conservation', hi: 'संरक्षण' },
+          { num: 5, en: 'Habitat', hi: 'प्राकृतिक आवास' },
+          { num: 6, en: 'Afforestation', hi: 'वृक्षारोपण' },
+          { num: 7, en: 'Pollution', hi: 'प्रदूषण' },
+          { num: 8, en: 'Atmosphere', hi: 'वायुमण्डल' },
+          { num: 9, en: 'Methane', hi: 'मिथेन' },
+          { num: 10, en: 'Water vapour', hi: 'जलवाष्प' },
+          { num: 11, en: 'Steam', hi: 'भाप' },
+          { num: 12, en: 'Temperature', hi: 'तापमान' },
+          { num: 13, en: 'Surface', hi: 'सतह' },
+          { num: 14, en: 'Absorb', hi: 'अवशोषित' },
+          { num: 15, en: 'Release', hi: 'मुक्त करना' },
+          { num: 16, en: 'Heat', hi: 'गर्मी' },
+          { num: 17, en: 'Shelter', hi: 'आश्रय' },
+          { num: 18, en: 'Wildlife', hi: 'वन्य जीव' },
+          { num: 19, en: 'Endangered', hi: 'संकट ग्रस्त' },
+          { num: 20, en: 'Poaching', hi: 'अवैध शिकार' },
+          { num: 21, en: 'Rhinoceros', hi: 'गैंडा' },
+          { num: 22, en: 'Prey', hi: 'शिकार' },
+          { num: 23, en: 'Ecology', hi: 'पारिस्थितिकी' },
+          { num: 24, en: 'Ozone', hi: 'ओजोन परत' },
+          { num: 25, en: 'Carbon dioxide', hi: 'कार्बन डाइऑक्साइड' },
+          { num: 26, en: 'Climate', hi: 'जलवायु' },
+          { num: 27, en: 'Weather', hi: 'मौसम' },
+          { num: 28, en: 'Recycle', hi: 'पुनर्चक्रण' },
+          { num: 29, en: 'Reuse', hi: 'पुनः उपयोग' },
+          { num: 30, en: 'Reduce', hi: 'कम करना' },
+          { num: 31, en: 'Biodegradable', hi: 'जैव निम्नीकरणीय' },
+          { num: 32, en: 'Non-biodegradable', hi: 'अजैव निम्नीकरणीय' },
+          { num: 33, en: 'Sustainable', hi: 'टिकाऊ / सतत' },
+          { num: 34, en: 'Deforestation', hi: 'वनों की कटाई' },
+          { num: 35, en: 'Reforestation', hi: 'पुनर्वनीकरण' },
+          { num: 36, en: 'Greenery', hi: 'हरियाली' },
+          { num: 37, en: 'Sapling', hi: 'नन्हा पौधा' },
+          { num: 38, en: 'Canopy', hi: 'वितान / छतरी' },
+          { num: 39, en: 'Glacier', hi: 'हिमनद / ग्लेशियर' },
+          { num: 40, en: 'Melting', hi: 'पिघलना' },
+          { num: 41, en: 'Sea level', hi: 'समुद्र तल' },
+          { num: 42, en: 'Emissions', hi: 'उत्सर्जन' },
+          { num: 43, en: 'Solar energy', hi: 'सौर ऊर्जा' },
+          { num: 44, en: 'Wind energy', hi: 'पवन ऊर्जा' },
+          { num: 45, en: 'Renewable', hi: 'नवीकरणीय' },
+          { num: 46, en: 'Eco-friendly', hi: 'पर्यावरण अनुकूल' },
+          { num: 47, en: 'Waste', hi: 'कचरा / अपशिष्ट' },
+          { num: 48, en: 'Garbage', hi: 'कूड़ा' },
+          { num: 49, en: 'Cleanliness', hi: 'स्वच्छता' },
+          { num: 50, en: 'Awareness', hi: 'जागरूकता' },
+        ],
+      },
+      {
+        id: 'ch13',
+        short: 'Ch-13',
+        title: 'Ch-13: Natural Calamities',
+        words: [
+          { num: 1, en: 'Calamity', hi: 'आपदा या विपत्ति' },
+          { num: 2, en: 'Event', hi: 'घटना' },
+          { num: 3, en: 'Coast', hi: 'समुद्र का किनारा' },
+          { num: 4, en: 'Coastal', hi: 'तट' },
+          { num: 5, en: 'Tide', hi: 'ज्वार / भाटा' },
+          { num: 6, en: 'Shaking', hi: 'हिलना' },
+          { num: 7, en: 'Destructive', hi: 'विनाशकारी' },
+          { num: 8, en: 'Collapse', hi: 'गिरना' },
+          { num: 9, en: 'Overflow', hi: 'उफान' },
+          { num: 10, en: 'Damaged', hi: 'क्षतिग्रस्त' },
+          { num: 11, en: 'Forecast', hi: 'पूर्व अनुमान' },
+          { num: 12, en: 'Movement', hi: 'हलचल' },
+          { num: 13, en: 'Lightning', hi: 'आकाशीय बिजली' },
+          { num: 14, en: 'Richter scale', hi: 'रिक्टर पैमाना' },
+          { num: 15, en: 'Adjoining', hi: 'आस-पास का' },
+          { num: 16, en: 'Property', hi: 'सम्पत्ति' },
+          { num: 17, en: 'Occur', hi: 'घटित होना' },
+          { num: 18, en: 'Measure', hi: 'नापना' },
+          { num: 19, en: 'Rainfall', hi: 'वर्षा' },
+          { num: 20, en: 'Plantation', hi: 'वृक्षारोपण' },
+          { num: 21, en: 'Surface', hi: 'सतह' },
+          { num: 22, en: 'Drought', hi: 'सूखा' },
+          { num: 23, en: 'Earthquake', hi: 'भूकंप' },
+          { num: 24, en: 'Tsunami', hi: 'सुनामी' },
+          { num: 25, en: 'Cyclone', hi: 'चक्रवात / तूफान' },
+          { num: 26, en: 'Volcano', hi: 'ज्वालामुखी' },
+          { num: 27, en: 'Eruption', hi: 'विस्फोट / फूटना' },
+          { num: 28, en: 'Lava', hi: 'लावा' },
+          { num: 29, en: 'Magma', hi: 'मैग्मा' },
+          { num: 30, en: 'Landslide', hi: 'भूस्खलन' },
+          { num: 31, en: 'Avalanche', hi: 'हिमस्खलन' },
+          { num: 32, en: 'Famine', hi: 'अकाल' },
+          { num: 33, en: 'Epidemic', hi: 'महामारी' },
+          { num: 34, en: 'Tremor', hi: 'झटका / कम्पन' },
+          { num: 35, en: 'Epicentre', hi: 'अधिकेंद्र' },
+          { num: 36, en: 'Focus', hi: 'भूकंप केंद्र' },
+          { num: 37, en: 'Seismograph', hi: 'भूकंपलेखी' },
+          { num: 38, en: 'Magnitude', hi: 'तीव्रता' },
+          { num: 39, en: 'Disaster', hi: 'आपदा' },
+          { num: 40, en: 'Relief', hi: 'राहत' },
+          { num: 41, en: 'Rescue', hi: 'बचाव' },
+          { num: 42, en: 'Evacuation', hi: 'सुरक्षित स्थान पर ले जाना' },
+          { num: 43, en: 'Shelter camp', hi: 'राहत शिविर' },
+          { num: 44, en: 'First aid', hi: 'प्राथमिक उपचार' },
+          { num: 45, en: 'Emergency', hi: 'आपातकाल' },
+          { num: 46, en: 'Victim', hi: 'पीड़ित' },
+          { num: 47, en: 'Donation', hi: 'दान / सहायता' },
+          { num: 48, en: 'Alert', hi: 'चेतावनी / सतर्कता' },
+          { num: 49, en: 'Storm', hi: 'आँधी / तूफान' },
+          { num: 50, en: 'Flood', hi: 'बाढ़' },
+        ],
+      },
+      {
+        id: 'ch14',
+        short: 'Ch-14',
+        title: 'Ch-14: Natural Resources',
+        words: [
+          { num: 1, en: 'Resources', hi: 'संसाधन' },
+          { num: 2, en: 'Depend', hi: 'निर्भर होना' },
+          { num: 3, en: 'Timber', hi: 'इमारती लकड़ी' },
+          { num: 4, en: 'Metal', hi: 'धातु' },
+          { num: 5, en: 'Minerals', hi: 'खनिज' },
+          { num: 6, en: 'Man-made', hi: 'मानव निर्मित' },
+          { num: 7, en: 'Product', hi: 'उत्पाद' },
+          { num: 8, en: 'Activities', hi: 'गतिविधियाँ' },
+          { num: 9, en: 'Consumed', hi: 'उपयोग' },
+          { num: 10, en: 'Nature', hi: 'प्रकृति' },
+          { num: 11, en: 'Overutilised', hi: 'अधिक उपयोग किया हुआ' },
+          { num: 12, en: 'Diminish', hi: 'कम होना' },
+          { num: 13, en: 'Utilise', hi: 'उपयोग करना' },
+          { num: 14, en: 'Eventually', hi: 'अन्ततः' },
+          { num: 15, en: 'Replacement', hi: 'बदलाव' },
+          { num: 16, en: 'Exhaust', hi: 'समाप्त करना' },
+          { num: 17, en: 'Crushed', hi: 'कुचला हुआ' },
+          { num: 18, en: 'Indirectly', hi: 'अप्रत्यक्ष रूप से' },
+          { num: 19, en: 'Directly', hi: 'प्रत्यक्ष रूप से' },
+          { num: 20, en: 'Earthworms', hi: 'केंचुए' },
+          { num: 21, en: 'Fossil fuel', hi: 'जीवाश्म ईंधन' },
+          { num: 22, en: 'Overgrazing', hi: 'अत्यधिक चराई' },
+          { num: 23, en: 'Renewable', hi: 'नवीकरणीय' },
+          { num: 24, en: 'Non-renewable', hi: 'अनवीकरणीय' },
+          { num: 25, en: 'Coal', hi: 'कोयला' },
+          { num: 26, en: 'Petroleum', hi: 'पेट्रोलियम / खनिज तेल' },
+          { num: 27, en: 'Natural gas', hi: 'प्राकृतिक गैस' },
+          { num: 28, en: 'Fuel', hi: 'ईंधन' },
+          { num: 29, en: 'Electricity', hi: 'बिजली' },
+          { num: 30, en: 'Solar', hi: 'सौर (सूर्य संबंधी)' },
+          { num: 31, en: 'Windmill', hi: 'पवन चक्की' },
+          { num: 32, en: 'Hydroelectricity', hi: 'जलविद्युत' },
+          { num: 33, en: 'Ore', hi: 'अयस्क' },
+          { num: 34, en: 'Mining', hi: 'खनन' },
+          { num: 35, en: 'Forestry', hi: 'वानिकी' },
+          { num: 36, en: 'Agriculture', hi: 'कृषि' },
+          { num: 37, en: 'Soil', hi: 'मिट्टी' },
+          { num: 38, en: 'Water', hi: 'जल / पानी' },
+          { num: 39, en: 'Air', hi: 'वायु / हवा' },
+          { num: 40, en: 'Sunlight', hi: 'सूर्य का प्रकाश' },
+          { num: 41, en: 'Preserve', hi: 'सुरक्षित रखना' },
+          { num: 42, en: 'Conserve', hi: 'बचाना / संरक्षण करना' },
+          { num: 43, en: 'Shortage', hi: 'कमी / अभाव' },
+          { num: 44, en: 'Scarcity', hi: 'कमी / दुर्लभता' },
+          { num: 45, en: 'Energy', hi: 'ऊर्जा' },
+          { num: 46, en: 'Raw material', hi: 'कच्चा माल' },
+          { num: 47, en: 'Industry', hi: 'उद्योग' },
+          { num: 48, en: 'Refinery', hi: 'तेल शोधक कारखाना' },
+          { num: 49, en: 'Exhaustible', hi: 'समाप्त होने योग्य' },
+          { num: 50, en: 'Inexhaustible', hi: 'अक्षय / कभी समाप्त न होने वाला' },
+        ],
+      },
+      {
+        id: 'ch15',
+        short: 'Ch-15',
+        title: 'Ch-15: Water Our Life Line',
+        words: [
+          { num: 1, en: 'Lifeline', hi: 'जीवन रेखा' },
+          { num: 2, en: 'Source', hi: 'स्त्रोत' },
+          { num: 3, en: 'Important', hi: 'महत्वपूर्ण' },
+          { num: 4, en: 'Need', hi: 'जरूरत' },
+          { num: 5, en: 'Living', hi: 'जीवित' },
+          { num: 6, en: 'Wells', hi: 'कुएँ' },
+          { num: 7, en: 'Tube wells', hi: 'नलकूप' },
+          { num: 8, en: 'Groundwater', hi: 'भूमिगत जल' },
+          { num: 9, en: 'Canal', hi: 'नहर' },
+          { num: 10, en: 'Control', hi: 'नियंत्रण करना' },
+          { num: 11, en: 'Dug', hi: 'खोदा' },
+          { num: 12, en: 'Dams', hi: 'बाँध' },
+          { num: 13, en: 'Pure', hi: 'शुद्ध' },
+          { num: 14, en: 'Taps', hi: 'नल' },
+          { num: 15, en: 'Domestic', hi: 'घरेलू' },
+          { num: 16, en: 'Agriculture', hi: 'कृषि' },
+          { num: 17, en: 'Drilling', hi: 'छेद करना' },
+          { num: 18, en: 'Collect', hi: 'इकट्ठा करना' },
+          { num: 19, en: 'Water', hi: 'पानी' },
+          { num: 20, en: 'Drinking', hi: 'पीना' },
+          { num: 21, en: 'Cooking', hi: 'पकाना' },
+          { num: 22, en: 'Earth', hi: 'पृथ्वी' },
+          { num: 23, en: 'Evaporation', hi: 'वाष्पीकरण' },
+          { num: 24, en: 'Condensation', hi: 'संघनन' },
+          { num: 25, en: 'Precipitation', hi: 'वर्षण / बारिश' },
+          { num: 26, en: 'Water cycle', hi: 'जल चक्र' },
+          { num: 27, en: 'Rainwater harvesting', hi: 'वर्षा जल संचयन' },
+          { num: 28, en: 'Filtration', hi: 'छानना / निस्पंदन' },
+          { num: 29, en: 'Sedimentation', hi: 'अवसादन' },
+          { num: 30, en: 'Decantation', hi: 'निथारना' },
+          { num: 31, en: 'Chlorination', hi: 'क्लोरीनीकरण' },
+          { num: 32, en: 'Purification', hi: 'शुद्धिकरण' },
+          { num: 33, en: 'Ocean', hi: 'महासागर' },
+          { num: 34, en: 'Sea', hi: 'समुद्र' },
+          { num: 35, en: 'River', hi: 'नदी' },
+          { num: 36, en: 'Lake', hi: 'झील' },
+          { num: 37, en: 'Pond', hi: 'तालाब' },
+          { num: 38, en: 'Stream', hi: 'झरना / धारा' },
+          { num: 39, en: 'Glacier', hi: 'हिमनद' },
+          { num: 40, en: 'Freshwater', hi: 'मीठा पानी' },
+          { num: 41, en: 'Saltwater', hi: 'खारा पानी' },
+          { num: 42, en: 'Potable', hi: 'पीने योग्य' },
+          { num: 43, en: 'Stepwell', hi: 'बावड़ी' },
+          { num: 44, en: 'Reservoir', hi: 'जलाशय' },
+          { num: 45, en: 'Irrigation', hi: 'सिंचाई' },
+          { num: 46, en: 'Drip irrigation', hi: 'टपक सिंचाई' },
+          { num: 47, en: 'Sprinkler', hi: 'फव्वारा' },
+          { num: 48, en: 'Water table', hi: 'भूजल स्तर' },
+          { num: 49, en: 'Seepage', hi: 'रिसाव' },
+          { num: 50, en: 'Hydrate', hi: 'जल पूर्ति करना' },
+        ],
+      },
+      {
+        id: 'ch16',
+        short: 'Ch-16',
+        title: 'Ch-16: Reducing Pollution From the Environment',
+        words: [
+          { num: 1, en: 'Pollution', hi: 'प्रदूषण' },
+          { num: 2, en: 'Smoke', hi: 'धुआँ' },
+          { num: 3, en: 'Harmful', hi: 'हानिकारक' },
+          { num: 4, en: 'Release', hi: 'छोड़ना' },
+          { num: 5, en: 'Factory', hi: 'कारखाना' },
+          { num: 6, en: 'Pollute', hi: 'प्रदूषित करना' },
+          { num: 7, en: 'Strictly', hi: 'सख्ती से' },
+          { num: 8, en: 'Classified', hi: 'वर्गीकृत करती' },
+          { num: 9, en: 'Particles', hi: 'कण' },
+          { num: 10, en: 'Air pollution', hi: 'वायु प्रदूषण' },
+          { num: 11, en: 'Effects', hi: 'प्रभाव' },
+          { num: 12, en: 'Causes', hi: 'कारण' },
+          { num: 13, en: 'Bloodstream', hi: 'रक्त प्रवाह' },
+          { num: 14, en: 'Allergy', hi: 'एलर्जी' },
+          { num: 15, en: 'Eyesight', hi: 'दृष्टि' },
+          { num: 16, en: 'Asthma', hi: 'दमा' },
+          { num: 17, en: 'Poisonous', hi: 'जहरीला' },
+          { num: 18, en: 'Fossil fuels', hi: 'जीवाश्म ईंधन' },
+          { num: 19, en: 'Exhaust', hi: 'निकास धुआँ' },
+          { num: 20, en: 'Transport', hi: 'परिवहन' },
+          { num: 21, en: 'Compost', hi: 'जैविक खाद' },
+          { num: 22, en: 'Marine', hi: 'समुद्री' },
+          { num: 23, en: 'Water pollution', hi: 'जल प्रदूषण' },
+          { num: 24, en: 'Soil pollution', hi: 'मृदा प्रदूषण' },
+          { num: 25, en: 'Noise pollution', hi: 'ध्वनि प्रदूषण' },
+          { num: 26, en: 'Pollutant', hi: 'प्रदूषक' },
+          { num: 27, en: 'Smog', hi: 'धूम-कोहरा' },
+          { num: 28, en: 'Acid rain', hi: 'अम्ल वर्षा' },
+          { num: 29, en: 'Sewage', hi: 'मल-जल / नाली का पानी' },
+          { num: 30, en: 'Drainage', hi: 'जल निकासी' },
+          { num: 31, en: 'Chemical', hi: 'रसायन' },
+          { num: 32, en: 'Pesticide', hi: 'कीटनाशक' },
+          { num: 33, en: 'Fertilizer', hi: 'रासायनिक खाद' },
+          { num: 34, en: 'Plastic', hi: 'प्लास्टिक' },
+          { num: 35, en: 'Litter', hi: 'कचरा फैलाना' },
+          { num: 36, en: 'Landfill', hi: 'कचरा भराव क्षेत्र' },
+          { num: 37, en: 'Decibel', hi: 'ध्वनि मापक इकाई' },
+          { num: 38, en: 'Loudspeaker', hi: 'लाउडस्पीकर' },
+          { num: 39, en: 'Honking', hi: 'हॉर्न बजाना' },
+          { num: 40, en: 'Deafness', hi: 'बहरापन' },
+          { num: 41, en: 'Carpool', hi: 'साझा कार यात्रा' },
+          { num: 42, en: 'Public transport', hi: 'सार्वजनिक परिवहन' },
+          { num: 43, en: 'CNG', hi: 'संपीड़ित प्राकृतिक गैस' },
+          { num: 44, en: 'Emission', hi: 'उत्सर्जन' },
+          { num: 45, en: 'Dustbin', hi: 'कूड़ेदान' },
+          { num: 46, en: 'Segregation', hi: 'कचरे का पृथक्करण' },
+          { num: 47, en: 'Treatment', hi: 'उपचार / शोधन' },
+          { num: 48, en: 'Toxic', hi: 'विषाक्त' },
+          { num: 49, en: 'Respiratory', hi: 'श्वसन संबंधी' },
+          { num: 50, en: 'Filter', hi: 'छलनी / फिल्टर' },
+        ],
+      },
+      {
+        id: 'ch17',
+        short: 'Ch-17',
+        title: 'Ch-17: Elements and Compound',
+        words: [
+          { num: 1, en: 'Atoms', hi: 'परमाणु' },
+          { num: 2, en: 'Molecules', hi: 'अणु' },
+          { num: 3, en: 'Element', hi: 'तत्व' },
+          { num: 4, en: 'Matter', hi: 'पदार्थ' },
+          { num: 5, en: 'Substance', hi: 'पदार्थ / वस्तु' },
+          { num: 6, en: 'Particles', hi: 'कण' },
+          { num: 7, en: 'Compound', hi: 'यौगिक' },
+          { num: 8, en: 'Mass', hi: 'द्रव्यमान' },
+          { num: 9, en: 'Space', hi: 'स्थान / जगह' },
+          { num: 10, en: 'Tiny', hi: 'बहुत छोटा' },
+          { num: 11, en: 'Portion', hi: 'हिस्सा / भाग' },
+          { num: 12, en: 'Material', hi: 'सामग्री' },
+          { num: 13, en: 'Properties', hi: 'गुण' },
+          { num: 14, en: 'Silver', hi: 'चाँदी' },
+          { num: 15, en: 'Copper', hi: 'ताँबा' },
+          { num: 16, en: 'Sulphur', hi: 'गन्धक' },
+          { num: 17, en: 'Potassium', hi: 'पोटास' },
+          { num: 18, en: 'Artificial', hi: 'कृत्रिम' },
+          { num: 19, en: 'Natural', hi: 'प्राकृतिक' },
+          { num: 20, en: 'Laboratory', hi: 'प्रयोगशाला' },
+          { num: 21, en: 'Chemistry', hi: 'रसायन विज्ञान' },
+          { num: 22, en: 'Arrangement', hi: 'व्यवस्था' },
+          { num: 23, en: 'State', hi: 'अवस्था' },
+          { num: 24, en: 'Solid', hi: 'ठोस' },
+          { num: 25, en: 'Liquid', hi: 'द्रव' },
+          { num: 26, en: 'Gas', hi: 'गैस' },
+          { num: 27, en: 'Extremely', hi: 'बहुत अधिक' },
+          { num: 28, en: 'Iron', hi: 'लोहा' },
+          { num: 29, en: 'Gold', hi: 'सोना' },
+          { num: 30, en: 'Symbol', hi: 'प्रतीक' },
+          { num: 31, en: 'Mixture', hi: 'मिश्रण' },
+          { num: 32, en: 'Solution', hi: 'विलयन' },
+          { num: 33, en: 'Solute', hi: 'विलेय (घुलने वाला)' },
+          { num: 34, en: 'Solvent', hi: 'विलायक (घोलने वाला)' },
+          { num: 35, en: 'Proton', hi: 'प्रोटॉन' },
+          { num: 36, en: 'Electron', hi: 'इलेक्ट्रॉन' },
+          { num: 37, en: 'Neutron', hi: 'न्यूट्रॉन' },
+          { num: 38, en: 'Nucleus', hi: 'नाभिक' },
+          { num: 39, en: 'Formula', hi: 'सूत्र' },
+          { num: 40, en: 'Reaction', hi: 'अभिक्रिया' },
+          { num: 41, en: 'Physical change', hi: 'भौतिक परिवर्तन' },
+          { num: 42, en: 'Chemical change', hi: 'रासायनिक परिवर्तन' },
+          { num: 43, en: 'Melting point', hi: 'गलनांक' },
+          { num: 44, en: 'Boiling point', hi: 'क्वथनांक' },
+          { num: 45, en: 'Volume', hi: 'आयतन' },
+          { num: 46, en: 'Density', hi: 'घनत्व' },
+          { num: 47, en: 'Hydrogen', hi: 'हाइड्रोजन' },
+          { num: 48, en: 'Nitrogen', hi: 'नाइट्रोजन' },
+          { num: 49, en: 'Carbon', hi: 'कार्बन' },
+          { num: 50, en: 'Mercury', hi: 'पारा' },
+        ],
+      },
+      {
+        id: 'ch18',
+        short: 'Ch-18',
+        title: 'Ch-18: Metal and Materials',
+        words: [
+          { num: 1, en: 'Metal', hi: 'धातु' },
+          { num: 2, en: 'Material', hi: 'पदार्थ' },
+          { num: 3, en: 'Iron', hi: 'लोहा' },
+          { num: 4, en: 'Copper', hi: 'ताँबा' },
+          { num: 5, en: 'Gold', hi: 'सोना' },
+          { num: 6, en: 'Silver', hi: 'चाँदी' },
+          { num: 7, en: 'Aluminium', hi: 'एल्युमिनियम' },
+          { num: 8, en: 'Steel', hi: 'इस्पात' },
+          { num: 9, en: 'Brass', hi: 'पीतल' },
+          { num: 10, en: 'Bronze', hi: 'काँसा' },
+          { num: 11, en: 'Non-metal', hi: 'अधातु' },
+          { num: 12, en: 'Wood', hi: 'लकड़ी' },
+          { num: 13, en: 'Plastic', hi: 'प्लास्टिक' },
+          { num: 14, en: 'Glass', hi: 'काँच' },
+          { num: 15, en: 'Rubber', hi: 'रबर' },
+          { num: 16, en: 'Cotton', hi: 'कपास' },
+          { num: 17, en: 'Wool', hi: 'ऊन' },
+          { num: 18, en: 'Hard', hi: 'कठोर' },
+          { num: 19, en: 'Soft', hi: 'मुलायम' },
+          { num: 20, en: 'Heavy', hi: 'भारी' },
+          { num: 21, en: 'Light', hi: 'हल्का' },
+          { num: 22, en: 'Shiny', hi: 'चमकीला' },
+          { num: 23, en: 'Dull', hi: 'फीका' },
+          { num: 24, en: 'Strong', hi: 'मजबूत' },
+          { num: 25, en: 'Brittle', hi: 'भंगुर' },
+          { num: 26, en: 'Flexible', hi: 'लचीला' },
+          { num: 27, en: 'Transparent', hi: 'पारदर्शी' },
+          { num: 28, en: 'Opaque', hi: 'अपारदर्शक' },
+          { num: 29, en: 'Waterproof', hi: 'जलरोधी' },
+          { num: 30, en: 'Magnet', hi: 'चुंबक' },
+          { num: 31, en: 'Substance', hi: 'पदार्थ' },
+          { num: 32, en: 'Properties', hi: 'गुण' },
+          { num: 33, en: 'Useful', hi: 'उपयोगी' },
+          { num: 34, en: 'Natural', hi: 'प्राकृतिक' },
+          { num: 35, en: 'Artificial', hi: 'कृत्रिम' },
+          { num: 36, en: 'Solid', hi: 'ठोस' },
+          { num: 37, en: 'Liquid', hi: 'तरल' },
+          { num: 38, en: 'Conductor', hi: 'सुचालक' },
+          { num: 39, en: 'Insulator', hi: 'कुचालक' },
+          { num: 40, en: 'Electricity', hi: 'बिजली' },
+          { num: 41, en: 'Heat', hi: 'ऊष्मा / गर्मी' },
+          { num: 42, en: 'Rust', hi: 'जंग' },
+          { num: 43, en: 'Rusting', hi: 'जंग लगना' },
+          { num: 44, en: 'Strength', hi: 'मजबूती' },
+          { num: 45, en: 'Durability', hi: 'टिकाऊपन' },
+          { num: 46, en: 'Malleable', hi: 'पीटकर चादर बनाने योग्य' },
+          { num: 47, en: 'Ductile', hi: 'खींचकर तार बनाने योग्य' },
+          { num: 48, en: 'Soluble', hi: 'घुलनशील' },
+          { num: 49, en: 'Insoluble', hi: 'अघुलनशील' },
+          { num: 50, en: 'Recycle', hi: 'पुनर्चक्रण करना' },
+        ],
+      },
+    ];
+
+    // App State
+    let selectedChapterId = 'ch1';
+    let deck = [];
+    let currentIndex = 0;
+    let isFlipped = false;
+    let hindiFirst = false;
+    let learnedSet = new Set();
+
+    // Load saved learned words from localStorage
+    try {
+      const savedLearned = localStorage.getItem('vocabflip-learned-v1');
+      if (savedLearned) {
+        learnedSet = new Set(JSON.parse(savedLearned));
+      }
+    } catch (_) {}
+
+    function saveLearned() {
+      try {
+        localStorage.setItem('vocabflip-learned-v1', JSON.stringify(Array.from(learnedSet)));
+      } catch (_) {}
+    }
+
+    function getCardKey(item) {
+      return `${item.chapterId}-${item.num}`;
+    }
+
+    // DOM Elements
+    const chapterTabsEl = document.getElementById('chapterTabs');
+    const currentChapterTitleEl = document.getElementById('currentChapterTitle');
+    const learnedCounterEl = document.getElementById('learnedCounter');
+    const cardCounterEl = document.getElementById('cardCounter');
+    const progressBarEl = document.getElementById('progressBar');
+    const cardStageEl = document.getElementById('cardStage');
+    const flashcardEl = document.getElementById('flashcard');
+
+    const frontChapterBadgeEl = document.getElementById('frontChapterBadge');
+    const frontNumberBadgeEl = document.getElementById('frontNumberBadge');
+    const frontLangHintEl = document.getElementById('frontLangHint');
+    const frontMainTextEl = document.getElementById('frontMainText');
+    const speakFrontBtn = document.getElementById('speakFrontBtn');
+    const learnedFrontBtn = document.getElementById('learnedFrontBtn');
+    const learnedFrontLabel = document.getElementById('learnedFrontLabel');
+
+    const backChapterBadgeEl = document.getElementById('backChapterBadge');
+    const backNumberBadgeEl = document.getElementById('backNumberBadge');
+    const backLangHintEl = document.getElementById('backLangHint');
+    const backMainTextEl = document.getElementById('backMainText');
+    const speakBackBtn = document.getElementById('speakBackBtn');
+    const learnedBackBtn = document.getElementById('learnedBackBtn');
+    const learnedBackLabel = document.getElementById('learnedBackLabel');
+
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const flipBtn = document.getElementById('flipBtn');
+    const shuffleBtn = document.getElementById('shuffleBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const toggleLangBtn = document.getElementById('toggleLangBtn');
+    const langModeLabelEl = document.getElementById('langModeLabel');
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const sunIcon = document.getElementById('sunIcon');
+    const moonIcon = document.getElementById('moonIcon');
+    const toastEl = document.getElementById('toast');
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove('opacity-0');
+      toastEl.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('opacity-100');
+        toastEl.classList.add('opacity-0');
+      }, 1800);
+    }
+
+    // Build Deck
+    function buildDeck(chapterId) {
+      if (chapterId === 'all') {
+        const all = [];
+        CHAPTERS.forEach((ch) => {
+          ch.words.forEach((w) => {
+            all.push({ ...w, chapterId: ch.id, chapterShort: ch.short, chapterTitle: ch.title });
+          });
+        });
+        return all;
+      }
+      const ch = CHAPTERS.find((c) => c.id === chapterId) || CHAPTERS[0];
+      return ch.words.map((w) => ({ ...w, chapterId: ch.id, chapterShort: ch.short, chapterTitle: ch.title }));
+    }
+
+    // Render Chapter Selector Pills
+    function renderTabs() {
+      chapterTabsEl.innerHTML = '';
+
+      const allTabs = [
+        {
+          id: 'all',
+          label: 'All Chapters',
+          count: CHAPTERS.reduce((acc, c) => acc + c.words.length, 0),
+        },
+        ...CHAPTERS.map((c) => ({ id: c.id, label: c.short, count: c.words.length })),
+      ];
+
+      allTabs.forEach((tab) => {
+        const isActive = tab.id === selectedChapterId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isActive
+          ? 'shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm shadow-indigo-500/30 transition cursor-pointer'
+          : 'shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-300 transition cursor-pointer';
+        btn.textContent = `${tab.label} (${tab.count})`;
+        btn.addEventListener('click', () => selectChapter(tab.id));
+        chapterTabsEl.appendChild(btn);
+      });
+    }
+
+    function updateLearnedUI() {
+      if (!deck.length) return;
+      const item = deck[currentIndex];
+      const isLearned = learnedSet.has(getCardKey(item));
+
+      const masteredInDeck = deck.filter((d) => learnedSet.has(getCardKey(d))).length;
+      learnedCounterEl.textContent = `✓ ${masteredInDeck} Mastered`;
+
+      // Front badge button
+      if (isLearned) {
+        learnedFrontBtn.className =
+          'inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/40 transition cursor-pointer';
+        learnedFrontLabel.textContent = '✓ Learned';
+
+        learnedBackBtn.className =
+          'inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-emerald-400/25 text-emerald-100 border border-emerald-300/60 backdrop-blur-sm transition cursor-pointer';
+        learnedBackLabel.textContent = '✓ Learned';
+      } else {
+        learnedFrontBtn.className =
+          'inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 border border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700 dark:hover:text-emerald-300 transition cursor-pointer';
+        learnedFrontLabel.textContent = 'Mark Learned';
+
+        learnedBackBtn.className =
+          'inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-indigo-100 hover:bg-white/20 border border-white/20 backdrop-blur-sm transition cursor-pointer';
+        learnedBackLabel.textContent = 'Mark Learned';
+      }
+    }
+
+    function toggleLearned(e) {
+      if (e) e.stopPropagation();
+      if (!deck.length) return;
+      const key = getCardKey(deck[currentIndex]);
+      if (learnedSet.has(key)) {
+        learnedSet.delete(key);
+        showToast('Removed from Learned');
+      } else {
+        learnedSet.add(key);
+        showToast('Marked as Learned ✓');
+      }
+      saveLearned();
+      updateLearnedUI();
+    }
+
+    function selectChapter(chapterId) {
+      selectedChapterId = chapterId;
+      deck = buildDeck(chapterId);
+      currentIndex = 0;
+      isFlipped = false;
+      flashcardEl.classList.remove('is-flipped');
+      renderTabs();
+      renderCard('none');
+    }
+
+    // Render Current Card
+    function renderCard(slideDir = 'none') {
+      if (!deck.length) return;
+      const item = deck[currentIndex];
+
+      isFlipped = false;
+      flashcardEl.classList.remove('is-flipped');
+
+      currentChapterTitleEl.textContent =
+        selectedChapterId === 'all' ? `All Chapters • ${item.chapterTitle}` : item.chapterTitle;
+      cardCounterEl.textContent = `${currentIndex + 1} / ${deck.length}`;
+      const pct = ((currentIndex + 1) / deck.length) * 100;
+      progressBarEl.style.width = `${pct}%`;
+
+      frontChapterBadgeEl.textContent = item.chapterShort;
+      backChapterBadgeEl.textContent = item.chapterShort;
+      frontNumberBadgeEl.textContent = `#${item.num}`;
+      backNumberBadgeEl.textContent = `#${item.num}`;
+
+      if (!hindiFirst) {
+        frontLangHintEl.textContent = 'English Word';
+        frontMainTextEl.textContent = item.en;
+        frontMainTextEl.classList.remove('font-hindi');
+
+        backLangHintEl.textContent = 'Hindi Meaning';
+        backMainTextEl.textContent = item.hi;
+        backMainTextEl.classList.add('font-hindi');
+      } else {
+        frontLangHintEl.textContent = 'Hindi Meaning';
+        frontMainTextEl.textContent = item.hi;
+        frontMainTextEl.classList.add('font-hindi');
+
+        backLangHintEl.textContent = 'English Word';
+        backMainTextEl.textContent = item.en;
+        backMainTextEl.classList.remove('font-hindi');
+      }
+
+      updateLearnedUI();
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === deck.length - 1;
+
+      if (slideDir !== 'none') {
+        cardStageEl.classList.remove('slide-left', 'slide-right');
+        void cardStageEl.offsetWidth;
+        cardStageEl.classList.add(slideDir === 'right' ? 'slide-right' : 'slide-left');
+      }
+    }
+
+    function flipCard() {
+      isFlipped = !isFlipped;
+      flashcardEl.classList.toggle('is-flipped', isFlipped);
+    }
+
+    function goNext() {
+      if (currentIndex < deck.length - 1) {
+        currentIndex++;
+        renderCard('right');
+      }
+    }
+
+    function goPrev() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderCard('left');
+      }
+    }
+
+    function shuffleDeck() {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      currentIndex = 0;
+      renderCard('right');
+      showToast('Deck shuffled!');
+    }
+
+    function resetDeck() {
+      deck = buildDeck(selectedChapterId);
+      currentIndex = 0;
+      renderCard('left');
+      showToast('Deck reset to card #1');
+    }
+
+    // Audio Pronunciation (Web Speech API)
+    function speakText(text, lang, e) {
+      if (e) e.stopPropagation();
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = lang;
+          utter.rate = 0.9;
+          window.speechSynthesis.speak(utter);
+        } else {
+          showToast('Audio not supported in this browser.');
+        }
+      } catch (err) {
+        showToast('Could not play audio.');
+      }
+    }
+
+    function speakFront(e) {
+      const item = deck[currentIndex];
+      if (!item) return;
+      if (!hindiFirst) {
+        speakText(item.en, 'en-US', e);
+      } else {
+        speakText(item.hi, 'hi-IN', e);
+      }
+    }
+
+    function speakBack(e) {
+      const item = deck[currentIndex];
+      if (!item) return;
+      if (!hindiFirst) {
+        speakText(item.hi, 'hi-IN', e);
+      } else {
+        speakText(item.en, 'en-US', e);
+      }
+    }
+
+    function speakBack(e) {
+      const item = deck[currentIndex];
+      if (!item) return;
+      if (!hindiFirst) {
+        speakText(item.hi, 'hi-IN', e);
+      } else {
+        speakText(item.en, 'en-IN', e);
+      }
+    }
+
+    // Theme Setup
+    function updateThemeIcons() {
+      const isDark = document.documentElement.classList.contains('dark');
+      sunIcon.classList.toggle('hidden', !isDark);
+      moonIcon.classList.toggle('hidden', isDark);
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      const isDark = document.documentElement.classList.contains('dark');
+      try {
+        localStorage.setItem('vocabflip-theme', isDark ? 'dark' : 'light');
+      } catch (_) {}
+      updateThemeIcons();
+    }
+
+    (function initTheme() {
+      try {
+        const saved = localStorage.getItem('vocabflip-theme');
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (_) {}
+      updateThemeIcons();
+    })();
+
+    // Event Listeners
+    flashcardEl.addEventListener('click', flipCard);
+    flipBtn.addEventListener('click', flipCard);
+    prevBtn.addEventListener('click', goPrev);
+    nextBtn.addEventListener('click', goNext);
+    shuffleBtn.addEventListener('click', shuffleDeck);
+    resetBtn.addEventListener('click', resetDeck);
+    speakFrontBtn.addEventListener('click', speakFront);
+    speakBackBtn.addEventListener('click', speakBack);
+    learnedFrontBtn.addEventListener('click', toggleLearned);
+    learnedBackBtn.addEventListener('click', toggleLearned);
+    themeToggleBtn.addEventListener('click', toggleTheme);
+
+    toggleLangBtn.addEventListener('click', () => {
+      hindiFirst = !hindiFirst;
+      langModeLabelEl.textContent = hindiFirst ? 'HI → EN' : 'EN → HI';
+      renderCard('none');
+      showToast(hindiFirst ? 'Showing Hindi first' : 'Showing English first');
+    });
+
+    // Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.code === 'ArrowRight') {
+        e.preventDefault();
+        goNext();
+      } else if (e.code === 'ArrowLeft') {
+        e.preventDefault();
+        goPrev();
+      } else if (e.code === 'Space' || e.code === 'Enter') {
+        e.preventDefault();
+        flipCard();
+      }
+    });
+
+    // Touch Swipe Support
+    let touchStartX = 0;
+    let touchEndX = 0;
+    cardStageEl.addEventListener(
+      'touchstart',
+      (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      },
+      { passive: true }
+    );
+    cardStageEl.addEventListener(
+      'touchend',
+      (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        const diff = touchEndX - touchStartX;
+        if (Math.abs(diff) > 55) {
+          if (diff < 0) goNext();
+          else goPrev();
+        }
+      },
+      { passive: true }
+    );
+
+    // Initialize App
+    selectChapter('ch1');
+  </script>
+</body>
+</html>

@@ -14,8 +14,14 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "./wonder-world-icon.svg",
-      "sizes": "any",
+      "src": "./wonder-world-icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./wonder-world-icon-512.svg",
+      "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }

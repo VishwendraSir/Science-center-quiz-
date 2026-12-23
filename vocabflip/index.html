@@ -191,8 +191,16 @@
     </div>
   </header>
 
+  <div class="w-full bg-indigo-50 dark:bg-slate-900 border-b border-indigo-100 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap gap-2">
+      <button id="vocabModeBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 text-white">📚 Vocabulary Flashcards</button>
+      <button id="evsModeBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-bold bg-emerald-600 text-white">🌿 Class 5 EVS</button>
+    </div>
+  </div>
+
+
   <!-- Main Content -->
-  <main class="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 py-5 sm:py-8 max-w-3xl w-full mx-auto">
+  <main id="vocabMain" class="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 py-5 sm:py-8 max-w-3xl w-full mx-auto">
 
     <!-- Progress & Mastery Header -->
     <div class="w-full mb-5">
@@ -378,6 +386,38 @@
       Tip: Use <kbd class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold">←</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold">→</kbd> arrow keys or swipe left/right to slide cards.
     </p>
   </main>
+
+  <section id="evsSection" class="hidden w-full max-w-5xl mx-auto px-4 sm:px-6 py-6">
+    <div class="rounded-3xl bg-gradient-to-r from-emerald-700 to-teal-600 text-white p-5 sm:p-7 shadow-lg">
+      <p class="text-xs font-bold tracking-widest uppercase opacity-80">Science Centre Learning Hub</p>
+      <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Class 5 EVS</h2>
+      <p class="mt-1 text-sm sm:text-base opacity-90">By Vishwendra Sir • English + हिंदी • Learn, revise & practise</p>
+    </div>
+    <div class="mt-5 grid grid-cols-1 md:grid-cols-[260px_1fr] gap-4">
+      <aside class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4">
+        <label for="evsChapter" class="block text-sm font-bold mb-2">Select a topic / अध्याय चुनें</label>
+        <select id="evsChapter" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 p-3 text-sm"></select>
+        <div class="mt-4 text-xs text-slate-500 dark:text-slate-400">Choose a topic to view bilingual notes, key questions and a quick MCQ.</div>
+      </aside>
+      <article class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 sm:p-6">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div><p id="evsTopicNo" class="text-xs font-bold text-emerald-600">TOPIC 01</p><h3 id="evsTopicTitle" class="text-xl font-extrabold mt-1"></h3></div>
+          <span class="rounded-full bg-emerald-100 text-emerald-800 px-3 py-1 text-xs font-bold">Class 5</span>
+        </div>
+        <div class="mt-4 grid sm:grid-cols-2 gap-3">
+          <div class="rounded-xl bg-emerald-50 dark:bg-emerald-950/40 p-4"><h4 class="font-bold text-emerald-800 dark:text-emerald-300">Learn / सीखें</h4><p id="evsNoteEn" class="text-sm mt-2 leading-6"></p></div>
+          <div class="rounded-xl bg-amber-50 dark:bg-amber-950/30 p-4"><h4 class="font-bold text-amber-800 dark:text-amber-300">हिंदी में समझें</h4><p id="evsNoteHi" class="text-sm mt-2 leading-6"></p></div>
+        </div>
+        <div class="mt-5"><h4 class="font-bold">Important Questions / महत्वपूर्ण प्रश्न</h4><div id="evsQuestions" class="mt-2 space-y-2"></div></div>
+        <div class="mt-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 p-4">
+          <p class="text-xs font-bold text-indigo-600">QUICK CHECK / अभ्यास प्रश्न</p><p id="evsQuizQ" class="font-bold mt-2"></p><div id="evsQuizOptions" class="grid gap-2 mt-3"></div><p id="evsQuizFeedback" class="text-sm font-bold mt-3" aria-live="polite"></p>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2"><button id="evsSpeak" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold">🔊 Read English</button><button id="evsNext" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold">Next Topic →</button></div>
+      </article>
+    </div>
+    <p class="text-xs text-slate-500 dark:text-slate-400 mt-4">Content note: These are introductory NCERT-style EVS learning themes. Match chapter names and sequence with your school textbook edition before using as an official chapter-wise syllabus.</p>
+  </section>
+
 
   <!-- Toast Notification -->
   <div
@@ -1691,5 +1731,33 @@
     // Initialize App
     selectChapter('ch1');
   </script>
+
+<script>
+(() => {
+ const topics = [
+  {t:"Super Senses / विशेष इंद्रियाँ",en:"Animals use their senses to find food, avoid danger and communicate. Some animals can hear, smell or see things that humans cannot.",hi:"जानवर अपनी इंद्रियों का उपयोग भोजन खोजने, खतरे से बचने और एक-दूसरे से संकेत करने के लिए करते हैं। कुछ जानवर मनुष्यों से अधिक तेज़ सूँघ या सुन सकते हैं।",q:["Why do animals need sharp senses? / जानवरों को तेज़ इंद्रियों की आवश्यकता क्यों होती है?","They help animals find food and stay safe. / ये भोजन खोजने और सुरक्षित रहने में मदद करती हैं।"],mc:"Animals use their senses mainly to…",o:["Find food and stay safe","Read books","Build machines"],a:0},
+  {t:"Food and Digestion / भोजन और पाचन",en:"Digestion breaks food into simpler substances that the body can absorb. The mouth, food pipe, stomach and intestines work together.",hi:"पाचन भोजन को सरल पदार्थों में तोड़ता है जिन्हें शरीर अवशोषित कर सकता है। मुँह, भोजन नली, आमाशय और आँतें मिलकर काम करती हैं।",q:["Where does digestion begin? / पाचन कहाँ शुरू होता है?","Digestion begins in the mouth. / पाचन मुँह से शुरू होता है।"],mc:"Digestion begins in the…",o:["Mouth","Lungs","Heart"],a:0},
+  {t:"Seeds and Germination / बीज और अंकुरण",en:"A seed can grow into a new plant when it gets suitable warmth, air and water. The young plant emerging from a seed is called a seedling.",hi:"उचित गर्मी, हवा और पानी मिलने पर बीज से नया पौधा उग सकता है। बीज से निकलने वाले छोटे पौधे को अंकुर कहते हैं।",q:["What is germination? / अंकुरण क्या है?","It is the process in which a seed starts growing into a plant. / बीज के पौधे में विकसित होने की प्रक्रिया अंकुरण कहलाती है।"],mc:"A seed needs ______ for germination.",o:["Water, air and suitable warmth","Only darkness","Only soil"],a:0},
+  {t:"Every Drop Counts / हर बूँद अनमोल",en:"Fresh water is limited and essential for life. We should repair leaking taps, reuse water when safe and avoid wasting it.",hi:"मीठा पानी सीमित है और जीवन के लिए आवश्यक है। हमें टपकते नल ठीक कराने चाहिए और पानी की बर्बादी रोकनी चाहिए।",q:["Name one way to save water. / पानी बचाने का एक तरीका बताइए।","Close taps properly and repair leaks. / नल ठीक से बंद करें और रिसाव ठीक कराएँ।"],mc:"Which action saves water?",o:["Closing the tap while brushing","Keeping tap running","Washing one item under a running hose"],a:0},
+  {t:"Shelter and Houses / आश्रय और घर",en:"People build different kinds of houses according to climate, available materials and local needs. A good shelter protects people from weather and danger.",hi:"लोग जलवायु, उपलब्ध सामग्री और स्थानीय आवश्यकताओं के अनुसार अलग-अलग घर बनाते हैं। अच्छा आश्रय मौसम और खतरों से सुरक्षा देता है।",q:["Why do houses differ from place to place? / अलग-अलग स्थानों पर घर अलग क्यों होते हैं?","Climate, materials and local conditions differ. / जलवायु, सामग्री और स्थानीय परिस्थितियाँ अलग होती हैं।"],mc:"A house mainly provides…",o:["Shelter and safety","Only decoration","Electricity"],a:0},
+  {t:"Sunita in Space / अंतरिक्ष में सुनीता",en:"Space is the vast region beyond Earth's atmosphere. Astronauts train carefully and use special equipment to work safely in space.",hi:"अंतरिक्ष पृथ्वी के वायुमंडल से परे विशाल क्षेत्र है। अंतरिक्ष यात्री सुरक्षित कार्य के लिए विशेष प्रशिक्षण और उपकरणों का उपयोग करते हैं।",q:["Who is an astronaut? / अंतरिक्ष यात्री कौन होता है?","A person trained to travel and work in space. / अंतरिक्ष में यात्रा और कार्य के लिए प्रशिक्षित व्यक्ति।"],mc:"An astronaut works in…",o:["Space","A deep ocean only","A volcano"],a:0},
+  {t:"Weather and Climate / मौसम और जलवायु",en:"Weather is the day-to-day condition of the atmosphere. Climate describes the usual weather pattern of a place over a long period.",hi:"मौसम किसी स्थान के वायुमंडल की दिन-प्रतिदिन की स्थिति है। जलवायु लंबे समय तक किसी स्थान के सामान्य मौसम का स्वरूप बताती है।",q:["What is weather? / मौसम क्या है?","The condition of the atmosphere at a particular time and place. / किसी समय और स्थान पर वायुमंडल की स्थिति।"],mc:"Weather can change…",o:["From day to day","Only once in 100 years","Never"],a:0},
+  {t:"Forests and Wildlife / वन और वन्यजीव",en:"Forests provide habitat, food and oxygen and help protect soil and water. Plants and animals depend on one another in an ecosystem.",hi:"वन जीवों को आवास, भोजन और ऑक्सीजन देते हैं तथा मिट्टी और पानी की रक्षा में मदद करते हैं। पारिस्थितिकी तंत्र में पौधे और जानवर एक-दूसरे पर निर्भर होते हैं।",q:["Why are forests important? / वन क्यों महत्वपूर्ण हैं?","They support wildlife, protect soil and help maintain nature's balance. / वे वन्यजीवों को सहारा देते और प्रकृति का संतुलन बनाए रखते हैं।"],mc:"Forests are important because they…",o:["Provide habitats and protect soil","Increase plastic waste","Stop all rainfall"],a:0},
+  {t:"Travel and Transport / यात्रा और परिवहन",en:"Transport helps people and goods move from one place to another. Road, rail, water and air are major means of transport.",hi:"परिवहन लोगों और सामान को एक स्थान से दूसरे स्थान तक पहुँचाने में मदद करता है। सड़क, रेल, जल और वायु प्रमुख परिवहन साधन हैं।",q:["Name two means of transport. / परिवहन के दो साधन बताइए।","Bus and train. / बस और रेलगाड़ी।"],mc:"Which is a water transport?",o:["Boat","Bicycle","Bus"],a:0},
+  {t:"Cleanliness and Health / स्वच्छता और स्वास्थ्य",en:"Clean surroundings, safe drinking water, handwashing, balanced food and regular activity help prevent illness and keep us healthy.",hi:"स्वच्छ वातावरण, सुरक्षित पेयजल, हाथ धोना, संतुलित भोजन और नियमित गतिविधि बीमारियों से बचाने तथा स्वस्थ रहने में मदद करते हैं।",q:["How can we prevent many infections? / कई संक्रमणों से कैसे बच सकते हैं?","Wash hands with soap, especially before eating and after using the toilet. / खाने से पहले और शौचालय के बाद साबुन से हाथ धोएँ।"],mc:"When should we wash our hands?",o:["Before eating and after using the toilet","Never","Only once a week"],a:0}
+ ];
+ const $=id=>document.getElementById(id); let index=0;
+ const select=$("evsChapter");
+ topics.forEach((x,i)=>{const op=document.createElement("option");op.value=i;op.textContent=(i+1)+". "+x.t;select.appendChild(op);});
+ function render(){const x=topics[index];$("evsTopicNo").textContent="TOPIC "+String(index+1).padStart(2,"0")+" / "+topics.length;$("evsTopicTitle").textContent=x.t;$("evsNoteEn").textContent=x.en;$("evsNoteHi").textContent=x.hi;$("evsQuestions").innerHTML="<div class='rounded-xl border border-slate-200 dark:border-slate-700 p-3 text-sm'><b>Q.</b> "+x.q[0]+"<br><b class='text-emerald-700 dark:text-emerald-300'>Ans.</b> "+x.q[1]+"</div>";$("evsQuizQ").textContent=x.mc;$("evsQuizFeedback").textContent="";$("evsQuizOptions").innerHTML="";x.o.forEach((v,i)=>{const b=document.createElement("button");b.type="button";b.className="text-left rounded-xl border border-slate-300 dark:border-slate-600 p-3 text-sm hover:border-emerald-500";b.textContent=String.fromCharCode(65+i)+". "+v;b.addEventListener("click",()=>{$("evsQuizFeedback").textContent=i===x.a?"✓ Correct! शाबाश!":"Try again. फिर से प्रयास करें।";$("evsQuizFeedback").className="text-sm font-bold mt-3 "+(i===x.a?"text-emerald-600":"text-rose-600");});$("evsQuizOptions").appendChild(b);});select.value=index;}
+ select.addEventListener("change",()=>{index=Number(select.value);render();});
+ $("evsNext").addEventListener("click",()=>{index=(index+1)%topics.length;render();});
+ $("evsSpeak").addEventListener("click",()=>{if(!("speechSynthesis" in window)){alert("Speech is not supported in this browser.");return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(topics[index].en);u.lang="en-IN";speechSynthesis.speak(u);});
+ $("evsModeBtn").addEventListener("click",()=>{$("vocabMain").classList.add("hidden");$("evsSection").classList.remove("hidden");});
+ $("vocabModeBtn").addEventListener("click",()=>{$("evsSection").classList.add("hidden");$("vocabMain").classList.remove("hidden");});
+ render();
+})();
+</script>
+
 </body>
 </html>
